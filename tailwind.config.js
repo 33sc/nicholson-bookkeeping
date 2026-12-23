@@ -1,99 +1,93 @@
 /** @type {import('tailwindcss').Config} */
-module.exports = {
-  darkMode: ["class"],
-  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+// Nicholson Bookkeeping Solutions: design tokens.
+// Brand palette from the redesign brief; tints derived for UI states.
+export default {
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
+    screens: {
+      xs: '400px',
+      sm: '640px',
+      md: '768px',
+      lg: '1024px',
+      xl: '1280px',
+      '2xl': '1536px',
+    },
     extend: {
       colors: {
         navy: {
-          DEFAULT: "#182c4b",
-          dark: "#101f38",
-          light: "#24406b",
+          DEFAULT: '#10243D', // Midnight Navy
+          950: '#0B1A2E',
+          900: '#10243D',
+          800: '#192F4D', // Deep Navy
+          700: '#243F63',
+          600: '#3A5578',
+          300: '#A9B6C8',
         },
         teal: {
-          DEFAULT: "#2aa79b",
-          light: "#4cc0b4",
-          soft: "#e4f4f2",
+          DEFAULT: '#2AA79B', // Signature Teal (decorative / on navy)
+          200: '#A8E0D8',
+          300: '#7FD0C6', // accessible teal text on navy
+          400: '#2AA79B',
+          700: '#0F766E', // Deep Teal (buttons, links on light)
+          800: '#0B5E58',
+          900: '#084A45',
         },
-        cream: "#faf8f5",
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
-        },
-        secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
-        },
-        destructive: {
-          DEFAULT: "hsl(var(--destructive) / <alpha-value>)",
-          foreground: "hsl(var(--destructive-foreground) / <alpha-value>)",
-        },
-        muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
-        },
-        accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
-        },
-        popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
-        },
-        card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
-        },
-        sidebar: {
-          DEFAULT: "hsl(var(--sidebar-background))",
-          foreground: "hsl(var(--sidebar-foreground))",
-          primary: "hsl(var(--sidebar-primary))",
-          "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
-          accent: "hsl(var(--sidebar-accent))",
-          "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
-          border: "hsl(var(--sidebar-border))",
-          ring: "hsl(var(--sidebar-ring))",
-        },
-      },
-      borderRadius: {
-        xl: "calc(var(--radius) + 4px)",
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
-        xs: "calc(var(--radius) - 6px)",
+        mint: { DEFAULT: '#E5F4F1', deep: '#D3ECE6' },
+        ivory: { DEFAULT: '#FAF9F6', deep: '#F3F1EB' },
+        slate: { DEFAULT: '#475569', 700: '#334155', 500: '#64748B' },
+        line: { DEFAULT: '#DFE7E6', strong: '#C9D6D4' },
+        danger: { DEFAULT: '#B42318', soft: '#FDF1F0' },
       },
       fontFamily: {
-        serif: ['"Playfair Display"', "Georgia", "serif"],
-        sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ['Newsreader', 'Newsreader Fallback', 'Georgia', 'Cambria', 'serif'],
+        sans: ['DM Sans', 'DM Sans Fallback', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Arial', 'sans-serif'],
+      },
+      fontSize: {
+        // Fluid editorial scale (min @ 320px, max @ ~1440px)
+        display: ['clamp(2.55rem, 1.55rem + 4.3vw, 4.875rem)', { lineHeight: '1.02', letterSpacing: '-0.022em' }],
+        h1: ['clamp(2.3rem, 1.55rem + 3.1vw, 4.25rem)', { lineHeight: '1.05', letterSpacing: '-0.02em' }],
+        h2: ['clamp(2rem, 1.45rem + 2.25vw, 3.375rem)', { lineHeight: '1.08', letterSpacing: '-0.018em' }],
+        h3: ['clamp(1.45rem, 1.25rem + 0.8vw, 1.875rem)', { lineHeight: '1.18', letterSpacing: '-0.01em' }],
+        h4: ['clamp(1.2rem, 1.12rem + 0.35vw, 1.375rem)', { lineHeight: '1.3', letterSpacing: '-0.005em' }],
+        lead: ['clamp(1.125rem, 1.04rem + 0.36vw, 1.3125rem)', { lineHeight: '1.6' }],
+        body: ['clamp(1.0625rem, 1.03rem + 0.12vw, 1.125rem)', { lineHeight: '1.7' }],
+        small: ['0.9375rem', { lineHeight: '1.6' }],
+        label: ['0.78125rem', { lineHeight: '1.2', letterSpacing: '0.16em' }],
+      },
+      maxWidth: {
+        site: '80rem',
+        prose: '38rem',
+        measure: '34rem',
+      },
+      spacing: {
+        gutter: 'var(--gutter)',
+        section: 'var(--section-y)',
+        header: 'var(--header-h)',
+      },
+      borderRadius: {
+        none: '0',
+        xs: '2px',
+        sm: '3px',
+        DEFAULT: '4px',
+        md: '6px',
+        lg: '8px',
       },
       boxShadow: {
-        xs: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        soft: '0 1px 2px rgba(16,36,61,0.04), 0 8px 24px -12px rgba(16,36,61,0.12)',
+        lift: '0 2px 4px rgba(16,36,61,0.05), 0 24px 48px -24px rgba(16,36,61,0.28)',
+        panel: '0 30px 60px -30px rgba(11,26,46,0.45)',
       },
-      keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
-        },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
-        },
-        "caret-blink": {
-          "0%,70%,100%": { opacity: "1" },
-          "20%,50%": { opacity: "0" },
-        },
+      transitionTimingFunction: {
+        out: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'in-out': 'cubic-bezier(0.65, 0, 0.35, 1)',
       },
-      animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
-        "caret-blink": "caret-blink 1.25s ease-out infinite",
+      transitionDuration: {
+        250: '250ms',
+        400: '400ms',
+        600: '600ms',
+        800: '800ms',
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [],
 }

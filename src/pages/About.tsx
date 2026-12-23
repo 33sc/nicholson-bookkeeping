@@ -1,0 +1,161 @@
+import { PageHero } from '@/components/sections/PageHero'
+import { JackiePortrait } from '@/components/sections/MeetJackie'
+import { CtaBand } from '@/components/sections/CtaBand'
+import { commitments, credentials } from '@/content/trust'
+import { features, site } from '@/config/site'
+import { EnquiryLink } from '@/components/ui/EnquiryLink'
+import { Icon } from '@/components/ui/Icon'
+
+const ways = [
+  ...commitments,
+  {
+    title: 'Important dates kept in view',
+    text: 'VAT, payroll, CIS and tax return dates are carefully managed, so they don’t creep up on you.',
+  },
+]
+
+const whoLinks = [
+  { label: 'Individuals needing a tax return', href: '/services/self-assessment/' },
+  { label: 'Sole traders and the self-employed', href: '/who-i-help/sole-traders/' },
+  { label: 'Small businesses', href: '/who-i-help/small-businesses/' },
+  { label: 'Contractors and subcontractors', href: '/who-i-help/construction/' },
+]
+
+export default function About() {
+  return (
+    <>
+      <PageHero
+        eyebrow="About Jackie"
+        title={
+          <>
+            Hi, I’m <span className="accent">Jackie.</span>
+          </>
+        }
+        intro="I believe you should feel comfortable asking questions about your finances, however small they might seem."
+        actions={
+          <EnquiryLink location="about-hero" className="btn btn-primary">
+            Speak to Jackie <Icon name="arrow" size={18} />
+          </EnquiryLink>
+        }
+        aside={<JackiePortrait eager className="mx-auto w-full max-w-[18rem] px-6 sm:max-w-[21rem] lg:mr-0" />}
+      />
+
+      <section aria-labelledby="story-title" className="section bg-white">
+        <div className="wrap grid gap-x-20 gap-y-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          <div>
+            <h2 id="story-title" className="text-h2">
+              Bookkeeping with a <span className="accent">personal touch</span>
+            </h2>
+            <div className="prose-nbs mt-8 max-w-prose">
+              <p>
+                I work with individuals, sole traders and small businesses who want someone dependable to look after
+                their books and explain things clearly.
+              </p>
+              <p>
+                When you work with Nicholson Bookkeeping Solutions, you’ll deal directly with me. I’ll take the time to
+                understand your business, how you work and where you need the most support.
+              </p>
+              <p>
+                And if your paperwork has got a little out of hand, please don’t worry. That’s exactly what I’m here to
+                help with.
+              </p>
+            </div>
+            <p className="mt-10 border-t border-line pt-8">
+              <span className="block font-serif text-[1.5rem] leading-tight text-navy">{site.owner}</span>
+              <span className="mt-1 block text-label font-semibold uppercase text-teal-700">{site.ownerRole}</span>
+            </p>
+          </div>
+          <aside className="lg:pt-24">
+            <figure className="relative border-l-2 border-teal pl-7">
+              <blockquote>
+                <p className="font-serif text-h3 text-navy">
+                  Accurate books aren’t just about compliance. They give you the clarity to make better decisions for
+                  your business.
+                </p>
+              </blockquote>
+              <figcaption className="mt-5 text-small text-slate">{site.owner}</figcaption>
+            </figure>
+          </aside>
+        </div>
+      </section>
+
+      <section aria-labelledby="ways-title" className="section on-dark relative overflow-hidden bg-navy text-white">
+        <div className="wrap grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <div className="lg:sticky lg:top-[calc(var(--header-h)+3rem)] lg:self-start">
+            <p className="eyebrow">How I work</p>
+            <h2 id="ways-title" className="mt-5 text-h2 text-white">
+              What you can <span className="accent">count on</span>
+            </h2>
+            <p className="mt-6 max-w-[24rem] text-lead text-white/75">
+              The same approach, whether you need a single tax return or ongoing support.
+            </p>
+          </div>
+          <ol className="border-b border-white/[0.12]">
+            {ways.map((w, i) => (
+              <li key={w.title} className="reveal grid grid-cols-[3rem_1fr] gap-x-4 border-t border-white/[0.12] py-7">
+                <span aria-hidden="true" className="font-serif text-[1.5rem] italic text-teal-300">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3 className="font-serif text-[1.5rem] leading-snug text-white">{w.title}</h3>
+                  <p className="mt-2 text-white/75">{w.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {features.credentials && credentials.length ? (
+        <section aria-labelledby="creds-title" className="section bg-ivory">
+          <div className="wrap">
+            <h2 id="creds-title" className="text-h3">
+              Qualifications &amp; memberships
+            </h2>
+            <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {credentials.map((c) => (
+                <li key={c.name} className="rounded-md border border-line bg-white p-6">
+                  {c.logo ? <img src={c.logo} alt="" className="mb-4 h-10 w-auto" loading="lazy" /> : null}
+                  <p className="font-semibold text-navy">{c.name}</p>
+                  {c.detail ? <p className="mt-1 text-small text-slate">{c.detail}</p> : null}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
+
+      <section aria-labelledby="who-about-title" className="section bg-ivory">
+        <div className="wrap grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
+          <div>
+            <h2 id="who-about-title" className="text-h2">
+              Who I <span className="accent">work with</span>
+            </h2>
+            <p className="mt-6 max-w-[26rem] text-lead text-slate">
+              From one-off tax returns to ongoing bookkeeping, here’s where I can help.
+            </p>
+          </div>
+          <ul className="border-t border-navy/15">
+            {whoLinks.map((l) => (
+              <li key={l.href} className="border-b border-navy/15">
+                <a href={l.href} className="group flex items-center justify-between gap-6 py-6">
+                  <span className="font-serif text-[1.375rem] leading-snug text-navy group-hover:text-teal-700 sm:text-[1.5rem]">{l.label}</span>
+                  <Icon name="arrow" size={20} className="text-slate-500 group-hover:text-teal-700" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <CtaBand
+        location="about-cta"
+        title={
+          <>
+            I’d love to hear <span className="accent">about your business.</span>
+          </>
+        }
+      />
+    </>
+  )
+}

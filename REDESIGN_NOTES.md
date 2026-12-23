@@ -1,0 +1,309 @@
+# Redesign notes: Nicholson Bookkeeping Solutions (2026)
+
+Branch: `redesign/premium-2026`. The live site (`main`) is unchanged until
+this branch is reviewed, approved and merged.
+
+- [What's included](#whats-included)
+- [How to update the site](#how-to-update-the-site)
+- [Design decisions](#design-decisions)
+- [SEO](#seo)
+- [Privacy, forms and analytics](#privacy-forms-and-analytics)
+- [Development](#development)
+- [QA results](#qa-results)
+
+---
+
+## What's included
+
+### Pages (18 static HTML pages)
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Homepage: hero, commitments, "Sound familiar?", featured services, Meet Jackie, (reviews, hidden), Who I help tabs, Support Finder intro, How it works, FAQs, contact |
+| `/services/` | All services, Support Finder intro, How it works |
+| `/services/bookkeeping/` · `/self-assessment/` · `/vat-returns/` · `/payroll/` · `/cis-support/` · `/catch-up-bookkeeping/` | One page per service: pains, what's included, who it's for, benefits, process, FAQs, related services |
+| `/who-i-help/` | Audience tabs and overview |
+| `/who-i-help/sole-traders/` · `/small-businesses/` · `/construction/` | One page per audience |
+| `/about/` | Jackie's story, how she works, who she works with |
+| `/support-finder/` | Four-question guided finder with a personal summary |
+| `/faqs/` | All published FAQs by topic |
+| `/contact/` | Contact details and enquiry form |
+| `/privacy-policy/` | Privacy policy matching how the site actually works |
+| `404` | Custom "page not found" |
+
+Old single-page anchors still work: `/#services`, `/#about`, `/#how-it-works`,
+`/#faqs`, `/#contact`, `/#who-we-help`, `/#top`, `/#why-us`.
+
+### Features
+- **Services menu** (desktop dropdown and full-screen mobile menu), sticky header
+  that adapts to dark and light pages, active-page indication, phone link.
+- **"Ask about this service" buttons** pre-select the service on the enquiry
+  form. The choice is remembered for the visit (sessionStorage) so it survives
+  moving between pages.
+- **Support Finder**: 4 questions (question 2 multi-select), progress, back,
+  restart, change any answer, keyboard support, a plain-English summary with a
+  disclaimer, links to suggested services, and an optional "bring my answers"
+  that copies the summary into the enquiry form. Nothing is sent anywhere until
+  the visitor submits the form. No email gate.
+- **Enquiry form**: inline validation, error summary, loading state,
+  duplicate-submit guard, honeypot plus a minimum fill time for spam, error
+  recovery with phone/email fallback, success message, privacy note, and a
+  reminder not to send bank details or passwords. Works without JavaScript.
+- **Who I help tabs** (accessible ARIA tabs; all content visible without JS).
+- **FAQ accordions** using native `<details>` (work without JS).
+- **Mobile action bar** ("Call Jackie" / "Send a message") that appears after
+  scrolling and hides near the form and footer.
+- **Testimonials, customer story and credentials systems**, built and hidden.
+
+---
+
+## How to update the site
+
+All business details, switches and content are plain TypeScript files.
+Change the file, commit, and Vercel rebuilds automatically.
+
+### Contact details, hours, social links: `src/config/site.ts`
+- `phone`, `email`: used everywhere, including the form destination.
+  **If the email changes, the FormSubmit inbox must be re-activated** (FormSubmit
+  sends a one-time confirmation email to the new address on the first
+  submission).
+- `social`: add `{ label: 'Facebook', url: 'https://www.facebook.com/…' }`.
+- `openingHours`: e.g. `[{ days: 'Monday to Friday', hours: '9am to 5pm' }]`.
+- `responseExpectation`: e.g. `'I usually reply within one working day.'`
+- `serviceArea`, `address`: only if Jackie wants them published. They also
+  feed the search engine data.
+
+Anything left empty (`[]` or `null`) is hidden automatically.
+
+### Feature switches: `src/config/site.ts` → `features`
+| Switch | Shows |
+| --- | --- |
+| `testimonials` | Reviews section, "Reviews" menu item, review schema |
+| `credentials` | Credentials/software strip and About page section |
+| `designCredit` | "Website by Southsea Design" in the footer (only with client approval) |
+
+### Testimonials: `src/content/trust.ts`
+1. Add approved entries to `testimonials`:
+   ```ts
+   {
+     quote: 'Exactly what the client wrote.',
+     name: 'Jane Smith',
+     business: 'Smith Plumbing',          // or occupation: 'Self-employed plumber'
+     source: 'Google review',
+     sourceUrl: 'https://g.co/…',          // optional
+     services: ['bookkeeping'],            // optional: also shows on these service pages
+   }
+   ```
+2. Set `features.testimonials = true`.
+3. Optional: fill `featuredStory` with a real, approved case study.
+
+Only publish reviews with the client's permission. Never edit a review's
+meaning or write one on a client's behalf.
+
+### Credentials and software: `src/content/trust.ts`
+Add to `credentials` (`name` exactly as the organisation writes it, optional
+`detail`, `url`, and `logo` path under `/public`), then set
+`features.credentials = true`. Only add memberships and certifications that
+are current and verifiable.
+
+### Services: `src/content/services.ts`
+Each service has its name, headline, intro, pains, what's included, who it's
+for, benefits, FAQ ids, related audiences and the label used in the form.
+`featured: true` puts a service in the two large homepage spreads (keep it to
+two). **Do not add prices, rates or packages.**
+
+Adding a new service: add an entry (with a new `slug`), add the slug to the
+`ServiceSlug` type at the top of the file, add a glyph in
+`src/components/brand/ServiceGlyph.tsx` and an entry in the `phrases` map in
+`src/pages/ServicePage.tsx`, then add the route in `src/routes.ts`.
+
+### FAQs: `src/content/faqs.ts`
+Add `{ id, group, q, a }`. Questions waiting for Jackie's answers are listed
+in `pendingFaqs` (not published). Only publish genuine answers, and avoid
+anything that reads as personal tax advice.
+
+### Audiences: `src/content/audiences.ts`
+Copy for the Who I help tabs and audience pages.
+
+### Updating photos
+Current files in `public/images/`:
+- `jackie-480|720|880.avif|webp`: hero and Meet Jackie portrait
+- `jackie-face-240|480.avif|webp`: close crop (kept for future use)
+- `og/default.jpg`: 1200×630 social sharing image
+
+To replace the portrait, export the new photo at the same widths in AVIF and
+WebP (e.g. with squoosh.app, quality about 60 for AVIF and 75 for WebP), keep
+the same file names, and check the hero crop at mobile and desktop widths.
+Per-page social images can be added as `public/images/og/<page>.jpg`
+(`home`, `services-bookkeeping`, `about`…); the build picks them up
+automatically.
+
+---
+
+## Design decisions
+
+- **Jackie at the centre.** The hero pairs the promise ("Your books in order.
+  Your time back.") with a large, art-directed portrait. The photo bleeds to
+  the right edge and is cut by a rising curve taken from the logo's swoosh,
+  which also carries her name. The same arch motif frames her in "Meet Jackie"
+  and on the About page.
+- **Brand kept, refined.** Logo untouched. Palette from the brief: Midnight
+  Navy `#10243D`, Deep Navy `#192F4D`, Signature Teal `#2AA79B`, Deep Teal
+  `#0F766E` for buttons (white text passes AA), Soft Mint `#E5F4F1`, Warm Ivory
+  `#FAF9F6`, Slate `#475569`, Soft Border `#DFE7E6`. Teal is used sparingly as
+  an accent, never as a large gradient.
+- **Typography.** Newsreader (display, with italic teal accents for the
+  emotional half of each headline) and DM Sans (body), self-hosted and
+  subset. Fluid sizes: hero up to 78px, section headings 44–56px, body
+  17–19px. Dancing Script removed.
+- **Motifs from the logo.** The swoosh curve, three ascending bars (used as
+  bullets, the finder progress and list markers) and a rising line in "How it
+  works" where each step sits higher than the last. A small family of
+  original line illustrations (navy line, mint fill, teal swoosh) replaces
+  stock imagery.
+- **Varied rhythm, no templates.** Each section uses a different structure:
+  editorial commitment row, sticky heading with numbered list, alternating
+  service spreads with an index list, arched portrait, tabs on navy, a finder
+  preview card, a rising timeline, a split FAQ, a two-tone contact block. No
+  bento grids, no repeated three-card rows, no blobs or glassmorphism.
+- **Empathy before selling.** "Sound familiar?" names the real situations
+  (receipts piling up, weekends lost, embarrassment) before services appear,
+  followed by "You're certainly not alone."
+- **Conversion without pressure.** One primary action everywhere ("Speak to
+  Jackie"), phone always one tap away, service-aware enquiry buttons, and a
+  Support Finder for visitors who aren't sure what they need.
+- **Honest by default.** No prices, no invented stats, reviews, credentials,
+  locations, response times or guarantees. Components for these exist and
+  stay hidden until real information is supplied.
+- **Motion.** CSS-first: gentle fade-up reveals, a line that draws itself, a
+  scaling swoosh. Everything is visible without JavaScript and all motion is
+  removed for visitors who prefer reduced motion.
+
+---
+
+## SEO
+
+- **Static HTML for every page** (prerendered at build time), so search
+  engines and social previews see full content without running JavaScript.
+- Unique `<title>` and meta description per page, canonical URLs on the
+  production domain (`https://www.nicholsonbookkeepingsolutions.co.uk`),
+  Open Graph and Twitter cards with a branded 1200×630 image.
+- **Structured data (JSON-LD):** `AccountingService` (name, owner, phone,
+  email, URL, logo; address, area served and hours only once supplied),
+  `Person` for Jackie, `WebSite`, `BreadcrumbList` on inner pages, `Service` on
+  service pages, `FAQPage` where FAQs are shown, and reviews only when
+  genuine testimonials are switched on.
+- Visible breadcrumbs on inner pages; one `<h1>` per page; descriptive link
+  text.
+- `sitemap.xml` (all indexable pages) and `robots.txt` are generated at build.
+- Favicons, Apple touch icon and web manifest.
+- Redirects in `vercel.json` for likely old URLs (`/privacy`, `/who-we-help`,
+  `/how-it-works`…).
+- **No location is claimed.** Once Jackie confirms where she works, add it to
+  `serviceArea` (and the copy) for local search.
+
+### Preview vs production indexing
+Pages are indexable only when `VERCEL_ENV=production` (or
+`SITE_INDEXABLE=true`). Every other build, including Vercel preview
+deployments, gets `<meta name="robots" content="noindex, nofollow">` and a
+`robots.txt` of `Disallow: /`, so the preview never competes with the live
+site. Set `SITE_INDEXABLE=false` to force noindex even in production.
+
+---
+
+## Privacy, forms and analytics
+
+- The form posts to **FormSubmit**, the same service the current site uses,
+  so enquiries keep arriving in the same inbox. Payload: name, email, phone
+  (optional), service, message and, only if the visitor ticks the box, their
+  Support Finder summary.
+- No cookies. sessionStorage holds only the chosen service and (if the
+  visitor opts in) the finder summary, and clears when the tab closes.
+- Fonts are self-hosted, so there are no calls to Google.
+- **Analytics hooks** (`src/lib/analytics.ts`) fire local events for key
+  actions (CTA clicks, phone/email clicks, finder steps, form start, success,
+  error) but nothing is sent: `analytics.enabled` is `false`. Event values are
+  sanitised (anything that looks like an email is dropped). To connect a
+  provider: update the privacy policy, add consent if it sets cookies, set
+  `enabled: true`, and register `window.nbsAnalyticsProvider`. Never send
+  form contents.
+
+---
+
+## Development
+
+```bash
+npm install
+npm run dev        # local dev server (client-rendered)
+npm run build      # type-check, build, server-render and prerender all pages into dist/
+npm run preview    # serve dist/ locally
+npm run lint
+```
+
+Structure:
+
+```
+src/
+  config/site.ts           business details, feature switches, form backend
+  content/                 services, faqs, audiences, trust, navigation
+  pages/                   one component per page type
+  components/
+    layout/                header, mobile menu, footer, mobile action bar
+    sections/              homepage and shared page sections
+    finder/                Support Finder
+    forms/                 enquiry form
+    brand/                 logo, swoosh, bars, service glyphs
+    illustrations/         original SVG illustration set
+    ui/                    icons, links, breadcrumbs, reveal controller
+  lib/                     seo, enquiry (sessionStorage), analytics
+  routes.ts                every route with title, description and breadcrumbs
+scripts/prerender.mjs      writes static HTML, sitemap, robots, manifest
+```
+
+---
+
+## QA results
+
+Measured on the built site served locally (with compression, as Vercel
+serves it). Results on the Vercel preview may differ slightly.
+
+**Lighthouse 12** (production-mode build, so SEO is measured as it will be
+live; the preview build scores 69 for SEO only because it is deliberately
+noindexed):
+
+| Page | Mobile (Perf / A11y / BP / SEO) | Desktop |
+| --- | --- | --- |
+| Home | 98 / 100 / 100 / 100 | 99 / 100 / 100 / 100 |
+| Services | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| Everyday Bookkeeping | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| Who I help | 99 / 100 / 100 / 100 | 99 / 100 / 100 / 100 |
+| Construction | 94 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| About | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| Support Finder | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| FAQs | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| Contact | 95 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| Privacy | 97 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+
+Mobile LCP 1.7–2.8 s (simulated slow 4G), CLS ≤ 0.003, TBT ≤ 30 ms.
+
+**Accessibility:** axe-core (WCAG 2.0/2.1/2.2 A and AA plus best practice):
+0 violations on all 18 pages at 1280 px and 375 px. Keyboard: skip link,
+visible focus, services menu (Enter/Escape), tabs (arrow keys, Home, End),
+finder focus management, form error summary with focus.
+
+**Responsive:** no horizontal overflow or clipped text on any page at 320,
+360, 375, 390, 430, 768, 1024, 1280, 1440 and 1920 px.
+
+**Progressive enhancement:** with JavaScript off, all content is visible,
+tabs show every panel, FAQs open, the form posts directly to FormSubmit and
+the finder page shows a contact fallback. With reduced motion, nothing
+animates and nothing starts hidden.
+
+**User journeys (55 automated checks, all passing):** sole trader months
+behind (desktop), CIS contractor (mobile), small business payroll (keyboard
+only, including failed submission and retry), individual Self Assessment
+(tabs), bookkeeping novice (FAQ → finder → enquiry with answers), "speak to
+Jackie" (validation, triple-click submit sends once, analytics events contain
+no personal data), mobile Support Finder (validation, multi-select, back,
+restart). All form tests used an intercepted FormSubmit endpoint: no real
+enquiries were sent.

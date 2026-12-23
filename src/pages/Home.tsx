@@ -1,33 +1,30 @@
-import { Header } from '../sections/Header'
-import { Hero } from '../sections/Hero'
-import { Services } from '../sections/Services'
-import { WhoWeHelp } from '../sections/WhoWeHelp'
-import { HowItWorks } from '../sections/HowItWorks'
-import { About } from '../sections/About'
-import { WhyUs } from '../sections/WhyUs'
-import { Faq } from '../sections/Faq'
-import { Contact } from '../sections/Contact'
-import { Footer } from '../sections/Footer'
-// import { Testimonials } from '../sections/Testimonials'
-// Testimonials component is built and ready — intentionally not rendered
-// until Jackie supplies genuine client reviews (see Testimonials.tsx).
+import { HomeHero } from '@/components/sections/HomeHero'
+import { CredibilityStrip } from '@/components/sections/CredibilityStrip'
+import { Empathy } from '@/components/sections/Empathy'
+import { FeaturedServices } from '@/components/sections/FeaturedServices'
+import { MeetJackie } from '@/components/sections/MeetJackie'
+import { Testimonials } from '@/components/sections/Testimonials'
+import { WhoIHelpTabs } from '@/components/sections/WhoIHelpTabs'
+import { FinderIntro } from '@/components/sections/FinderIntro'
+import { HowItWorks } from '@/components/sections/HowItWorks'
+import { FaqSection } from '@/components/sections/FaqSection'
+import { ContactSection } from '@/components/sections/ContactSection'
+import { homepageFaqIds } from '@/content/faqs'
 
 export default function Home() {
   return (
-    <div className="font-sans antialiased">
-      <Header />
-      <main>
-        <Hero />
-        <Services />
-        <WhoWeHelp />
-        <HowItWorks />
-        <About />
-        <WhyUs />
-        {/* <Testimonials /> */}
-        <Faq />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <>
+      <HomeHero />
+      <CredibilityStrip />
+      <Empathy />
+      <FeaturedServices />
+      <MeetJackie />
+      <Testimonials />
+      <WhoIHelpTabs />
+      <FinderIntro />
+      <HowItWorks />
+      <FaqSection ids={homepageFaqIds} />
+      <ContactSection />
+    </>
   )
 }
