@@ -51,7 +51,7 @@ export function WhoIHelpTabs({ headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h
           <div
             role="tablist"
             aria-label="Who I help"
-            className="tabs-list -mx-gutter flex snap-x gap-2 overflow-x-auto px-gutter pb-2 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0"
+            className="tabs-list grid grid-cols-2 gap-2 lg:grid-cols-4"
           >
             {audienceTabs.map((t, i) => (
               <button
@@ -68,7 +68,7 @@ export function WhoIHelpTabs({ headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h
                 onClick={() => setActive(i)}
                 onKeyDown={(e) => onKey(e, i)}
                 className={cn(
-                  'relative min-h-[3.5rem] flex-none snap-start rounded-sm border px-5 py-3.5 text-left text-[1rem] font-medium transition-colors duration-250 lg:flex-auto',
+                  'relative min-h-[3.5rem] rounded-sm border px-4 py-3 text-left text-[0.9375rem] font-medium leading-snug transition-colors duration-250 sm:px-5 sm:py-3.5 sm:text-[1rem]',
                   active === i
                     ? 'border-teal-300 bg-white text-navy'
                     : 'border-white/15 text-white/85 hover:border-white/40 hover:text-white',

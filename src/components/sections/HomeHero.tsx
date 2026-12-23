@@ -1,6 +1,6 @@
 import { EnquiryLink } from '@/components/ui/EnquiryLink'
 import { Icon } from '@/components/ui/Icon'
-import { Bars, Swoosh } from '@/components/brand/Brand'
+import { Swoosh } from '@/components/brand/Brand'
 import { site } from '@/config/site'
 
 /**
@@ -50,7 +50,7 @@ export function HomeHero() {
           <ul className="mt-11 grid gap-x-6 gap-y-3 border-t border-white/[0.12] pt-7 text-[0.9375rem] text-white/80 sm:grid-cols-3 lg:mt-14 lg:grid-cols-1 xl:grid-cols-3">
             {reassurances.map((r) => (
               <li key={r} className="flex items-start gap-3">
-                <Bars className="mt-[3px] h-4 w-4 text-teal" />
+                <Icon name="check" size={18} className="mt-[2px] flex-none text-teal-300" />
                 <span>{r}</span>
               </li>
             ))}

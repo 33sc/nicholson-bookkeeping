@@ -62,9 +62,14 @@ export function Empathy() {
             <p className="relative mt-4 max-w-[34rem] text-lead text-navy/80">
               Whatever state your books are in, we can start from where you are and work through things together.
             </p>
-            <EnquiryLink location="empathy" className="btn btn-primary relative mt-8">
-              Let’s get things organised <Icon name="arrow" size={18} />
-            </EnquiryLink>
+            <div className="relative mt-8 flex flex-col gap-x-7 gap-y-4 sm:flex-row sm:items-center">
+              <EnquiryLink service="catch-up-bookkeeping" location="empathy" className="btn btn-primary">
+                Let’s get things organised <Icon name="arrow" size={18} />
+              </EnquiryLink>
+              <a href="/services/catch-up-bookkeeping/" className="arrow-link">
+                How catch-up bookkeeping works <Icon name="arrow" size={16} />
+              </a>
+            </div>
           </div>
         </div>
       </div>

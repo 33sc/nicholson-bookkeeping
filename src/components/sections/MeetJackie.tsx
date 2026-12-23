@@ -10,18 +10,18 @@ export function JackiePortrait({ className, eager = false }: { className?: strin
           <path d="M8 380V150C8 72 72 8 150 8s142 64 142 142" stroke="currentColor" strokeWidth="1.25" vectorEffect="non-scaling-stroke" pathLength={1} className="draw-on-view" />
         </svg>
         <picture>
-          <source type="image/avif" srcSet="/images/jackie-480.avif 480w, /images/jackie-720.avif 720w" sizes="(min-width: 1024px) 22rem, min(80vw, 21rem)" />
+          <source type="image/avif" srcSet="/images/jackie-arch-360.avif 360w, /images/jackie-arch-600.avif 600w" sizes="(min-width: 1024px) 22rem, min(80vw, 21rem)" />
           <img
-            src="/images/jackie-480.webp"
-            srcSet="/images/jackie-480.webp 480w, /images/jackie-720.webp 720w"
+            src="/images/jackie-arch-600.webp"
+            srcSet="/images/jackie-arch-360.webp 360w, /images/jackie-arch-600.webp 600w"
             sizes="(min-width: 1024px) 22rem, min(80vw, 21rem)"
-            width={480}
-            height={600}
+            width={600}
+            height={760}
             alt="Jackie Nicholson, founder of Nicholson Bookkeeping Solutions"
             loading={eager ? 'eager' : 'lazy'}
             fetchPriority={eager ? 'high' : undefined}
             decoding={eager ? 'sync' : 'async'}
-            className="aspect-[300/380] w-full rounded-t-full object-cover object-[50%_8%]"
+            className="aspect-[300/380] w-full rounded-t-full object-cover object-top"
           />
         </picture>
       </div>

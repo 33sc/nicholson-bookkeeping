@@ -20,7 +20,7 @@ this branch is reviewed, approved and merged.
 | Route | Purpose |
 | --- | --- |
 | `/` | Homepage: hero, commitments, "Sound familiar?", featured services, Meet Jackie, (reviews, hidden), Who I help tabs, Support Finder intro, How it works, FAQs, contact |
-| `/services/` | All services, Support Finder intro, How it works |
+| `/services/` | Comparison index: all six services with what's included and who each suits, plus a jump menu |
 | `/services/bookkeeping/` · `/self-assessment/` · `/vat-returns/` · `/payroll/` · `/cis-support/` · `/catch-up-bookkeeping/` | One page per service: pains, what's included, who it's for, benefits, process, FAQs, related services |
 | `/who-i-help/` | Audience tabs and overview |
 | `/who-i-help/sole-traders/` · `/small-businesses/` · `/construction/` | One page per audience |
@@ -125,9 +125,17 @@ anything that reads as personal tax advice.
 ### Audiences: `src/content/audiences.ts`
 Copy for the Who I help tabs and audience pages.
 
+### Page-specific headings
+Each service and audience page has its own "situations" heading, intro and
+call-to-action wording, kept in the `phrases` map at the top of
+`src/pages/ServicePage.tsx` and `src/pages/AudiencePage.tsx`. Add an entry
+there when adding a new service or audience.
+
 ### Updating photos
 Current files in `public/images/`:
-- `jackie-480|720|880.avif|webp`: hero and Meet Jackie portrait
+- `jackie-480|720|880.avif|webp`: homepage hero portrait
+- `jackie-arch-360|600.avif|webp`: closer crop for the homepage arch ("Meet Jackie")
+- `jackie-about-640|880.avif|webp`: landscape crop for the About page
 - `jackie-face-240|480.avif|webp`: close crop (kept for future use)
 - `og/default.jpg`: 1200×630 social sharing image
 
@@ -171,7 +179,13 @@ automatically.
   followed by "You're certainly not alone."
 - **Conversion without pressure.** One primary action everywhere ("Speak to
   Jackie"), phone always one tap away, service-aware enquiry buttons, and a
-  Support Finder for visitors who aren't sure what they need.
+  Support Finder for visitors who aren't sure what they need. Each page ends
+  with a single call to action (the footer only adds its own on pages that
+  have none). Buttons follow one rule: Deep Teal with white text on light
+  backgrounds, Signature Teal with navy text on navy.
+- **No two inner pages alike.** Every service and audience page has its own
+  headings and closing line, and the homepage process timeline isn't repeated
+  on them.
 - **Honest by default.** No prices, no invented stats, reviews, credentials,
   locations, response times or guarantees. Components for these exist and
   stay hidden until real information is supplied.
@@ -273,18 +287,20 @@ noindexed):
 
 | Page | Mobile (Perf / A11y / BP / SEO) | Desktop |
 | --- | --- | --- |
-| Home | 98 / 100 / 100 / 100 | 99 / 100 / 100 / 100 |
-| Services | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| Home | 97 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| Services | 95 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 | Everyday Bookkeeping | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| CIS Support | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 | Who I help | 99 / 100 / 100 / 100 | 99 / 100 / 100 / 100 |
-| Construction | 94 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| Construction | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 | About | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
-| Support Finder | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| Support Finder | 96 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 | FAQs | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 | Contact | 95 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 | Privacy | 97 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 
-Mobile LCP 1.7–2.8 s (simulated slow 4G), CLS ≤ 0.003, TBT ≤ 30 ms.
+Mobile LCP 1.7–2.7 s (simulated slow 4G), CLS ≤ 0.003, TBT ≤ 40 ms. Mobile
+performance varies by a few points between runs (simulated throttling).
 
 **Accessibility:** axe-core (WCAG 2.0/2.1/2.2 A and AA plus best practice):
 0 violations on all 18 pages at 1280 px and 375 px. Keyboard: skip link,

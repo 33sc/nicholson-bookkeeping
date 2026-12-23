@@ -5,10 +5,28 @@ import { FaqSection } from '@/components/sections/FaqSection'
 import { CtaBand } from '@/components/sections/CtaBand'
 import { Illustration } from '@/components/illustrations'
 import { ServiceGlyph } from '@/components/brand/ServiceGlyph'
-import { Bars } from '@/components/brand/Brand'
 import { EnquiryLink } from '@/components/ui/EnquiryLink'
 import { Icon } from '@/components/ui/Icon'
 import { site } from '@/config/site'
+
+/** Page-specific wording, so the audience pages don’t read the same. */
+const phrases: Record<AudiencePageContent['slug'], { situations: [string, string]; lead: string; cta: [string, string] }> = {
+  'sole-traders': {
+    situations: ['Wearing ', 'every hat?'],
+    lead: 'When you work for yourself, the paperwork lands on you. It doesn’t have to.',
+    cta: ['Ready to hand over ', 'the paperwork?'],
+  },
+  'small-businesses': {
+    situations: ['Has the admin ', 'grown with the business?'],
+    lead: 'More customers, more staff and more suppliers usually means more paperwork.',
+    cta: ['Let’s talk about ', 'your business.'],
+  },
+  construction: {
+    situations: ['Paperwork piling up ', 'between jobs?'],
+    lead: 'CIS, receipts and tax returns don’t stop just because you’re busy on site.',
+    cta: ['Get the paperwork ', 'off your plate.'],
+  },
+}
 
 export default function AudiencePage({ slug }: { slug: AudiencePageContent['slug'] }) {
   const a = audiencePageBySlug[slug]
@@ -28,25 +46,22 @@ export default function AudiencePage({ slug }: { slug: AudiencePageContent['slug
             </a>
           </>
         }
-        aside={
-          <div className="rounded-md border border-line bg-white p-8 sm:p-10">
-            <Illustration name={a.illustration} draw className="mx-auto max-w-[20rem]" />
-          </div>
-        }
+        aside={<Illustration name={a.illustration} draw className="mx-auto max-w-[17rem] sm:max-w-[22rem] lg:mr-0" />}
       />
 
       <section aria-labelledby="situations-title" className="section bg-white">
         <div className="wrap grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div>
             <h2 id="situations-title" className="text-h2">
-              Sound <span className="accent">familiar?</span>
+              {phrases[slug].situations[0]}
+              <span className="accent">{phrases[slug].situations[1]}</span>
             </h2>
-            <p className="mt-6 max-w-[26rem] text-lead text-slate">You’re certainly not alone, and it’s exactly what I’m here to help with.</p>
+            <p className="mt-6 max-w-[26rem] text-lead text-slate">{phrases[slug].lead}</p>
           </div>
           <ul className="border-t border-line">
             {a.situations.map((p) => (
               <li key={p} className="reveal flex items-start gap-5 border-b border-line py-5 sm:py-6">
-                <Bars className="mt-1.5 h-4 w-4 text-teal" />
+                <span aria-hidden="true" className="mt-[0.95rem] h-0.5 w-5 flex-none rounded-full bg-teal" />
                 <span className="font-serif text-[1.3125rem] leading-snug text-navy sm:text-[1.4375rem]">{p}</span>
               </li>
             ))}
@@ -105,7 +120,8 @@ export default function AudiencePage({ slug }: { slug: AudiencePageContent['slug
         location="audience-cta"
         title={
           <>
-            Ready to hand over <span className="accent">the paperwork?</span>
+            {phrases[slug].cta[0]}
+            <span className="accent">{phrases[slug].cta[1]}</span>
           </>
         }
       />

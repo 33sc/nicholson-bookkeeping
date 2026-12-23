@@ -143,10 +143,10 @@ const art: Record<IllustrationKey, (draw: boolean) => ReactNode> = {
           <path d={`M88 ${y}h${i % 2 ? 40 : 52}`} stroke={L} />
         </g>
       ))}
-      <path d="M140 148a38 34 0 0 1 76 0z" fill={M} />
-      <path d="M134 148h88v10h-88z" fill={W} />
-      <path d="M170 116v32M186 116v32" stroke={L} />
-      <path d="M178 112v-4" />
+      {/* hard hat, side-on with a peak */}
+      <path d="M138 150c0-22 14-36 32-36s32 14 32 36z" fill={M} />
+      <path d="M130 150h70c12 0 21 3 24 10h-94z" fill={W} />
+      <path d="M170 114v30M156 119l4 25" stroke={T} strokeWidth={2} />
     </>
   ),
   catchUp: (draw) => (

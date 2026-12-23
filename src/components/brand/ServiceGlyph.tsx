@@ -24,23 +24,27 @@ const glyphs: Record<ServiceSlug, React.ReactNode> = {
   ),
   'vat-returns': (
     <>
-      <circle cx="16" cy="16" r="11" />
-      <path d="M16 5v22M5 16h22" />
-      <path d="M16 5a11 11 0 0 1 11 11" stroke={T} strokeWidth={2.2} />
+      {/* quarterly calendar */}
+      <rect x="4.5" y="7" width="23" height="20.5" rx="1.5" />
+      <path d="M10.5 4.5v5M21.5 4.5v5M4.5 12.5h23M16 12.5v15M4.5 20h23" />
+      <path d="m19 24 1.8 1.8 3.6-3.9" stroke={T} />
     </>
   ),
   payroll: (
     <>
-      <rect x="4.5" y="9" width="23" height="15.5" rx="1.5" />
-      <path d="m4.5 10 11.5 8 11.5-8" />
-      <path d="M10 5h12" stroke={T} />
+      {/* payslip */}
+      <rect x="6" y="4.5" width="20" height="23" rx="1.5" />
+      <circle cx="12" cy="10.5" r="2.4" />
+      <path d="M8.6 17c.7-2 1.9-3 3.4-3s2.7 1 3.4 3M18.5 9.5h4M18.5 13h4" />
+      <path d="M10 22h12" stroke={T} strokeWidth={2} />
     </>
   ),
   'cis-support': (
     <>
-      <path d="M6 21a10 9 0 0 1 20 0z" />
-      <path d="M4 21h24v3.5H4z" />
-      <path d="M13.5 12.5V9.2M18.5 12.5V9.2" stroke={T} />
+      {/* hard hat, side-on with a peak */}
+      <path d="M4.5 20.5c0-6 3.9-10 9-10s9 4 9 10" />
+      <path d="M2.5 20.5h20c3.6 0 6.2.9 7 3.5h-27z" />
+      <path d="M13.5 10.5v6.5M9.6 12.6l1.4 4.4" stroke={T} />
     </>
   ),
   'catch-up-bookkeeping': (

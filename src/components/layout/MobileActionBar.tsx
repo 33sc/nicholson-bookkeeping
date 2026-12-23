@@ -4,15 +4,22 @@ import { Icon } from '@/components/ui/Icon'
 import { EnquiryLink } from '@/components/ui/EnquiryLink'
 import { ENQUIRY_ANCHOR } from '@/lib/enquiry'
 import { cn } from '@/lib/cn'
+import { useRoute } from '@/lib/route-context'
+
+/** Pages where the bar would only get in the way of the main task. */
+const HIDDEN_ON = ['/contact/', '/support-finder/']
 
 /**
  * Discreet contact bar for small screens. Appears once the visitor has
  * scrolled past the first screen; steps aside near the form and footer.
  */
 export function MobileActionBar() {
+  const route = useRoute()
+  const disabled = HIDDEN_ON.includes(route.path)
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
+    if (disabled) return
     const blockers = [document.getElementById(ENQUIRY_ANCHOR), document.querySelector('footer')].filter(
       Boolean,
     ) as Element[]
@@ -40,7 +47,9 @@ export function MobileActionBar() {
       io.disconnect()
       window.removeEventListener('scroll', onScroll)
     }
-  }, [])
+  }, [disabled])
+
+  if (disabled) return null
 
   return (
     <div
@@ -55,7 +64,7 @@ export function MobileActionBar() {
         <a href={site.phone.href} className="btn btn-ghost-light min-h-12 px-3 text-[0.9375rem]" tabIndex={visible ? 0 : -1}>
           <Icon name="phone" size={18} className="text-teal-300" /> Call Jackie
         </a>
-        <EnquiryLink location="mobile-bar" className="btn btn-light min-h-12 px-3 text-[0.9375rem]" tabIndex={visible ? 0 : -1}>
+        <EnquiryLink location="mobile-bar" className="btn btn-accent min-h-12 px-3 text-[0.9375rem]" tabIndex={visible ? 0 : -1}>
           Send a message
         </EnquiryLink>
       </div>

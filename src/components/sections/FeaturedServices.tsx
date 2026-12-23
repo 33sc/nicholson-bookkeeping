@@ -42,11 +42,11 @@ export function FeaturedServices({ headingLevel = 'h2', eyebrow = 'Services' }: 
             >
               <div
                 className={cn(
-                  'relative flex items-center justify-center bg-mint/70 px-10 py-10 md:py-14',
+                  'relative flex items-center justify-center bg-mint/70 px-10 py-6 sm:py-10 md:py-14',
                   i % 2 === 1 && 'md:order-2',
                 )}
               >
-                <Illustration name={s.illustration} draw className="max-w-[18rem]" />
+                <Illustration name={s.illustration} draw className="max-w-[12rem] sm:max-w-[18rem]" />
               </div>
               <div className="flex flex-col p-7 sm:p-10 lg:p-12">
                 <p className="text-label font-semibold uppercase text-teal-700">{s.name}</p>

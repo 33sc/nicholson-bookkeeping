@@ -19,7 +19,7 @@ export function HowItWorks({ className, compact = false }: { className?: string;
             </h2>
           </div>
           <p className="max-w-measure text-lead text-slate lg:pb-2">
-            You don’t need to have everything organised first. We’ll begin with a conversation and go from there.
+            It starts with a friendly conversation about where things are now. We’ll go from there, at a pace that suits you.
           </p>
         </div>
 

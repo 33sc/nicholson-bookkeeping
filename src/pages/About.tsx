@@ -1,5 +1,4 @@
 import { PageHero } from '@/components/sections/PageHero'
-import { JackiePortrait } from '@/components/sections/MeetJackie'
 import { CtaBand } from '@/components/sections/CtaBand'
 import { commitments, credentials } from '@/content/trust'
 import { features, site } from '@/config/site'
@@ -28,16 +27,38 @@ export default function About() {
         eyebrow="About Jackie"
         title={
           <>
-            Hi, I’m <span className="accent">Jackie.</span>
+            The person <span className="accent">behind your books.</span>
           </>
         }
-        intro="I believe you should feel comfortable asking questions about your finances, however small they might seem."
+        intro="Nicholson Bookkeeping Solutions is me, Jackie Nicholson. When you get in touch, you’re speaking to the person who will actually look after your books."
         actions={
           <EnquiryLink location="about-hero" className="btn btn-primary">
             Speak to Jackie <Icon name="arrow" size={18} />
           </EnquiryLink>
         }
-        aside={<JackiePortrait eager className="mx-auto w-full max-w-[18rem] px-6 sm:max-w-[21rem] lg:mr-0" />}
+        aside={
+          <figure className="mx-auto w-full max-w-[30rem] lg:mr-0">
+            <div className="relative pb-5 pr-5">
+            <span aria-hidden="true" className="absolute inset-0 left-5 top-5 rounded-md border border-teal" />
+            <picture>
+              <source type="image/avif" srcSet="/images/jackie-about-640.avif 640w, /images/jackie-about-880.avif 880w" sizes="(min-width: 1024px) 30rem, 90vw" />
+              <img
+                src="/images/jackie-about-880.webp"
+                srcSet="/images/jackie-about-640.webp 640w, /images/jackie-about-880.webp 880w"
+                sizes="(min-width: 1024px) 30rem, 90vw"
+                width={880}
+                height={660}
+                alt="Jackie Nicholson in her office"
+                fetchPriority="high"
+                className="relative aspect-[4/3] w-full rounded-md object-cover"
+              />
+            </picture>
+            </div>
+            <figcaption className="mt-3 text-small text-slate">
+              <span className="font-semibold text-navy">{site.owner}</span> · {site.ownerRole}
+            </figcaption>
+          </figure>
+        }
       />
 
       <section aria-labelledby="story-title" className="section bg-white">
@@ -66,15 +87,13 @@ export default function About() {
             </p>
           </div>
           <aside className="lg:pt-24">
-            <figure className="relative border-l-2 border-teal pl-7">
-              <blockquote>
-                <p className="font-serif text-h3 text-navy">
-                  Accurate books aren’t just about compliance. They give you the clarity to make better decisions for
-                  your business.
-                </p>
-              </blockquote>
-              <figcaption className="mt-5 text-small text-slate">{site.owner}</figcaption>
-            </figure>
+            <div className="border-l-2 border-teal pl-7">
+              <p className="eyebrow">Why it matters</p>
+              <p className="mt-4 font-serif text-h3 text-navy">
+                Accurate books aren’t just about compliance. They give you the clarity to make better decisions for your
+                business.
+              </p>
+            </div>
           </aside>
         </div>
       </section>

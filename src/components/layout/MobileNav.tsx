@@ -94,7 +94,7 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
           )}
         </ul>
         <div className="mt-auto pt-10">
-          <EnquiryLink location="mobile-menu" className="btn btn-light w-full" onClick={onClose}>
+          <EnquiryLink location="mobile-menu" className="btn btn-accent w-full" onClick={onClose}>
             Speak to Jackie <Icon name="arrow" size={18} />
           </EnquiryLink>
           <div className="mt-6 grid gap-1 text-white/80">

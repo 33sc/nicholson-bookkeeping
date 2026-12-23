@@ -63,7 +63,7 @@ export const services: Service[] = [
     headline: 'Know where your business stands.',
     summary: 'Day-to-day records and bank reconciliations, kept accurate and up to date.',
     intro:
-      'I’ll keep your day-to-day records accurate and up to date, from recording income and expenses to reconciling your bank accounts. You’ll always know where your business stands, and your accounts and tax return become far more straightforward.',
+      'I’ll keep your day-to-day records accurate and up to date, from recording income and expenses to reconciling your bank accounts. You’ll have a clear picture of where your business stands, and your accounts and tax return become far more straightforward.',
     featured: true,
     illustration: 'ledger',
     pains: [
@@ -136,9 +136,9 @@ export const services: Service[] = [
     shortName: 'Self Assessment',
     formLabel: 'Self Assessment tax return',
     headline: 'Take the stress out of tax returns.',
-    summary: 'Self Assessment tax returns prepared accurately and filed before the deadline.',
+    summary: 'Self Assessment tax returns prepared carefully and submitted to HMRC for you.',
     intro:
-      'I prepare Self Assessment tax returns for individuals and sole traders, making sure everything is accurate and filed before the deadline. I’ll explain exactly what I need from you in plain English, so the tax return stops being something you dread.',
+      'I prepare Self Assessment tax returns for individuals and sole traders, checking everything carefully and submitting it to HMRC for you. I’ll explain exactly what I need from you in plain English, so the tax return stops being something you dread.',
     featured: true,
     illustration: 'taxReturn',
     pains: [
@@ -170,7 +170,7 @@ export const services: Service[] = [
       },
       {
         title: 'Filing with HMRC',
-        text: 'Your return submitted to HMRC before the deadline.',
+        text: 'Your return submitted to HMRC on your behalf.',
       },
       {
         title: 'Plain-English guidance',
@@ -201,7 +201,7 @@ export const services: Service[] = [
     seo: {
       title: 'Self Assessment Tax Returns',
       description:
-        'Self Assessment tax returns prepared accurately and filed before the deadline. Personal, plain-English support for individuals and sole traders from Jackie Nicholson.',
+        'Self Assessment tax returns prepared carefully and submitted to HMRC for you. Personal, plain-English support for individuals and sole traders from Jackie Nicholson.',
     },
   },
   {
@@ -212,7 +212,7 @@ export const services: Service[] = [
     headline: 'Stay organised throughout the quarter.',
     summary: 'VAT returns prepared and submitted in line with Making Tax Digital.',
     intro:
-      'I prepare and submit VAT returns in line with Making Tax Digital requirements, so you stay compliant without having to wrestle with the rules yourself. With your records kept in order through the quarter, each return becomes far less of a scramble.',
+      'I prepare and submit VAT returns in line with Making Tax Digital requirements, so you don’t have to wrestle with the rules yourself. With your records kept in order through the quarter, each return becomes far less of a scramble.',
     featured: false,
     illustration: 'quarters',
     pains: [
@@ -352,7 +352,7 @@ export const services: Service[] = [
     featured: false,
     illustration: 'construction',
     pains: [
-      'Monthly CIS returns are easy to lose track of.',
+      'If you’re a contractor, monthly CIS returns are easy to lose track of.',
       'You’re not sure what’s been deducted from your payments.',
       'Receipts and invoices live in the van.',
       'Admin waits for the weekend, after a long week on site.',

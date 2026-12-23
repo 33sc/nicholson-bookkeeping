@@ -22,7 +22,7 @@ export default function NotFound() {
           It may have moved when the website was updated. These links should help you find what you’re looking for.
         </p>
         <div className="mt-10 flex flex-col gap-3 xs:flex-row xs:flex-wrap sm:gap-4">
-          <a href="/" className="btn btn-light">
+          <a href="/" className="btn btn-accent">
             Go to the homepage <Icon name="arrow" size={18} />
           </a>
           <EnquiryLink location="404" className="btn btn-ghost-light">

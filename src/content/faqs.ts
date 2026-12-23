@@ -38,13 +38,13 @@ export const faqs: Faq[] = [
     id: 'self-assessment',
     group: 'tax',
     q: 'Can you help with my Self Assessment tax return?',
-    a: 'Yes. I prepare Self Assessment tax returns for individuals and sole traders, making sure everything is accurate and filed before the deadline.',
+    a: 'Yes. I prepare Self Assessment tax returns for individuals and sole traders, checking everything carefully and submitting the return to HMRC for you.',
   },
   {
     id: 'mtd',
     group: 'tax',
     q: 'Can you help with Making Tax Digital?',
-    a: 'For VAT, yes. I prepare and submit VAT returns in line with Making Tax Digital (MTD) requirements, so you stay compliant without having to wrestle with the rules yourself. If you have a question about Making Tax Digital for Income Tax, please ask me and we can talk it through.',
+    a: 'For VAT, yes. I prepare and submit VAT returns in line with Making Tax Digital (MTD) requirements, so you don’t have to wrestle with the rules yourself. If you have a question about Making Tax Digital for Income Tax, please ask me and we can talk it through.',
   },
   {
     id: 'payroll',
@@ -86,8 +86,6 @@ export const homepageFaqIds = [
   'self-employed',
   'behind',
   'self-assessment',
-  'mtd',
-  'organised',
 ]
 
 /**

@@ -1,23 +1,58 @@
 import { serviceBySlug, type ServiceSlug } from '@/content/services'
 import { PageHero } from '@/components/sections/PageHero'
-import { HowItWorks } from '@/components/sections/HowItWorks'
 import { FaqSection } from '@/components/sections/FaqSection'
 import { Testimonials } from '@/components/sections/Testimonials'
 import { CtaBand } from '@/components/sections/CtaBand'
 import { Illustration } from '@/components/illustrations'
 import { ServiceGlyph } from '@/components/brand/ServiceGlyph'
-import { Bars } from '@/components/brand/Brand'
 import { EnquiryLink } from '@/components/ui/EnquiryLink'
 import { Icon } from '@/components/ui/Icon'
 import { site } from '@/config/site'
 
-const phrases: Record<ServiceSlug, { faq: string; cta: string }> = {
-  bookkeeping: { faq: 'bookkeeping', cta: 'your bookkeeping' },
-  'self-assessment': { faq: 'Self Assessment', cta: 'your tax return' },
-  'vat-returns': { faq: 'VAT returns', cta: 'your VAT returns' },
-  payroll: { faq: 'payroll', cta: 'your payroll' },
-  'cis-support': { faq: 'CIS', cta: 'your CIS returns' },
-  'catch-up-bookkeeping': { faq: 'catching up', cta: 'getting you up to date' },
+/** Page-specific wording, so no two service pages read the same. */
+const phrases: Record<ServiceSlug, { faq: string; cta: string; pains: [string, string]; painsLead: string; ctaText: string }> = {
+  bookkeeping: {
+    faq: 'bookkeeping',
+    cta: 'your bookkeeping',
+    pains: ['Does this sound like ', 'your books?'],
+    painsLead: 'Everyday bookkeeping is easy to put off, until suddenly it isn’t.',
+    ctaText: 'Tell me how you keep your records at the moment, however informal, and we’ll work out the simplest way forward.',
+  },
+  'self-assessment': {
+    faq: 'Self Assessment',
+    cta: 'your tax return',
+    pains: ['Dreading ', 'the tax return?'],
+    painsLead: 'You’re far from the only one. Most people would rather do almost anything else.',
+    ctaText: 'Get in touch whenever you’re ready. I’ll explain what I need from you in plain English.',
+  },
+  'vat-returns': {
+    faq: 'VAT returns',
+    cta: 'your VAT returns',
+    pains: ['Does VAT day ', 'creep up on you?'],
+    painsLead: 'Quarterly deadlines have a habit of arriving at the busiest moment.',
+    ctaText: 'Tell me a little about your business and how you record your VAT today, and we’ll take it from there.',
+  },
+  payroll: {
+    faq: 'payroll',
+    cta: 'your payroll',
+    pains: ['Is payday more stressful ', 'than it should be?'],
+    painsLead: 'Paying your team correctly shouldn’t take over your week.',
+    ctaText: 'Whether you employ one person or several, let’s talk about how your payroll runs now.',
+  },
+  'cis-support': {
+    faq: 'CIS',
+    cta: 'your CIS paperwork',
+    pains: ['Is CIS paperwork ', 'piling up?'],
+    painsLead: 'Time on site is time away from the admin, and CIS doesn’t wait.',
+    ctaText: 'Contractor or subcontractor, tell me where things stand and I’ll explain how I can help.',
+  },
+  'catch-up-bookkeeping': {
+    faq: 'catching up',
+    cta: 'getting you up to date',
+    pains: ['Has it all got ', 'a bit behind?'],
+    painsLead: 'It happens to far more people than you’d think. Wherever things stand, we can start from there.',
+    ctaText: 'There’s no need to tidy anything up first, and no judgement. Just tell me roughly where things are.',
+  },
 }
 
 export default function ServicePage({ slug }: { slug: ServiceSlug }) {
@@ -38,11 +73,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
             </a>
           </>
         }
-        aside={
-          <div className="rounded-md border border-line bg-white p-8 sm:p-10">
-            <Illustration name={s.illustration} draw className="mx-auto max-w-[20rem]" />
-          </div>
-        }
+        aside={<Illustration name={s.illustration} draw className="mx-auto max-w-[17rem] sm:max-w-[22rem] lg:mr-0" />}
       />
 
       {/* Pain points */}
@@ -50,14 +81,15 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
         <div className="wrap grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div>
             <h2 id="pains-title" className="text-h2">
-              Sound <span className="accent">familiar?</span>
+              {phrases[slug].pains[0]}
+              <span className="accent">{phrases[slug].pains[1]}</span>
             </h2>
-            <p className="mt-6 max-w-[26rem] text-lead text-slate">If any of these ring true, you’re in the right place.</p>
+            <p className="mt-6 max-w-[26rem] text-lead text-slate">{phrases[slug].painsLead}</p>
           </div>
           <ul className="border-t border-line">
             {s.pains.map((p, i) => (
               <li key={p} className="reveal flex items-start gap-5 border-b border-line py-5 sm:py-6" style={{ '--d': `${i * 70}ms` } as React.CSSProperties}>
-                <Bars className="mt-1.5 h-4 w-4 text-teal" />
+                <span aria-hidden="true" className="mt-[0.95rem] h-0.5 w-5 flex-none rounded-full bg-teal" />
                 <span className="font-serif text-[1.3125rem] leading-snug text-navy sm:text-[1.4375rem]">{p}</span>
               </li>
             ))}
@@ -145,11 +177,11 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
         </div>
       </section>
 
-      <HowItWorks />
       <Testimonials service={s.slug} />
       <FaqSection
         id="service-faqs"
         ids={s.faqIds}
+        intro={`Anything else you’d like to know about ${phrases[slug].faq}? Just ask. I’m always happy to explain.`}
         title={
           <>
             Questions about <span className="accent">{phrases[slug].faq}</span>
@@ -163,17 +195,17 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
           <h2 id="related-title" className="text-h3">
             You might also be interested in
           </h2>
-          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+          <ul className="mt-8 border-t border-navy/15">
             {s.related.map((r) => {
               const rel = serviceBySlug[r]
               return (
-                <li key={r}>
-                  <a href={`/services/${r}/`} className="group flex h-full flex-col rounded-md border border-line bg-white p-6 transition-colors hover:border-teal-700">
-                    <ServiceGlyph slug={r} className="h-9 w-9 text-navy" />
-                    <span className="mt-5 font-serif text-[1.375rem] leading-tight text-navy group-hover:text-teal-700">{rel.name}</span>
-                    <span className="mt-2 text-[0.96875rem] text-slate">{rel.summary}</span>
-                    <span className="mt-auto pt-5 text-teal-700">
-                      <Icon name="arrow" size={18} />
+                <li key={r} className="border-b border-navy/15">
+                  <a href={`/services/${r}/`} className="group grid grid-cols-[2.5rem_1fr_auto] items-center gap-x-5 py-5 sm:grid-cols-[2.5rem_14rem_1fr_auto]">
+                    <ServiceGlyph slug={r} className="h-8 w-8 text-navy" />
+                    <span className="font-serif text-[1.375rem] leading-tight text-navy group-hover:text-teal-700">{rel.name}</span>
+                    <span className="col-start-2 row-start-2 text-[0.96875rem] text-slate sm:col-start-3 sm:row-start-1">{rel.summary}</span>
+                    <span className="col-start-3 row-span-2 grid h-10 w-10 place-items-center rounded-full border border-navy/20 text-navy transition-colors group-hover:border-teal-700 group-hover:bg-teal-700 group-hover:text-white sm:col-start-4 sm:row-span-1">
+                      <Icon name="arrow" size={16} />
                     </span>
                   </a>
                 </li>
@@ -187,6 +219,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
         service={s.slug}
         label={s.enquiryLabel}
         location="service-cta"
+        text={phrases[slug].ctaText}
         title={
           <>
             Let’s talk about <span className="accent">{phrases[slug].cta}.</span>

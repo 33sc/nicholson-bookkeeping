@@ -32,7 +32,7 @@ export const audienceTabs: AudienceTab[] = [
     ],
     cta: { label: 'How I help sole traders', href: '/who-i-help/sole-traders/' },
     enquiryService: 'bookkeeping',
-    illustration: 'ledger',
+    illustration: 'receipts',
   },
   {
     id: 'small-business',
@@ -53,12 +53,12 @@ export const audienceTabs: AudienceTab[] = [
     id: 'tax-return',
     label: 'I need help with my tax return',
     headline: 'Your Self Assessment, prepared properly.',
-    copy: 'If you need to complete a Self Assessment tax return, I can prepare it for you, explain what I need in plain English and make sure it’s filed before the deadline.',
+    copy: 'If you need to complete a Self Assessment tax return, I can prepare it for you, explain what I need in plain English and submit it to HMRC for you.',
     services: ['self-assessment', 'bookkeeping'],
     benefits: [
       'A clear list of what I need from you',
       'Your return prepared accurately',
-      'Filed with HMRC before the deadline',
+      'Submitted to HMRC for you',
     ],
     cta: { label: 'More about Self Assessment', href: '/services/self-assessment/' },
     enquiryService: 'self-assessment',
@@ -136,7 +136,7 @@ export const audiencePages: AudiencePageContent[] = [
     approach: [approachCommon.direct, approachCommon.plain, approachCommon.noJudgement],
     faqIds: ['self-employed', 'self-assessment', 'behind', 'organised'],
     enquiryService: 'bookkeeping',
-    illustration: 'ledger',
+    illustration: 'receipts',
     seo: {
       title: 'Bookkeeping for Sole Traders & the Self-Employed',
       description:
@@ -186,10 +186,10 @@ export const audiencePages: AudiencePageContent[] = [
     navLabel: 'Construction',
     title: 'Straightforward bookkeeping for contractors and subcontractors.',
     intro:
-      'Construction work brings its own paperwork, from monthly CIS returns to keeping track of deductions. I help contractors and subcontractors stay on top of CIS alongside their everyday bookkeeping and tax returns.',
+      'Construction work brings its own paperwork, from contractors’ monthly CIS returns to the deductions taken from subcontractors’ pay. I help contractors and subcontractors stay on top of CIS alongside their everyday bookkeeping and tax returns.',
     situations: [
       'Invoices and receipts live in the van.',
-      'Monthly CIS returns are easy to lose track of.',
+      'If you’re a contractor, monthly CIS returns are easy to lose track of.',
       'You’re not sure what’s been deducted from your payments.',
       'Admin waits for the weekend, after a long week on site.',
     ],

@@ -5,20 +5,27 @@ import { audiencePages } from '@/content/audiences'
 import { Logo, Swoosh } from '@/components/brand/Brand'
 import { Icon } from '@/components/ui/Icon'
 import { EnquiryLink } from '@/components/ui/EnquiryLink'
+import { useRoute } from '@/lib/route-context'
+
+/** Pages that end without their own call to action get the footer's closing band. */
+const CLOSING_BAND_PATHS = ['/faqs/', '/privacy-policy/']
 
 export function Footer() {
+  const route = useRoute()
+  const showClosing = CLOSING_BAND_PATHS.includes(route.path)
   return (
     <footer className="on-dark relative overflow-hidden bg-navy-950 text-white/75" data-track-location="footer">
       <Swoosh className="pointer-events-none absolute -right-40 -top-10 w-[56rem] max-w-none text-white/[0.035]" />
 
       <div className="wrap relative">
-        {/* Closing statement */}
+        {/* Closing statement (only where the page has no call to action of its own) */}
+        {showClosing ? (
         <div className="flex flex-col gap-8 border-b border-white/10 py-16 md:flex-row md:items-end md:justify-between lg:py-20">
           <p className="max-w-[16ch] font-serif text-h2 leading-[1.05] text-white">
             Your books in order. <span className="accent">Your time back.</span>
           </p>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-            <EnquiryLink location="footer" className="btn btn-light">
+            <EnquiryLink location="footer" className="btn btn-accent">
               Speak to Jackie <Icon name="arrow" size={18} />
             </EnquiryLink>
             <a href={site.phone.href} className="btn btn-ghost-light tabular-nums">
@@ -26,6 +33,7 @@ export function Footer() {
             </a>
           </div>
         </div>
+        ) : null}
 
         {/* Link columns */}
         <div className="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.9fr_0.9fr_1.35fr] lg:gap-10">

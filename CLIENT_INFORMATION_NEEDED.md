@@ -26,30 +26,36 @@ does not apply, say so and it can be removed.
 
 ## 2. Written, needs your confirmation
 
-1. **About page quote.** "Accurate books aren't just about compliance. They
-   give you the clarity to make better decisions for your business." This is
-   reworded from the current site's "Why choose us" copy into your voice.
-   Please confirm, edit or remove.
-2. **How it works (step 3).** "We'll establish a straightforward way to manage
+1. **Your story, in your own words (most useful of all).** The About page
+   currently uses the same short introduction as the homepage, because that
+   is all the material available. A few sentences from you would make it
+   genuinely yours: how you came to bookkeeping, what you enjoy about it, the
+   kind of clients you like working with, and anything about life outside
+   work you're happy to share.
+2. **About page statement.** "Accurate books aren't just about compliance.
+   They give you the clarity to make better decisions for your business."
+   Reworded from the current site's "Why choose us" copy. It is shown as a
+   highlighted statement, not as a quote from you, until you confirm it.
+3. **How it works (step 3).** "We'll establish a straightforward way to manage
    your records and share the information I need." Please confirm this
    reflects how you actually onboard clients (and tell us how records are
    usually shared: email, a portal, software access, post, in person).
-3. **Service descriptions.** The six service pages expand on the wording of
+4. **Service descriptions.** The six service pages expand on the wording of
    the current site (including "payslips, RTI submissions and auto-enrolment"
    for payroll and MTD-compliant VAT returns). Please read each page and flag
    anything you don't offer or would describe differently.
-4. **Limited companies.** The Support Finder lets visitors say they run a
+5. **Limited companies.** The Support Finder lets visitors say they run a
    limited company. The site does not claim you prepare year-end statutory
    accounts or Corporation Tax returns. Please confirm whether you do,
    work alongside the client's accountant, or neither, and we'll adjust the
    wording.
-5. **Making Tax Digital for Income Tax.** From 6 April 2026, sole traders and
+6. **Making Tax Digital for Income Tax.** From 6 April 2026, sole traders and
    landlords with qualifying income over £50,000 must keep digital records
    and send quarterly updates; the threshold drops to £30,000 from April 2027
    and £20,000 from April 2028. The site currently only says you can talk it
    through. If you support MTD for Income Tax, tell us and it can become a
    clear selling point on the Self Assessment and sole trader pages.
-6. **Privacy policy.** Written to match exactly how the new site works
+7. **Privacy policy.** Written to match exactly how the new site works
    (FormSubmit for the contact form, Vercel hosting logs, no cookies, no
    analytics). Please check the details, confirm whether you are registered
    with the ICO (and your registration number if you'd like it shown), and
@@ -73,8 +79,10 @@ on how you work. Send a sentence or two for any you'd like to include:
 
 - **Designer credit.** A small "Website by Southsea Design" link is built into
   the footer and switched off. It will only be switched on with your approval.
-- **Photography.** The site uses your existing portrait. A short professional
-  shoot would lift it further. See `PHOTOGRAPHY_BRIEF.md`.
+- **Photography.** The site uses your existing portrait, cropped three ways
+  (homepage hero, homepage arch, About page) so it doesn't feel repeated. A
+  short shoot with a few different photos would lift it further. See
+  `PHOTOGRAPHY_BRIEF.md`.
 - **Going live.** The redesign is on a separate preview. Your current website
   is untouched and nothing changes until you approve the switch.
 

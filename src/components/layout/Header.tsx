@@ -207,7 +207,7 @@ export function Header() {
           </a>
           <EnquiryLink
             location="header"
-            className={cn('btn hidden min-h-[2.875rem] px-5 text-[0.9375rem] sm:inline-flex', onNavy ? 'btn-light' : 'btn-primary')}
+            className={cn('btn hidden min-h-[2.875rem] px-5 text-[0.9375rem] sm:inline-flex', onNavy ? 'btn-accent' : 'btn-primary')}
           >
             Speak to Jackie
           </EnquiryLink>
