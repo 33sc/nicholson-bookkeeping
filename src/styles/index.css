@@ -146,6 +146,9 @@
   .skip-link {
     @apply fixed left-4 top-3 z-[200] -translate-y-24 bg-navy px-4 py-3 text-small font-medium text-white shadow-lift transition-transform;
   }
+  .skip-link:not(:focus) {
+    clip-path: inset(50%);
+  }
   .skip-link:focus {
     @apply translate-y-0;
   }
@@ -344,6 +347,26 @@
   }
   .field-error {
     @apply mt-2 flex items-start gap-2 text-small font-medium text-danger;
+  }
+  /* Tick-box choices (services in the enquiry form). Styled from the checkbox
+     state itself, so it also works without JavaScript. */
+  .choice {
+    @apply relative flex min-h-[3rem] cursor-pointer items-center gap-3 rounded-sm border border-line-strong bg-white px-4 py-2.5 text-[1rem] leading-snug text-navy transition-[border-color,background-color] duration-250;
+  }
+  .choice:hover {
+    @apply border-navy/40;
+  }
+  .choice input {
+    @apply h-[1.125rem] w-[1.125rem] flex-none accent-teal-700;
+  }
+  .choice:has(input:checked) {
+    @apply border-teal-700 bg-mint/60;
+  }
+  .choice:has(input:focus-visible) {
+    @apply outline outline-2 outline-offset-2 outline-teal-700;
+  }
+  [data-invalid='true'] > .choice:not(:has(input:checked)) {
+    @apply border-danger/60;
   }
 
   /* Accordion (native details/summary) --------------------------------- */

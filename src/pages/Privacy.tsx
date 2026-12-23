@@ -59,15 +59,17 @@ export default function Privacy() {
             <p>
               The support finder runs entirely in your web browser. Your answers aren’t sent to me or anyone else. If you
               choose to bring them to the contact form, they’re held temporarily in your browser’s session storage and
-              are only sent if you tick the box to include them and send your message. Session storage is cleared when
-              you close the browser tab.
+              shown on the form, where you can edit or remove them. They’re only sent if you send your message with them
+              attached. Starting the support finder again, removing them or sending your message clears them, and
+              session storage is cleared when you close the browser tab.
             </p>
 
             <h2>Cookies and analytics</h2>
             <p>
               This website doesn’t use advertising or analytics cookies, and it doesn’t track you across other websites.
-              Fonts are served from this website rather than a third party. Session storage is used only to remember
-              the service you’ve chosen and, if you choose, your support finder answers, as described above.
+              Fonts are served from this website rather than a third party. Session storage is used only to keep a
+              half-written enquiry while you look around the site and, if you choose, your support finder answers, as
+              described above. Nothing is stored after your message is sent.
             </p>
 
             <h2>Hosting</h2>

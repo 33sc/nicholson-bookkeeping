@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { serviceBySlug, type ServiceSlug } from '@/content/services'
 import { ServiceGlyph } from '@/components/brand/ServiceGlyph'
 import { Icon } from '@/components/ui/Icon'
-import { enquiryHref, rememberService, saveFinderAnswers, clearFinderAnswers } from '@/lib/enquiry'
+import { enquiryHref, saveFinderAnswers, clearFinderAnswers } from '@/lib/enquiry'
 import { track } from '@/lib/analytics'
 import { site } from '@/config/site'
 import { cn } from '@/lib/cn'
@@ -10,7 +10,9 @@ import { cn } from '@/lib/cn'
 /**
  * SUPPORT FINDER
  * Runs entirely in the browser. Answers are not sent anywhere. They are
- * only copied into the enquiry form (sessionStorage) if the visitor chooses.
+ * only handed to the enquiry form (sessionStorage, never the URL) when the
+ * visitor finishes and chooses to bring them. Starting again, or starting a
+ * fresh finder later, clears any earlier handoff. See src/lib/enquiry.ts.
  */
 
 type Opt = { id: string; label: string; hint?: string }
@@ -118,16 +120,50 @@ function notes(a: Answers): string[] {
   return out
 }
 
-function plainSummary(a: Answers, recs: ServiceSlug[]) {
-  return [
-    `Describes themselves as: ${label(DESCRIBE, a.describe)}`,
-    `Would like help with: ${a.help.map((h) => label(HELP, h)).join(', ')}`,
-    `Currently manages their books with: ${label(CURRENT, a.current)}`,
-    `Would like support: ${label(TIMING, a.timing)}`,
-    recs.length ? `Suggested starting point: ${recs.map((s) => serviceBySlug[s].name).join(', ')}` : '',
-  ]
-    .filter(Boolean)
-    .join('\n')
+/* First-person wording for the summary Jackie receives. */
+const WHO: Record<string, string> = {
+  individual: 'I’m an individual',
+  'sole-trader': 'I’m a sole trader',
+  limited: 'I run a limited company',
+  cis: 'I’m a contractor or subcontractor',
+}
+const WANT: Record<string, string> = {
+  bookkeeping: 'everyday bookkeeping',
+  'self-assessment': 'my Self Assessment tax return',
+  vat: 'VAT',
+  payroll: 'payroll',
+  cis: 'CIS',
+  'catch-up': 'bringing my bookkeeping up to date',
+}
+const NOW: Record<string, string> = {
+  spreadsheets: 'I currently keep my records in spreadsheets',
+  software: 'I currently use accounting software',
+  paper: 'I currently keep paper receipts',
+  bookkeeper: 'I currently work with another bookkeeper',
+  none: 'I haven’t got a system for my records yet',
+}
+const WHEN: Record<string, string> = {
+  asap: 'would ideally like support as soon as possible',
+  month: 'would ideally like support within the next month',
+  quarter: 'would ideally like support within the next three months',
+  exploring: 'am just exploring my options for now',
+}
+
+function joinList(items: string[]) {
+  return items.length < 2 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`
+}
+
+function personalSummary(a: Answers, recs: ServiceSlug[]) {
+  const who = WHO[a.describe] ?? 'I’m'
+  const wants = a.help.filter((h) => WANT[h]).map((h) => WANT[h])
+  const first = a.help.includes('not-sure') || wants.length === 0
+    ? `${who} and I’m not sure exactly what help I need yet.`
+    : `${who} and would like help with ${joinList(wants)}.`
+  const second = NOW[a.current] && WHEN[a.timing] ? `${NOW[a.current]} and ${WHEN[a.timing]}.` : ''
+  const third = recs.length
+    ? `The support finder suggested starting with ${joinList(recs.map((s) => serviceBySlug[s].name))}.`
+    : ''
+  return [first, second, third].filter(Boolean).join('\n\n')
 }
 
 function Progress({ step }: { step: number }) {
@@ -172,6 +208,8 @@ export function SupportFinder() {
   function choose(key: keyof Answers, id: string, multi: boolean) {
     if (!started.current) {
       started.current = true
+      // A fresh finder replaces any answers handed over earlier in this tab.
+      clearFinderAnswers()
       track('finder_start')
     }
     setError('')
@@ -204,13 +242,12 @@ export function SupportFinder() {
 
   const recs = done ? recommend(answers) : []
 
+  const summary = done ? personalSummary(answers, recs) : ''
+
   function goToEnquiry() {
-    const first = recs[0] ?? null
-    if (bring) {
-      saveFinderAnswers({ ...answers, recommended: recs, summary: plainSummary(answers, recs) })
-    } else clearFinderAnswers()
-    if (first) rememberService(first)
-    track('cta_click', { location: 'finder-summary' })
+    if (bring) saveFinderAnswers({ ...answers, recommended: recs, summary })
+    else clearFinderAnswers()
+    track('cta_click', { location: 'finder-summary', brought: bring ? 'yes' : 'no' })
   }
 
   return (
@@ -306,28 +343,9 @@ export function SupportFinder() {
               {recs.length ? 'Here’s where I’d suggest starting.' : 'Let’s talk it through together.'}
             </h2>
 
-            <dl className="mt-7 grid gap-x-8 gap-y-4 border-y border-line py-6 text-[0.96875rem] sm:grid-cols-2">
-              {[
-                ['You are', label(DESCRIBE, answers.describe), 0],
-                ['Help with', answers.help.map((h) => label(HELP, h)).join(', '), 1],
-                ['Your books now', label(CURRENT, answers.current), 2],
-                ['Timing', label(TIMING, answers.timing), 3],
-              ].map(([k, v, i]) => (
-                <div key={k as string} className="flex items-start justify-between gap-4">
-                  <div>
-                    <dt className="text-label font-semibold uppercase text-slate-500">{k}</dt>
-                    <dd className="mt-1 text-navy">{v}</dd>
-                  </div>
-                  <button type="button" className="link flex-none text-[0.875rem]" onClick={() => setStep(i as number)}>
-                    Change<span className="sr-only"> {String(k).toLowerCase()}</span>
-                  </button>
-                </div>
-              ))}
-            </dl>
-
             {recs.length ? (
               <>
-                <p className="mt-8 text-label font-semibold uppercase text-teal-700">Services that may suit you</p>
+                <p className="mt-7 text-label font-semibold uppercase text-teal-700">Services that may suit you</p>
                 <ul className="mt-4 space-y-3">
                   {recs.map((slug) => {
                     const s = serviceBySlug[slug]
@@ -359,6 +377,26 @@ export function SupportFinder() {
               </div>
             ) : null}
 
+            <h3 className="mt-10 text-label font-semibold uppercase text-slate-500">Your answers</h3>
+            <dl className="mt-3 grid gap-x-8 gap-y-4 border-y border-line py-5 text-[0.96875rem] sm:grid-cols-2">
+              {[
+                ['You are', label(DESCRIBE, answers.describe), 0],
+                ['Help with', answers.help.map((h) => label(HELP, h)).join(', '), 1],
+                ['Your books now', label(CURRENT, answers.current), 2],
+                ['Timing', label(TIMING, answers.timing), 3],
+              ].map(([k, v, i]) => (
+                <div key={k as string} className="flex items-start justify-between gap-4">
+                  <div>
+                    <dt className="text-label font-semibold uppercase text-slate-500">{k}</dt>
+                    <dd className="mt-1 text-navy">{v}</dd>
+                  </div>
+                  <button type="button" className="link flex-none text-[0.875rem]" onClick={() => setStep(i as number)}>
+                    Change<span className="sr-only"> {String(k).toLowerCase()}</span>
+                  </button>
+                </div>
+              ))}
+            </dl>
+
             <p className="mt-8 rounded-sm bg-ivory p-4 text-[0.9375rem] text-slate">
               This is a starting point, not financial or tax advice. I’ll confirm exactly what you need once we’ve had a
               chance to talk.
@@ -372,9 +410,23 @@ export function SupportFinder() {
                   <span className="block text-[0.9375rem] text-slate">Nothing is sent until you choose to send a message.</span>
                 </span>
               </label>
+              {bring ? (
+                <div className="mt-4 rounded-sm border-l-2 border-teal bg-ivory px-5 py-4 text-[0.9375rem] text-navy">
+                  <p className="text-label font-semibold uppercase text-slate-500">What Jackie will see</p>
+                  {summary.split('\n\n').map((line) => (
+                    <p key={line} className="mt-2">
+                      {line}
+                    </p>
+                  ))}
+                </div>
+              ) : null}
               <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
-                <a href={enquiryHref(recs[0] ?? null)} onClick={goToEnquiry} className="btn btn-primary">
-                  Discuss my requirements with Jackie <Icon name="arrow" size={18} />
+                <a
+                  href={bring ? enquiryHref(null, { fromFinder: true }) : enquiryHref(recs[0] ?? null)}
+                  onClick={goToEnquiry}
+                  className="btn btn-primary"
+                >
+                  Speak to Jackie about this <Icon name="arrow" size={18} />
                 </a>
                 <button type="button" onClick={restart} className="btn btn-ghost">
                   <Icon name="restart" size={17} /> Start again

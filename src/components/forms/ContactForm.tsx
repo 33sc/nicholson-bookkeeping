@@ -4,118 +4,173 @@ import { formBackend, site } from '@/config/site'
 import { services, serviceBySlug, GENERAL_ENQUIRY, isServiceSlug, type ServiceSlug } from '@/content/services'
 import {
   ENQUIRY_ANCHOR,
+  FROM_PARAM,
+  GENERAL,
   SERVICE_EVENT,
+  clearEnquiryContext,
+  clearFinderAnswers,
+  emptyDraft,
+  initialEnquiry,
+  loadDraft,
   loadFinderAnswers,
-  rememberedService,
-  rememberService,
-  type FinderAnswers,
+  saveDraft,
+  type EnquiryDraft,
 } from '@/lib/enquiry'
 import { track } from '@/lib/analytics'
 import { Icon } from '@/components/ui/Icon'
 import { cn } from '@/lib/cn'
 
-type Field = 'name' | 'email' | 'phone' | 'service' | 'message'
+type Field = 'name' | 'email' | 'phone' | 'services' | 'message'
 type Errors = Partial<Record<Field, string>>
 type Status = 'idle' | 'submitting' | 'success' | 'error'
 
-const GENERAL = 'general'
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const PHONE_RE = /^[+()\d\s-]{7,20}$/
 /** Submissions faster than this (from first render) are treated as automated. */
 const MIN_FILL_MS = 2500
+/** A support finder summary this long already tells Jackie enough. */
+const COMPLETE_SUMMARY = 40
 
-function validate(v: Record<Field, string>): Errors {
+const choices: { value: string; label: string }[] = [
+  ...services.map((s) => ({ value: s.slug, label: s.formLabel })),
+  { value: GENERAL, label: GENERAL_ENQUIRY },
+]
+const labelFor = (v: string) => (isServiceSlug(v) ? serviceBySlug[v].formLabel : GENERAL_ENQUIRY)
+const order = (v: string) => choices.findIndex((c) => c.value === v)
+
+function summaryIsComplete(d: EnquiryDraft) {
+  return d.finderAttached && d.finderText.trim().length >= COMPLETE_SUMMARY
+}
+
+function validate(d: EnquiryDraft): Errors {
   const e: Errors = {}
-  if (!v.name.trim()) e.name = 'Please enter your name.'
-  if (!v.email.trim()) e.email = 'Please enter your email address so I can reply.'
-  else if (!EMAIL_RE.test(v.email.trim())) e.email = 'Please check your email address, for example name@example.co.uk.'
-  if (v.phone.trim() && !PHONE_RE.test(v.phone.trim())) e.phone = 'Please check your phone number, or leave it blank.'
-  if (!v.service) e.service = 'Please choose what you’d like help with, or “Not sure yet”.'
-  if (!v.message.trim()) e.message = 'Please add a short message about what you need.'
-  else if (v.message.trim().length < 10) e.message = 'Could you tell me a little more? A sentence or two is plenty.'
+  if (!d.name.trim()) e.name = 'Please enter your name.'
+  if (!d.email.trim()) e.email = 'Please enter your email address so I can reply.'
+  else if (!EMAIL_RE.test(d.email.trim())) e.email = 'Please check your email address, for example name@example.co.uk.'
+  if (d.phone.trim() && !PHONE_RE.test(d.phone.trim())) e.phone = 'Please check your phone number, or leave it blank.'
+  if (d.services.length === 0) e.services = 'Please choose what you’d like help with, or “Not sure yet”.'
+  if (!summaryIsComplete(d)) {
+    if (!d.message.trim()) e.message = 'Please add a short message about what you need.'
+    else if (d.message.trim().length < 10) e.message = 'Could you tell me a little more? A sentence or two is plenty.'
+  }
   return e
 }
 
-const fieldOrder: Field[] = ['name', 'email', 'phone', 'service', 'message']
-const labels: Record<Field, string> = {
-  name: 'Name',
-  email: 'Email',
-  phone: 'Telephone',
-  service: 'What would you like help with?',
-  message: 'Message',
-}
+const fieldOrder: Field[] = ['name', 'email', 'phone', 'services', 'message']
 
 export function ContactForm({ defaultService = null }: { defaultService?: ServiceSlug | null }) {
-  const uid = useId()
+  const uid = useId().replace(/:/g, '')
   const formRef = useRef<HTMLFormElement>(null)
   const summaryRef = useRef<HTMLDivElement>(null)
   const successRef = useRef<HTMLHeadingElement>(null)
+  const finderRef = useRef<HTMLTextAreaElement>(null)
   const startedAt = useRef<number>(0)
   const submitting = useRef(false)
   const startedTracking = useRef(false)
+  const ready = useRef(false)
 
-  const [values, setValues] = useState<Record<Field, string>>({
-    name: '',
-    email: '',
-    phone: '',
-    service: defaultService ?? '',
-    message: '',
+  const [values, setValues] = useState<EnquiryDraft>({
+    ...emptyDraft,
+    services: defaultService ? [defaultService] : [],
   })
   const [errors, setErrors] = useState<Errors>({})
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({})
   const [showSummary, setShowSummary] = useState(false)
   const [status, setStatus] = useState<Status>('idle')
-  const [finder, setFinder] = useState<FinderAnswers | null>(null)
-  const [includeFinder, setIncludeFinder] = useState(true)
-  const [finderText, setFinderText] = useState('')
+  /** Finder answers saved earlier in this tab: offered, never attached silently. */
+  const [finderSaved, setFinderSaved] = useState<string | null>(null)
   const [sentName, setSentName] = useState('')
 
-  // Pre-select a service from the URL, the remembered choice, or an in-page link
+  const id = (f: string) => `${uid}-${f}`
+
+  // Starting state: URL flag or service, the saved draft, and any finder handoff.
   useEffect(() => {
     startedAt.current = Date.now()
     // Native validation stays on without JavaScript; with it, our messages take over.
     if (formRef.current) formRef.current.noValidate = true
-    const fromUrl = new URLSearchParams(window.location.search).get('service')
-    const initial = isServiceSlug(fromUrl) ? fromUrl : (defaultService ?? rememberedService())
-    if (initial) {
-      // URL and sessionStorage only exist in the browser, so this has to run
-      // after hydration; reading them during render would break SSR markup.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setValues((v) => ({ ...v, service: initial }))
-      rememberService(initial)
+    const finder = loadFinderAnswers()
+    const start = initialEnquiry({ search: window.location.search, draft: loadDraft(), finder, defaultService })
+    // sessionStorage and the URL only exist in the browser, so this has to run
+    // after hydration; reading them during render would break the SSR markup.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setValues(start)
+    setFinderSaved(finder?.summary ?? null)
+    saveDraft(start)
+    ready.current = true
+    // The flags have done their job: drop them so Back or a reload can't re-apply them.
+    const url = new URL(window.location.href)
+    if (url.searchParams.has(FROM_PARAM) || url.searchParams.has('service')) {
+      url.searchParams.delete(FROM_PARAM)
+      url.searchParams.delete('service')
+      window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash)
     }
-    const saved = loadFinderAnswers()
-    if (saved) {
-      setFinder(saved)
-      setFinderText(saved.summary)
-      if (!initial && saved.recommended[0]) setValues((v) => ({ ...v, service: saved.recommended[0] }))
-    }
+    // An "Ask about…" link on the same page: that service only, earlier answers detached.
     const onSelect = (e: Event) => {
       const slug = (e as CustomEvent<string | null>).detail
-      if (isServiceSlug(slug)) setValues((v) => ({ ...v, service: slug }))
+      if (!isServiceSlug(slug)) return
+      setValues((v) => {
+        const next = { ...v, services: [slug], finderAttached: false }
+        saveDraft(next)
+        return next
+      })
+      setErrors((er) => ({ ...er, services: undefined }))
     }
     window.addEventListener(SERVICE_EVENT, onSelect)
     return () => window.removeEventListener(SERVICE_EVENT, onSelect)
   }, [defaultService])
 
-  function update(field: Field, value: string) {
+  function commit(next: EnquiryDraft, field?: Field) {
     if (!startedTracking.current) {
       startedTracking.current = true
       track('form_start')
     }
-    const next = { ...values, [field]: value }
     setValues(next)
-    if (field === 'service' && isServiceSlug(value)) rememberService(value)
-    if (touched[field] || showSummary) {
-      const e = validate(next)
-      setErrors((prev) => ({ ...prev, [field]: e[field] }))
+    if (ready.current) saveDraft(next)
+    const found = validate(next)
+    setErrors((prev) => {
+      const out = { ...prev }
+      if (field && (touched[field] || showSummary)) out[field] = found[field]
+      // Attaching or removing a complete summary changes whether the message is needed.
+      if (touched.message || showSummary) out.message = found.message
+      return out
+    })
+  }
+
+  function update(field: 'name' | 'email' | 'phone' | 'message', value: string) {
+    commit({ ...values, [field]: value }, field)
+  }
+
+  function toggleService(value: string) {
+    const cur = values.services
+    let next: string[]
+    if (value === GENERAL) next = cur.includes(GENERAL) ? [] : [GENERAL]
+    else {
+      const without = cur.filter((s) => s !== GENERAL)
+      next = without.includes(value) ? without.filter((s) => s !== value) : [...without, value]
     }
+    next.sort((a, b) => order(a) - order(b))
+    setTouched((t) => ({ ...t, services: true }))
+    commit({ ...values, services: next }, 'services')
   }
 
   function blur(field: Field) {
     setTouched((t) => ({ ...t, [field]: true }))
     const e = validate(values)
-    setErrors((prev) => ({ ...prev, [field]: values[field] ? e[field] : prev[field] }))
+    const filled = field === 'services' ? values.services.length > 0 : Boolean(values[field])
+    setErrors((prev) => ({ ...prev, [field]: filled ? e[field] : prev[field] }))
+  }
+
+  function attachFinder() {
+    if (!finderSaved) return
+    commit({ ...values, finderAttached: true, finderText: finderSaved })
+    requestAnimationFrame(() => finderRef.current?.focus())
+  }
+
+  function removeFinder() {
+    clearFinderAnswers()
+    setFinderSaved(null)
+    commit({ ...values, finderAttached: false, finderText: '' })
+    requestAnimationFrame(() => document.getElementById(id('services'))?.focus())
   }
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -124,7 +179,7 @@ export function ContactForm({ defaultService = null }: { defaultService?: Servic
 
     const found = validate(values)
     setErrors(found)
-    setTouched({ name: true, email: true, phone: true, service: true, message: true })
+    setTouched({ name: true, email: true, phone: true, services: true, message: true })
     if (Object.keys(found).length) {
       setShowSummary(true)
       requestAnimationFrame(() => summaryRef.current?.focus())
@@ -144,23 +199,25 @@ export function ContactForm({ defaultService = null }: { defaultService?: Servic
 
     submitting.current = true
     setStatus('submitting')
-    const serviceLabel = isServiceSlug(values.service) ? serviceBySlug[values.service].formLabel : GENERAL_ENQUIRY
-    const includeAnswers = finder && includeFinder && finderText.trim()
+    const serviceLabels = [...values.services].sort((a, b) => order(a) - order(b)).map(labelFor)
+    const finderText = values.finderAttached ? values.finderText.trim() : ''
+    const subjectServices =
+      serviceLabels.length > 2 ? `${serviceLabels.slice(0, 2).join(', ')} and more` : serviceLabels.join(' and ')
 
     try {
       const res = await fetch(formBackend.ajaxEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          _subject: `New website enquiry: ${serviceLabel}`,
+          _subject: `New website enquiry: ${subjectServices}`,
           _template: 'table',
           _captcha: 'false',
           name: values.name.trim(),
           email: values.email.trim(),
           phone: values.phone.trim() || 'Not provided',
-          service: serviceLabel,
-          message: values.message.trim(),
-          ...(includeAnswers ? { support_finder_answers: finderText.trim() } : {}),
+          services: serviceLabels.join(', '),
+          message: values.message.trim() || 'No extra message. Please see the support finder answers.',
+          ...(finderText ? { support_finder_answers: finderText } : {}),
         }),
       })
       let ok = res.ok
@@ -174,7 +231,8 @@ export function ContactForm({ defaultService = null }: { defaultService?: Servic
       if (!ok) throw new Error('Submission not accepted')
       setSentName(values.name.trim().split(/\s+/)[0])
       setStatus('success')
-      track('form_success', { service: isServiceSlug(values.service) ? values.service : 'general' })
+      clearEnquiryContext()
+      track('form_success', { services: values.services.join(',') || 'none', finder: finderText ? 'yes' : 'no' })
       requestAnimationFrame(() => successRef.current?.focus())
     } catch {
       setStatus('error')
@@ -184,10 +242,10 @@ export function ContactForm({ defaultService = null }: { defaultService?: Servic
     }
   }
 
-  const id = (f: string) => `${uid}-${f}`
   const describedBy = (f: Field, hint?: boolean) =>
     [hint ? id(`${f}-hint`) : '', errors[f] ? id(`${f}-error`) : ''].filter(Boolean).join(' ') || undefined
   const errorList = fieldOrder.filter((f) => errors[f])
+  const messageOptional = summaryIsComplete(values)
 
   if (status === 'success') {
     return (
@@ -201,7 +259,7 @@ export function ContactForm({ defaultService = null }: { defaultService?: Servic
         <p className="mt-4 max-w-[34rem] text-slate">
           I’ll read it personally and get back to you using the details you’ve given. If anything is urgent in the
           meantime, you’re welcome to call me on{' '}
-          <a href={site.phone.href} className="link tabular-nums">
+          <a href={site.phone.href} className="link whitespace-nowrap tabular-nums">
             {site.phone.display}
           </a>
           .
@@ -242,7 +300,14 @@ export function ContactForm({ defaultService = null }: { defaultService?: Servic
           <ul className="mt-3 list-disc space-y-1 pl-6">
             {errorList.map((f) => (
               <li key={f}>
-                <a href={`#${id(f)}`} className="link" onClick={(ev) => { ev.preventDefault(); document.getElementById(id(f))?.focus() }}>
+                <a
+                  href={`#${id(f)}`}
+                  className="link"
+                  onClick={(ev) => {
+                    ev.preventDefault()
+                    document.getElementById(id(f))?.focus()
+                  }}
+                >
                   {errors[f]}
                 </a>
               </li>
@@ -252,7 +317,7 @@ export function ContactForm({ defaultService = null }: { defaultService?: Servic
       ) : null}
 
       <div className="grid gap-x-6 gap-y-6 sm:grid-cols-2">
-        <div>
+        <div className="sm:col-span-2">
           <label htmlFor={id('name')} className="field-label">
             Name
           </label>
@@ -310,36 +375,73 @@ export function ContactForm({ defaultService = null }: { defaultService?: Servic
           />
           <FieldError id={id('phone-error')} msg={errors.phone} />
         </div>
-        <div>
-          <label htmlFor={id('service')} className="field-label">
-            {labels.service}
-          </label>
-          <select
-            id={id('service')}
-            name="service"
-            required
-            className="field"
-            value={values.service}
-            onChange={(e) => update('service', e.target.value)}
-            onBlur={() => blur('service')}
-            aria-invalid={errors.service ? true : undefined}
-            aria-describedby={describedBy('service')}
-          >
-            <option value="" disabled>
-              Please choose
-            </option>
-            {services.map((s) => (
-              <option key={s.slug} value={s.slug}>
-                {s.formLabel}
-              </option>
+
+        <fieldset className="sm:col-span-2" aria-describedby={describedBy('services', true)}>
+          <legend className="field-label">What would you like help with?</legend>
+          <p id={id('services-hint')} className="field-hint">
+            Choose any that apply. We’ll confirm exactly what you need when we talk.
+          </p>
+          <div className="grid gap-2 sm:grid-cols-2" data-invalid={errors.services ? 'true' : undefined}>
+            {choices.map((c, i) => (
+              <label key={c.value} className={cn('choice', c.value === GENERAL && 'sm:col-span-2')}>
+                <input
+                  id={i === 0 ? id('services') : undefined}
+                  type="checkbox"
+                  name={`help_${c.value}`}
+                  value={c.label}
+                  checked={values.services.includes(c.value)}
+                  onChange={() => toggleService(c.value)}
+                  onBlur={() => blur('services')}
+                  aria-invalid={errors.services ? true : undefined}
+                />
+                <span>{c.label}</span>
+              </label>
             ))}
-            <option value={GENERAL}>{GENERAL_ENQUIRY}</option>
-          </select>
-          <FieldError id={id('service-error')} msg={errors.service} />
-        </div>
+          </div>
+          <FieldError id={id('services-error')} msg={errors.services} />
+        </fieldset>
+
+        {values.finderAttached ? (
+          <div className="rounded-sm border border-teal/30 bg-mint/60 p-5 sm:col-span-2" data-finder-attached="true">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <label htmlFor={id('finder-text')} className="font-semibold text-navy">
+                Your support finder answers
+              </label>
+              <button type="button" onClick={removeFinder} className="link text-[0.9375rem]">
+                Remove these answers
+              </button>
+            </div>
+            <p id={id('finder-hint')} className="mt-1 text-[0.9375rem] text-slate">
+              These will be sent with your message. Feel free to edit them.
+            </p>
+            <textarea
+              ref={finderRef}
+              id={id('finder-text')}
+              rows={7}
+              className="field mt-3 min-h-[11rem] bg-white text-[0.96875rem] [field-sizing:content]"
+              value={values.finderText}
+              onChange={(e) => commit({ ...values, finderText: e.target.value })}
+              aria-describedby={id('finder-hint')}
+            />
+          </div>
+        ) : finderSaved ? (
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-sm border border-line bg-ivory px-5 py-4 text-[0.96875rem] sm:col-span-2" data-finder-offer="true">
+            <span className="text-slate">You completed the support finder earlier.</span>
+            <span className="flex gap-5">
+              <button type="button" onClick={attachFinder} className="link font-medium">
+                Add my answers
+              </button>
+              <button type="button" onClick={removeFinder} className="link text-slate">
+                Forget them
+              </button>
+            </span>
+          </div>
+        ) : null}
+
         <div className="sm:col-span-2">
           <label htmlFor={id('message')} className="field-label">
-            Message
+            Message{' '}
+            {messageOptional ? <span className="font-normal text-slate">(optional: your answers cover the basics)</span> : null}
           </label>
           <p id={id('message-hint')} className="field-hint">
             A little about your business and what you need is plenty. Please don’t include bank details, passwords or
@@ -349,8 +451,8 @@ export function ContactForm({ defaultService = null }: { defaultService?: Servic
             id={id('message')}
             name="message"
             rows={5}
-            required
-            className="field min-h-[9rem] resize-y"
+            required={!messageOptional}
+            className="field min-h-[8.5rem] resize-y"
             value={values.message}
             onChange={(e) => update('message', e.target.value)}
             onBlur={() => blur('message')}
@@ -359,40 +461,6 @@ export function ContactForm({ defaultService = null }: { defaultService?: Servic
           />
           <FieldError id={id('message-error')} msg={errors.message} />
         </div>
-
-        {finder ? (
-          <div className="rounded-sm border border-teal/30 bg-mint/60 p-5 sm:col-span-2">
-            <div className="flex items-start gap-3">
-              <input
-                id={id('include-finder')}
-                type="checkbox"
-                className="mt-1 h-5 w-5 flex-none accent-teal-700"
-                checked={includeFinder}
-                onChange={(e) => setIncludeFinder(e.target.checked)}
-              />
-              <label htmlFor={id('include-finder')} className="font-medium text-navy">
-                Include my support finder answers
-                <span className="mt-0.5 block text-[0.9375rem] font-normal text-slate">
-                  These are only sent if this box is ticked. You can edit them below.
-                </span>
-              </label>
-            </div>
-            {includeFinder ? (
-              <>
-                <label htmlFor={id('finder-text')} className="sr-only">
-                  Support finder answers
-                </label>
-                <textarea
-                  id={id('finder-text')}
-                  rows={5}
-                  className="field mt-4 bg-white text-[0.9375rem]"
-                  value={finderText}
-                  onChange={(e) => setFinderText(e.target.value)}
-                />
-              </>
-            ) : null}
-          </div>
-        ) : null}
       </div>
 
       {/* Honeypot: hidden from people, tempting to bots */}
@@ -408,7 +476,7 @@ export function ContactForm({ defaultService = null }: { defaultService?: Servic
           </p>
           <p className="mt-2">
             Nothing you’ve typed has been lost. Please try again in a moment, or contact me directly on{' '}
-            <a href={site.phone.href} className="link tabular-nums">
+            <a href={site.phone.href} className="link whitespace-nowrap tabular-nums">
               {site.phone.display}
             </a>{' '}
             or at{' '}
@@ -423,7 +491,7 @@ export function ContactForm({ defaultService = null }: { defaultService?: Servic
       <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="submit"
-          className={cn('btn btn-primary min-w-[15rem] justify-center', status === 'submitting' && 'cursor-wait')}
+          className={cn('btn btn-primary justify-center sm:min-w-[15rem]', status === 'submitting' && 'cursor-wait')}
           disabled={status === 'submitting'}
           aria-disabled={status === 'submitting' || undefined}
         >
