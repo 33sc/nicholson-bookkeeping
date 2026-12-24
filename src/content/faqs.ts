@@ -68,7 +68,7 @@ export const faqs: Faq[] = [
     id: 'getting-started',
     group: 'getting-started',
     q: 'How do I get started?',
-    a: `Call me on ${site.phone.display}, email me or send a message using the contact form. Tell me a little about your business and what you’d like help with, and we’ll take it from there.`,
+    a: `Call me on ${site.phone.display}, email me or send a message using the contact form. Tell me a little about your business and what you’d like help with. We’ll have a quick chat about where things are, and I’ll explain what I’d suggest, and what’s included, before anything starts.`,
   },
 ]
 

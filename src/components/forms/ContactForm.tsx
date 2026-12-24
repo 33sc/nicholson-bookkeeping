@@ -257,7 +257,9 @@ export function ContactForm({ defaultService = null }: { defaultService?: Servic
           Thank you{sentName ? `, ${sentName}` : ''}. Your message is on its way.
         </h3>
         <p className="mt-4 max-w-[34rem] text-slate">
-          I’ll read it personally and get back to you using the details you’ve given. If anything is urgent in the
+          I’ll read it personally and get back to you using the details you’ve given.
+          {site.responseExpectation ? ` ${site.responseExpectation}` : ''} When we speak, we’ll talk through where
+          things stand and I’ll explain what I’d suggest before anything starts. If anything is urgent in the
           meantime, you’re welcome to call me on{' '}
           <a href={site.phone.href} className="link whitespace-nowrap tabular-nums">
             {site.phone.display}

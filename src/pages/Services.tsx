@@ -56,7 +56,7 @@ export default function Services() {
               Six ways I can <span className="accent">help.</span>
             </h2>
             <p className="max-w-measure text-slate lg:pb-2">
-              Most clients use more than one. We’ll agree exactly what’s included before we start, so you always know what I’m looking after.
+              Use one on its own or combine a few. We’ll agree exactly what’s included before we start, so you always know what I’m looking after.
             </p>
           </div>
 

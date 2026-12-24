@@ -1,5 +1,5 @@
 import { features } from '@/config/site'
-import { credentials, experience, reviewSummary } from '@/content/trust'
+import { trustMarks, experience, reviewSummary } from '@/content/trust'
 import { cn } from '@/lib/cn'
 
 /**
@@ -13,7 +13,7 @@ function hasTrustItems() {
   return Boolean(
     (features.reviewSummary && reviewSummary) ||
       (features.experience && experience) ||
-      (features.credentials && credentials.length),
+      (features.credentials && trustMarks.length),
   )
 }
 
@@ -21,7 +21,7 @@ export function TrustBar({ dark = false, className }: { dark?: boolean; classNam
   if (!hasTrustItems()) return null
   const review = features.reviewSummary ? reviewSummary : null
   const exp = features.experience ? experience : null
-  const marks = features.credentials ? credentials : []
+  const marks = features.credentials ? trustMarks : []
   const muted = dark ? 'text-white/70' : 'text-slate'
   const strong = dark ? 'text-white' : 'text-navy'
 

@@ -1,6 +1,7 @@
 import { PageHero } from '@/components/sections/PageHero'
 import { EmailText } from '@/components/ui/EmailText'
 import { site } from '@/config/site'
+import { business } from '@/config/business'
 
 /**
  * Privacy policy. Describes how THIS website actually works. Jackie should
@@ -89,6 +90,12 @@ export default function Privacy() {
               Under UK data protection law you have the right to ask for a copy of the information held about you, and
               to ask for it to be corrected or deleted. To do so, please get in touch using the details above.
             </p>
+            {business.icoRegistrationNumber ? (
+              <p>
+                {site.name} is registered with the Information Commissioner’s Office, registration number{' '}
+                {business.icoRegistrationNumber}.
+              </p>
+            ) : null}
             <p>
               If you’re unhappy with how your information has been handled, you can complain to the Information
               Commissioner’s Office at <a href="https://ico.org.uk/">ico.org.uk</a>.

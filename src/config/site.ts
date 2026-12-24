@@ -1,25 +1,24 @@
 /**
  * SITE CONFIGURATION
  * ------------------------------------------------------------------
- * One place for business details and feature switches.
- *
- * RULE: only genuine, verified information goes here. Anything set to
- * `null`, `false` or an empty array is hidden from the public website
- * automatically. See CLIENT_INFORMATION_NEEDED.md for what is missing
- * and REDESIGN_NOTES.md for how to update each item.
+ * Fixed site settings. Business details (phone, email, hours, profiles,
+ * areas, credentials, reviews…) are edited in src/config/business.ts and
+ * flow through here, so components keep importing `site` and `features`.
  */
+import { business, publish } from '@/config/business'
+
+export type { OpeningHours } from '@/config/business'
 
 export interface SocialProfile {
   label: string
   url: string
 }
 
-export interface OpeningHours {
-  /** e.g. 'Monday to Friday' */
-  days: string
-  /** e.g. '9am to 5pm' */
-  hours: string
-}
+const social: SocialProfile[] = [
+  ...(business.facebookUrl ? [{ label: 'Facebook', url: business.facebookUrl }] : []),
+  ...(business.googleBusinessProfileUrl ? [{ label: 'Google', url: business.googleBusinessProfileUrl }] : []),
+  ...business.otherProfiles,
+]
 
 export const site = {
   name: 'Nicholson Bookkeeping Solutions',
@@ -30,62 +29,32 @@ export const site = {
   /** Canonical production URL (no trailing slash). */
   url: 'https://www.nicholsonbookkeepingsolutions.co.uk',
 
-  phone: {
-    display: '07729 028009',
-    href: 'tel:+447729028009',
-    e164: '+447729028009',
-  },
-
-  /** Existing working inbox. Keep until a branded mailbox is actually set up. */
-  email: 'nicholsonbookkeepingsolutions@gmail.com',
-
-  /**
-   * Verified social profiles only. The previous site linked to a Facebook
-   * *search* page, not a profile, so it is hidden until the real URL is
-   * supplied. Example: { label: 'Facebook', url: 'https://www.facebook.com/…' }
-   */
-  social: [] as SocialProfile[],
-
-  /** Public address. Leave null unless Jackie wants it published. */
-  address: null as null | {
-    streetAddress?: string
-    addressLocality: string
-    addressRegion?: string
-    postalCode?: string
-  },
-
-  /** Areas served, e.g. ['Portsmouth', 'Hampshire']. Not yet confirmed. */
-  serviceArea: [] as string[],
-
-  /** Leave empty until confirmed by Jackie. */
-  openingHours: [] as OpeningHours[],
-
-  /** e.g. 'I usually reply within one working day.' Not yet confirmed. */
-  responseExpectation: null as string | null,
+  phone: business.phone,
+  email: business.email,
+  /** Verified profiles only (built from business.ts) */
+  social,
+  address: business.address,
+  serviceArea: business.serviceArea,
+  openingHours: business.openingHours,
+  responseExpectation: business.responseExpectation,
+  workingArrangements: business.workingArrangements,
 
   /** Signature line under Jackie's letters. */
   signoff: 'Jackie Nicholson',
-} as const
+}
 
 /**
  * FEATURE FLAGS
- * Turn sections on only when genuine content exists.
+ * The content switches live in business.ts → publish.
  */
 export const features = {
-  /** Shows the testimonials section, the "Reviews" nav item and review schema. */
-  testimonials: false,
-  /** Shows verified qualifications, memberships and software certifications. */
-  credentials: false,
-  /** Shows the verified review rating (content/trust.ts → reviewSummary). */
-  reviewSummary: false,
-  /** Shows the confirmed experience statement (content/trust.ts → experience). */
-  experience: false,
+  ...publish,
   /**
    * Southsea Design credit in the footer. Only switch on once the credit has
    * been approved by the client.
    */
   designCredit: false,
-} as const
+}
 
 export const designCredit = {
   label: 'Website by Southsea Design',

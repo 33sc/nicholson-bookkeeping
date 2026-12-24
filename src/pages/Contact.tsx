@@ -10,7 +10,7 @@ export default function Contact() {
           <Breadcrumbs />
         </div>
       </div>
-      <ContactSection headingLevel="h1" id="contact" />
+      <ContactSection headingLevel="h1" id="contact" showNextSteps />
       <FaqSection
         id="contact-faqs"
         ids={['getting-started', 'organised', 'behind']}

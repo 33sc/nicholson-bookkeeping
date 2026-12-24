@@ -56,7 +56,7 @@ export function FaqSection({
           </h2>
           <p className="mt-6 max-w-[24rem] text-slate">
             {intro ??
-              'No question is too small. If yours isn’t answered here, just ask. I’m always happy to explain.'}
+              'No question is too small. If yours isn’t answered here, just ask.'}
           </p>
           {showContact ? (
           <div className="mt-8 space-y-3 text-[0.96875rem]" data-track-location="faq-aside">

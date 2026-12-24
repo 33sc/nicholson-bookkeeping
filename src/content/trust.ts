@@ -1,10 +1,14 @@
 /**
- * TRUST CONTENT: commitments, process, testimonials, credentials.
+ * TRUST CONTENT
  * ------------------------------------------------------------------
- * Testimonials and credentials are EMPTY on purpose. The components that
- * display them stay hidden until genuine, approved content is added here
- * AND the matching flag in src/config/site.ts is switched on.
+ * Site copy (commitments, process) lives here. Reviews, credentials, the
+ * rating and the experience line are business facts: edit them in
+ * src/config/business.ts. They stay hidden until filled in AND switched on
+ * in business.ts → publish.
  */
+import { business, type Credential as BusinessCredential } from '@/config/business'
+
+export type { Testimonial, CaseStudy, ReviewSummary } from '@/config/business'
 
 /** Service commitments, shown on the About page ("What you can count on"). */
 export const commitments = [
@@ -18,7 +22,7 @@ export const commitments = [
   },
   {
     title: 'Support with overdue books',
-    text: 'However far behind things are, we can start from where you are.',
+    text: 'However far behind things are, we’ll work through it together, one step at a time.',
   },
   {
     title: 'Personal bookkeeping support',
@@ -49,71 +53,23 @@ export const processSteps = [
   },
 ]
 
-export interface Testimonial {
-  quote: string
-  name: string
-  /** Only with the client's permission */
-  business?: string
-  occupation?: string
-  /** e.g. 'Google review' */
-  source?: string
-  sourceUrl?: string
-  /** Path under /public, e.g. '/images/clients/jane.webp' */
-  photo?: string
-  logo?: string
-  /** Service slugs this review relates to, to show it on those pages */
-  services?: string[]
+export interface Credential extends BusinessCredential {
+  kind: 'qualification' | 'membership' | 'software' | 'insurance' | 'registration'
 }
 
-/** Approved testimonials only. Leave empty until Jackie supplies them. */
-export const testimonials: Testimonial[] = []
+export const testimonials = business.testimonials
+export const featuredStory = business.featuredStory
+export const reviewSummary = business.reviewSummary
+export const experience = business.experience
 
-export interface CaseStudy {
-  title: string
-  challenge: string
-  work: string
-  outcome: string
-  quote?: Testimonial
-}
+/** All credentials, tagged with their group for the About page. */
+export const credentials: Credential[] = [
+  ...business.qualifications.map((c) => ({ ...c, kind: 'qualification' as const })),
+  ...business.memberships.map((c) => ({ ...c, kind: 'membership' as const })),
+  ...business.software.map((c) => ({ ...c, kind: 'software' as const })),
+  ...business.insurance.map((c) => ({ ...c, kind: 'insurance' as const })),
+  ...business.registrations.map((c) => ({ ...c, kind: 'registration' as const })),
+]
 
-/** A future featured customer story. Leave null until genuine and approved. */
-export const featuredStory: CaseStudy | null = null
-
-export interface Credential {
-  /** Groups the item on the About page and in the homepage trust bar */
-  kind: 'qualification' | 'membership' | 'software'
-  /** e.g. 'Association of Accounting Technicians' */
-  name: string
-  /** e.g. 'Licensed member' – exactly as the organisation describes it */
-  detail?: string
-  /** Path under /public to an approved logo file */
-  logo?: string
-  url?: string
-}
-
-/** Verified memberships, qualifications and software certifications only. */
-export const credentials: Credential[] = []
-
-/**
- * A verified review rating, e.g. from Google Business Profile. Only add the
- * figures exactly as the source shows them, with a link to the source.
- * Shown in the homepage trust bar when features.reviewSummary is on.
- */
-export interface ReviewSummary {
-  /** e.g. 'Google' */
-  source: string
-  /** e.g. 5 or 4.9, out of 5 */
-  rating: number
-  /** Number of reviews the rating is based on */
-  count: number
-  url: string
-}
-
-export const reviewSummary: ReviewSummary | null = null
-
-/**
- * A confirmed experience statement in Jackie's words, e.g. 'Bookkeeping
- * since 2009'. Shown in the homepage trust bar and on the About page when
- * features.experience is on.
- */
-export const experience: string | null = null
+/** The marks shown in the homepage trust bar (not insurance or registrations). */
+export const trustMarks = credentials.filter((c) => c.kind === 'qualification' || c.kind === 'membership' || c.kind === 'software')

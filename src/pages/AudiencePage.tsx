@@ -126,6 +126,12 @@ export default function AudiencePage({ slug }: { slug: AudiencePageContent['slug
               )
             })}
           </ul>
+          <p className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-slate">
+            Not sure which of these you need?
+            <a href="/support-finder/" className="arrow-link" data-track="cta_click" data-track-label={`finder-${a.slug}`}>
+              Try the support finder <Icon name="arrow" size={16} />
+            </a>
+          </p>
         </div>
       </section>
 
@@ -145,11 +151,12 @@ export default function AudiencePage({ slug }: { slug: AudiencePageContent['slug
         </div>
       </section>
 
-      <FaqSection id="audience-faqs" ids={a.faqIds} className="border-t border-line" />
+      <FaqSection id="audience-faqs" ids={a.faqIds} intro={a.faqIntro} className="border-t border-line" />
 
       <CtaBand
         service={a.enquiryService}
         location="audience-cta"
+        text={a.ctaText}
         title={
           <>
             {phrases[slug].cta[0]}

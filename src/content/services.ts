@@ -253,12 +253,12 @@ export const services: Service[] = [
         text: 'No more last-minute scramble when the return is due.',
       },
       {
-        title: 'Compliance handled with care',
-        text: 'Returns prepared and submitted in line with the current requirements.',
+        title: 'Making Tax Digital, covered',
+        text: 'Returns submitted digitally, the way HMRC now requires.',
       },
       {
         title: 'Clear explanations',
-        text: 'If something on your return needs explaining, I’ll explain it in plain English.',
+        text: 'If a figure on your return doesn’t make sense, I’ll talk you through it.',
       },
     ],
     faqIds: ['mtd', 'what-does-a-bookkeeper-do', 'getting-started'],
@@ -276,7 +276,7 @@ export const services: Service[] = [
     shortName: 'Payroll',
     formLabel: 'Payroll',
     headline: 'Take the pressure out of payday.',
-    summary: 'Payslips, RTI submissions and auto-enrolment, handled with care.',
+    summary: 'Payslips, RTI submissions and pension duties, all taken care of.',
     intro:
       'If you employ staff, I can run your payroll for you, including payslips, Real Time Information (RTI) submissions to HMRC and workplace pension auto-enrolment. Payday runs smoothly and you have one less thing to think about.',
     featured: false,
@@ -323,8 +323,8 @@ export const services: Service[] = [
         text: 'Your payroll is taken care of, so you can get on with your week.',
       },
       {
-        title: 'Done properly',
-        text: 'Payslips, RTI and pension duties handled with care and attention to detail.',
+        title: 'Attention to detail',
+        text: 'Payslips, RTI submissions and pension duties checked carefully before they go out.',
       },
       {
         title: 'Someone to ask',
@@ -440,7 +440,7 @@ export const services: Service[] = [
       },
       {
         title: 'Anyone who’s been putting it off',
-        text: 'However long it’s been, we can start from where you are.',
+        text: 'However long it’s been, it’s worth making a start.',
       },
     ],
     included: [

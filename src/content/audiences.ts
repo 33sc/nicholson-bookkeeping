@@ -87,6 +87,12 @@ export interface AudiencePageContent {
   navLabel: string
   title: string
   intro: string
+  /** One-line summary for the /who-i-help/ index (not a repeat of the intro) */
+  summary: string
+  /** Closing call-to-action text */
+  ctaText: string
+  /** Intro above the page's FAQs */
+  faqIntro: string
   situations: string[]
   servicesIntro: string
   services: { slug: ServiceSlug; note?: string }[]
@@ -110,7 +116,7 @@ const approachCommon = {
   },
   noJudgement: {
     title: 'No judgement, whatever the state of things',
-    text: 'However far behind the paperwork is, we can start from where you are.',
+    text: 'Falling behind happens. You’ll get practical help, not a lecture.',
   },
 }
 
@@ -122,6 +128,9 @@ export const audiencePages: AudiencePageContent[] = [
     title: 'You run the business. I’ll keep the books in order.',
     intro:
       'Working for yourself means wearing every hat, including the one marked “paperwork”. I help sole traders and self-employed professionals keep their income and expense records tidy through the year, and prepare their Self Assessment tax returns.',
+    summary: 'Bookkeeping and tax returns for people who work for themselves, so the paperwork stops eating into your evenings.',
+    ctaText: 'Tell me what you do and how you keep track of things at the moment, and I’ll suggest the simplest way forward.',
+    faqIntro: 'If you work for yourself and your question isn’t covered here, just ask.',
     situations: [
       'Receipts collect in your wallet, your car and your inbox.',
       'The books get done late at night, when you’re already tired.',
@@ -152,6 +161,9 @@ export const audiencePages: AudiencePageContent[] = [
     title: 'Dependable support for the numbers behind your business.',
     intro:
       'As a business grows, so does the admin. I provide ongoing bookkeeping, VAT returns and payroll for small businesses, with one person you can call who understands how your business works.',
+    summary: 'Bookkeeping, VAT returns and payroll from one person who understands how your business runs.',
+    ctaText: 'Tell me what the business does and which parts of the admin take up most of your time, and we’ll work out where I can help.',
+    faqIntro: 'If you have a question about your business that isn’t covered here, just ask.',
     situations: [
       'Bookkeeping keeps slipping down the to-do list.',
       'VAT quarters seem to come round faster each time.',
@@ -189,6 +201,9 @@ export const audiencePages: AudiencePageContent[] = [
     title: 'Straightforward bookkeeping for contractors and subcontractors.',
     intro:
       'Construction work brings its own paperwork, from contractors’ monthly CIS returns to the deductions taken from subcontractors’ pay. I help contractors and subcontractors stay on top of CIS alongside their everyday bookkeeping and tax returns.',
+    summary: 'CIS returns, deduction records, bookkeeping and tax returns for contractors and subcontractors.',
+    ctaText: 'Tell me about the work you do and where the paperwork has got to. A rough idea is plenty to start with.',
+    faqIntro: 'If you have a CIS or bookkeeping question that isn’t covered here, just ask.',
     situations: [
       'Invoices and receipts live in the van.',
       'If you’re a contractor, monthly CIS returns are easy to lose track of.',

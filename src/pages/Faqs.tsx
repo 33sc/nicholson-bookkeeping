@@ -15,7 +15,7 @@ export default function Faqs() {
             Questions people <span className="accent">often ask</span>
           </>
         }
-        intro="No question is too small. If yours isn’t answered here, just ask. I’m always happy to explain."
+        intro="Straightforward answers about bookkeeping, tax returns and getting started. If your question isn’t here, just ask."
       />
       <section aria-label="Frequently asked questions" className="section bg-white">
         <div className="wrap grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
@@ -58,6 +58,7 @@ export default function Faqs() {
       </section>
       <CtaBand
         location="faq-cta"
+        text="Send me your question, however small, and I’ll answer it personally."
         title={
           <>
             Can’t see your question? <span className="accent">Just ask.</span>

@@ -1,5 +1,4 @@
 import { WhoIHelpTabs } from '@/components/sections/WhoIHelpTabs'
-import { HowItWorks } from '@/components/sections/HowItWorks'
 import { CtaBand } from '@/components/sections/CtaBand'
 import { audiencePages } from '@/content/audiences'
 import { Illustration } from '@/components/illustrations'
@@ -20,7 +19,7 @@ export default function WhoIHelp() {
       slug: a.slug,
       label: a.label,
       title: a.title,
-      intro: a.intro,
+      intro: a.summary,
       href: `/who-i-help/${a.slug}/`,
       illustration: a.illustration,
     })),
@@ -53,9 +52,9 @@ export default function WhoIHelp() {
           </ul>
         </div>
       </section>
-      <HowItWorks className="bg-white" />
       <CtaBand
         location="who-cta"
+        text="Sole trader, growing business or out on site, tell me a little about your work and I’ll suggest where to start."
         title={
           <>
             Whatever kind of work you do, <span className="accent">let’s talk.</span>

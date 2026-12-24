@@ -10,13 +10,14 @@ import { Icon } from '@/components/ui/Icon'
 import { site } from '@/config/site'
 
 /** Page-specific wording, so no two service pages read the same. */
-const phrases: Record<ServiceSlug, { faq: string; cta: string; pains: [string, string]; painsLead: string; ctaText: string }> = {
+const phrases: Record<ServiceSlug, { faq: string; cta: string; pains: [string, string]; painsLead: string; ctaText: string; included: string }> = {
   bookkeeping: {
     faq: 'bookkeeping',
     cta: 'your bookkeeping',
     pains: ['Does this sound like ', 'your books?'],
     painsLead: 'Everyday bookkeeping is easy to put off, until suddenly it isn’t.',
     ctaText: 'Tell me how you keep your records at the moment, however informal, and we’ll work out the simplest way forward.',
+    included: 'We’ll agree exactly what’s included, and how often, before we start.',
   },
   'self-assessment': {
     faq: 'Self Assessment',
@@ -24,6 +25,7 @@ const phrases: Record<ServiceSlug, { faq: string; cta: string; pains: [string, s
     pains: ['Dreading ', 'the tax return?'],
     painsLead: 'You’re far from the only one. Most people would rather do almost anything else.',
     ctaText: 'Get in touch whenever you’re ready. I’ll explain what I need from you in plain English.',
+    included: 'Before anything starts, I’ll tell you exactly what I need from you.',
   },
   'vat-returns': {
     faq: 'VAT returns',
@@ -31,6 +33,7 @@ const phrases: Record<ServiceSlug, { faq: string; cta: string; pains: [string, s
     pains: ['Does VAT day ', 'creep up on you?'],
     painsLead: 'Quarterly deadlines have a habit of arriving at the busiest moment.',
     ctaText: 'Tell me a little about your business and how you record your VAT today, and we’ll take it from there.',
+    included: 'We’ll agree what’s included, and how your records reach me each quarter, before we start.',
   },
   payroll: {
     faq: 'payroll',
@@ -38,6 +41,7 @@ const phrases: Record<ServiceSlug, { faq: string; cta: string; pains: [string, s
     pains: ['Is payday more stressful ', 'than it should be?'],
     painsLead: 'Paying your team correctly shouldn’t take over your week.',
     ctaText: 'Whether you employ one person or several, let’s talk about how your payroll runs now.',
+    included: 'We’ll agree how often you pay your staff, and exactly what’s included, before the first pay run.',
   },
   'cis-support': {
     faq: 'CIS',
@@ -45,13 +49,15 @@ const phrases: Record<ServiceSlug, { faq: string; cta: string; pains: [string, s
     pains: ['Is CIS paperwork ', 'piling up?'],
     painsLead: 'Time on site is time away from the admin, and CIS doesn’t wait.',
     ctaText: 'Contractor or subcontractor, tell me where things stand and I’ll explain how I can help.',
+    included: 'Contractor, subcontractor or both, we’ll agree what’s included before we start.',
   },
   'catch-up-bookkeeping': {
     faq: 'catching up',
     cta: 'getting you up to date',
     pains: ['Has it all got ', 'a bit behind?'],
-    painsLead: 'It happens to far more people than you’d think. Wherever things stand, we can start from there.',
+    painsLead: 'It happens to far more people than you’d think, usually because work and life got busy.',
     ctaText: 'There’s no need to tidy anything up first, and no judgement. Just tell me roughly where things are.',
+    included: 'We’ll agree which period to bring up to date, and what’s included, before we start.',
   },
 }
 
@@ -108,7 +114,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
               </h2>
             </div>
             <p className="max-w-measure text-slate lg:pb-2">
-              Every business is different, so we’ll agree exactly what’s included before we start.
+              {phrases[slug].included}
             </p>
           </div>
           <ol className="mt-12 grid gap-x-12 border-t border-navy/15 md:grid-cols-2">
@@ -181,7 +187,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
       <FaqSection
         id="service-faqs"
         ids={s.faqIds}
-        intro={`Anything else you’d like to know about ${phrases[slug].faq}? Just ask. I’m always happy to explain.`}
+        intro={`Anything else you’d like to know about ${phrases[slug].faq}? Call or message me and I’ll talk you through it.`}
         title={
           <>
             Questions about <span className="accent">{phrases[slug].faq}</span>

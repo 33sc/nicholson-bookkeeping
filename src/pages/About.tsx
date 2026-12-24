@@ -29,6 +29,8 @@ const credentialGroups: { kind: Credential['kind']; title: string }[] = [
   { kind: 'qualification', title: 'Qualifications' },
   { kind: 'membership', title: 'Memberships' },
   { kind: 'software', title: 'Software' },
+  { kind: 'insurance', title: 'Insurance' },
+  { kind: 'registration', title: 'Registrations' },
 ]
 
 export default function About() {
@@ -45,10 +47,10 @@ export default function About() {
         eyebrow="About Jackie"
         title={
           <>
-            The person <span className="accent">behind your books.</span>
+            The bookkeeper you’ll <span className="accent">actually speak to.</span>
           </>
         }
-        intro="Nicholson Bookkeeping Solutions is me, Jackie Nicholson. When you get in touch, you’re speaking to the person who will actually look after your books."
+        intro="I’m Jackie, the person behind Nicholson Bookkeeping Solutions. When you get in touch, I’ll be the one answering your questions and looking after your books."
         actions={
           <EnquiryLink location="about-hero" className="btn btn-primary">
             Speak to Jackie <Icon name="arrow" size={18} />
@@ -259,6 +261,7 @@ export default function About() {
 
       <CtaBand
         location="about-cta"
+        text="Tell me a little about where things stand and what you’d like help with, and I’ll take it from there."
         title={
           <>
             I’d love to hear <span className="accent">about your business.</span>
