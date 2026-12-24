@@ -8,7 +8,7 @@ import { EnquiryLink } from '@/components/ui/EnquiryLink'
 import { useRoute } from '@/lib/route-context'
 
 /** Pages that end without their own call to action get the footer's closing band. */
-const CLOSING_BAND_PATHS = ['/faqs/', '/privacy-policy/']
+const CLOSING_BAND_PATHS = ['/privacy-policy/']
 
 export function Footer() {
   const route = useRoute()

@@ -113,14 +113,18 @@ export default function AudiencePage({ slug }: { slug: AudiencePageContent['slug
               const s = serviceBySlug[sv]
               return (
                 <li key={sv}>
-                  <a href={`/services/${sv}/`} className="group flex h-full gap-5 rounded-md border border-line bg-white p-6 transition-colors hover:border-teal-700 sm:p-8">
-                    <ServiceGlyph slug={sv} className="h-10 w-10 text-navy" />
-                    <span className="flex-1">
+                  {/* Phones: icon, name and arrow share a row and the summary takes the full width */}
+                  <a
+                    href={`/services/${sv}/`}
+                    className="group grid h-full grid-cols-[auto_minmax(0,1fr)_auto] content-start gap-x-4 gap-y-3 rounded-md border border-line bg-white p-6 transition-colors hover:border-teal-700 sm:gap-x-5 sm:gap-y-2 sm:p-8"
+                  >
+                    <ServiceGlyph slug={sv} className="h-9 w-9 self-center text-navy sm:row-span-2 sm:h-10 sm:w-10 sm:self-start" />
+                    <span>
                       <span className="block font-serif text-[1.5rem] leading-tight text-navy group-hover:text-teal-700">{s.name}</span>
                       {note ? <span className="mt-1 block text-label font-semibold uppercase text-teal-700">{note}</span> : null}
-                      <span className="mt-2 block text-slate">{s.summary}</span>
                     </span>
-                    <Icon name="arrow" size={18} className="mt-1.5 text-slate-500 group-hover:text-teal-700" />
+                    <Icon name="arrow" size={18} className="mt-1.5 text-slate-500 group-hover:text-teal-700 sm:row-span-2" />
+                    <span className="col-span-3 block text-slate sm:col-span-1 sm:col-start-2 sm:row-start-2">{s.summary}</span>
                   </a>
                 </li>
               )
