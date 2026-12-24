@@ -1,7 +1,7 @@
 import { Icon } from '@/components/ui/Icon'
 import { Illustration } from '@/components/illustrations'
 
-const questions = ['What best describes you?', 'What would you like help with?', 'How are you managing your books now?', 'How soon would you like support?']
+const questions = ['What best describes you?', 'What would you like help with?', 'How do you keep your records at the moment?', 'How soon would you like support?']
 
 export function FinderIntro() {
   return (

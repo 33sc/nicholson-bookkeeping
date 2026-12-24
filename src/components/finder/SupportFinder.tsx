@@ -61,7 +61,7 @@ const EMPTY: Answers = { describe: '', help: [], current: '', timing: '' }
 const STEPS = [
   { key: 'describe', title: 'What best describes you?', type: 'radio', options: DESCRIBE },
   { key: 'help', title: 'What would you like help with?', hint: 'Choose as many as you like.', type: 'checkbox', options: HELP },
-  { key: 'current', title: 'How are you currently managing your books?', type: 'radio', options: CURRENT },
+  { key: 'current', title: 'How do you keep your records at the moment?', type: 'radio', options: CURRENT },
   { key: 'timing', title: 'How soon would you like support?', type: 'radio', options: TIMING },
 ] as const
 
@@ -76,6 +76,13 @@ const ORDER: ServiceSlug[] = [
   'cis-support',
 ]
 
+/** What the visitor asked for themselves. Empty when they chose "I'm not sure". */
+function requested(a: Answers): ServiceSlug[] {
+  const set = new Set(a.help.map((h) => HELP.find((o) => o.id === h)?.service).filter((s): s is ServiceSlug => !!s))
+  return ORDER.filter((s) => set.has(s))
+}
+
+/** Suggestions only: shown on the summary, never ticked on the form for the visitor. */
 function recommend(a: Answers): ServiceSlug[] {
   const set = new Set<ServiceSlug>()
   for (const h of a.help) {
@@ -112,8 +119,10 @@ function notes(a: Answers): string[] {
     out.push('Not having a system yet is nothing to worry about. Part of getting started is agreeing a straightforward way of keeping your records.')
   if (a.current === 'bookkeeper')
     out.push('If you’re moving from another bookkeeper, mention it in your message and we can talk through what’s involved.')
-  if (a.help.includes('catch-up') || a.help.includes('not-sure'))
+  if (a.help.includes('catch-up'))
     out.push('However far behind things are, there’s no judgement here. We’ll start from where you are.')
+  if (a.help.includes('not-sure'))
+    out.push('Not being sure what you need is completely normal. We can work it out together when we talk.')
   if (a.timing === 'asap') out.push(`If it’s urgent, you’re welcome to call me on ${site.phone.display}.`)
   if (a.timing === 'exploring')
     out.push('There’s no pressure at all. Have a look around, and get in touch whenever you’re ready, even if it’s just a question.')
@@ -160,8 +169,11 @@ function personalSummary(a: Answers, recs: ServiceSlug[]) {
     ? `${who} and I’m not sure exactly what help I need yet.`
     : `${who} and would like help with ${joinList(wants)}.`
   const second = NOW[a.current] && WHEN[a.timing] ? `${NOW[a.current]} and ${WHEN[a.timing]}.` : ''
-  const third = recs.length
-    ? `The support finder suggested starting with ${joinList(recs.map((s) => serviceBySlug[s].name))}.`
+  // Only worth saying when the suggestions add something to what they asked for.
+  const asked = requested(a)
+  const extra = recs.some((s) => !asked.includes(s))
+  const third = recs.length && extra
+    ? `The support finder suggested ${joinList(recs.map((s) => serviceBySlug[s].name))} as a possible starting point.`
     : ''
   return [first, second, third].filter(Boolean).join('\n\n')
 }
@@ -245,7 +257,7 @@ export function SupportFinder() {
   const summary = done ? personalSummary(answers, recs) : ''
 
   function goToEnquiry() {
-    if (bring) saveFinderAnswers({ ...answers, recommended: recs, summary })
+    if (bring) saveFinderAnswers({ ...answers, requested: requested(answers), recommended: recs, summary })
     else clearFinderAnswers()
     track('cta_click', { location: 'finder-summary', brought: bring ? 'yes' : 'no' })
   }
@@ -382,7 +394,7 @@ export function SupportFinder() {
               {[
                 ['You are', label(DESCRIBE, answers.describe), 0],
                 ['Help with', answers.help.map((h) => label(HELP, h)).join(', '), 1],
-                ['Your books now', label(CURRENT, answers.current), 2],
+                ['Your records now', label(CURRENT, answers.current), 2],
                 ['Timing', label(TIMING, answers.timing), 3],
               ].map(([k, v, i]) => (
                 <div key={k as string} className="flex items-start justify-between gap-4">
@@ -422,7 +434,7 @@ export function SupportFinder() {
               ) : null}
               <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
                 <a
-                  href={bring ? enquiryHref(null, { fromFinder: true }) : enquiryHref(recs[0] ?? null)}
+                  href={enquiryHref(null, { fromFinder: bring })}
                   onClick={goToEnquiry}
                   className="btn btn-primary"
                 >

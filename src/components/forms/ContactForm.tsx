@@ -7,8 +7,10 @@ import {
   FROM_PARAM,
   GENERAL,
   SERVICE_EVENT,
+  attachFinder as attachFinderTo,
   clearEnquiryContext,
   clearFinderAnswers,
+  detachFinder,
   emptyDraft,
   initialEnquiry,
   loadDraft,
@@ -38,6 +40,10 @@ const choices: { value: string; label: string }[] = [
 ]
 const labelFor = (v: string) => (isServiceSlug(v) ? serviceBySlug[v].formLabel : GENERAL_ENQUIRY)
 const order = (v: string) => choices.findIndex((c) => c.value === v)
+const quoteList = (vals: string[]) => {
+  const q = [...vals].sort((a, b) => order(a) - order(b)).map((v) => `“${labelFor(v)}”`)
+  return q.length < 2 ? (q[0] ?? '') : `${q.slice(0, -1).join(', ')} and ${q[q.length - 1]}`
+}
 
 function summaryIsComplete(d: EnquiryDraft) {
   return d.finderAttached && d.finderText.trim().length >= COMPLETE_SUMMARY
@@ -81,6 +87,8 @@ export function ContactForm({ defaultService = null }: { defaultService?: Servic
   /** Finder answers saved earlier in this tab: offered, never attached silently. */
   const [finderSaved, setFinderSaved] = useState<string | null>(null)
   const [sentName, setSentName] = useState('')
+  /** Says what changed when finder answers are removed */
+  const [finderNotice, setFinderNotice] = useState('')
 
   const id = (f: string) => `${uid}-${f}`
 
@@ -113,7 +121,7 @@ export function ContactForm({ defaultService = null }: { defaultService?: Servic
       const slug = (e as CustomEvent<string | null>).detail
       if (!isServiceSlug(slug)) return
       setValues((v) => {
-        const next = { ...v, services: [slug], finderAttached: false }
+        const next = { ...v, services: [slug], finderServices: [], finderAttached: false }
         saveDraft(next)
         return next
       })
@@ -154,7 +162,10 @@ export function ContactForm({ defaultService = null }: { defaultService?: Servic
     }
     next.sort((a, b) => order(a) - order(b))
     setTouched((t) => ({ ...t, services: true }))
-    commit({ ...values, services: next }, 'services')
+    setFinderNotice('')
+    // Once the visitor changes a tick themselves, it's theirs: removing the answers won't touch it.
+    const finderServices = values.finderServices.filter((s) => s !== value && next.includes(s))
+    commit({ ...values, services: next, finderServices }, 'services')
   }
 
   function blur(field: Field) {
@@ -165,15 +176,30 @@ export function ContactForm({ defaultService = null }: { defaultService?: Servic
   }
 
   function attachFinder() {
-    if (!finderSaved) return
-    commit({ ...values, finderAttached: true, finderText: finderSaved })
+    const saved = loadFinderAnswers()
+    if (!finderSaved || !saved) return
+    setFinderNotice('')
+    commit(attachFinderTo(values, { ...saved, summary: finderSaved }), 'services')
     requestAnimationFrame(() => finderRef.current?.focus())
   }
 
   function removeFinder() {
+    const removed = values.finderServices.filter((s) => values.services.includes(s))
+    const next = detachFinder(values)
     clearFinderAnswers()
     setFinderSaved(null)
-    commit({ ...values, finderAttached: false, finderText: '' })
+    setFinderNotice(
+      `Your support finder answers have been removed${
+        removed.length ? `, and so ${removed.length === 1 ? 'has' : 'have'} ${quoteList(removed)}, which they ticked` : ''
+      }.${
+        removed.length
+          ? next.services.length
+            ? ' Anything you ticked yourself is still selected.'
+            : ' Please choose what you’d like help with above.'
+          : ''
+      }`,
+    )
+    commit(next, 'services')
     requestAnimationFrame(() => document.getElementById(id('services'))?.focus())
   }
 
@@ -419,6 +445,9 @@ export function ContactForm({ defaultService = null }: { defaultService?: Servic
             </div>
             <p id={id('finder-hint')} className="mt-1 text-[0.9375rem] text-slate">
               These will be sent with your message. Feel free to edit them.
+              {values.finderServices.length
+                ? ` Removing them also unticks ${quoteList(values.finderServices)}, which your answers ticked.`
+                : ''}
             </p>
             <textarea
               ref={finderRef}
@@ -449,6 +478,15 @@ export function ContactForm({ defaultService = null }: { defaultService?: Servic
             </span>
           </div>
         ) : null}
+        {finderNotice ? (
+          <p aria-hidden="true" className="text-[0.96875rem] text-slate sm:col-span-2" data-finder-notice="true">
+            {finderNotice}
+          </p>
+        ) : null}
+        {/* Always present, so screen readers announce the change */}
+        <p role="status" className="sr-only">
+          {finderNotice}
+        </p>
 
         <div className="sm:col-span-2">
           <label htmlFor={id('message')} className="field-label">

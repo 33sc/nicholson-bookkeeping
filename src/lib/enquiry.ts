@@ -14,6 +14,14 @@
  *    the answers to the form. Starting the finder again, removing the
  *    answers in the form, or sending the enquiry clears it.
  *
+ *    REQUESTED vs RECOMMENDED: the form only ticks what the visitor chose
+ *    themselves in the finder (`requested`), or "Not sure yet / general
+ *    question" if they chose "I'm not sure". The finder's suggestions
+ *    (`recommended`) stay suggestions: they appear in the editable summary,
+ *    never as ticked services. Ticks that came from the answers are
+ *    remembered (`finderServices`) so removing the answers takes them off
+ *    again, while anything the visitor ticked by hand stays.
+ *
  * 2. ENQUIRY DRAFT (`nbs:draft`)
  *    What the visitor has typed or chosen in the form, so a half-written
  *    message survives normal navigation. A service enquiry link
@@ -72,6 +80,9 @@ export interface FinderAnswers {
   help: string[]
   current: string
   timing: string
+  /** Services the visitor chose themselves. Empty means "I'm not sure". */
+  requested: ServiceSlug[]
+  /** The finder's suggestions: shown and summarised, never ticked for them */
   recommended: ServiceSlug[]
   /** First-person summary, editable in the form before sending */
   summary: string
@@ -84,7 +95,11 @@ export function saveFinderAnswers(a: FinderAnswers) {
 export function loadFinderAnswers(): FinderAnswers | null {
   const a = read<FinderAnswers>(FINDER_KEY)
   if (!a || typeof a.summary !== 'string' || !Array.isArray(a.recommended)) return null
-  return { ...a, recommended: a.recommended.filter(isServiceSlug) }
+  return {
+    ...a,
+    requested: Array.isArray(a.requested) ? a.requested.filter(isServiceSlug) : [],
+    recommended: a.recommended.filter(isServiceSlug),
+  }
 }
 
 /** Keep the visitor's own edits to the summary, so "Add my answers" later brings back their version. */
@@ -97,7 +112,36 @@ export function updateFinderSummary(summary: string) {
 export function clearFinderAnswers() {
   store()?.removeItem(FINDER_KEY)
   const d = loadDraft()
-  if (d && (d.finderAttached || d.finderText)) saveDraft({ ...d, finderAttached: false, finderText: '' })
+  if (d && (d.finderAttached || d.finderText || d.finderServices.length)) saveDraft(detachFinder(d))
+}
+
+/**
+ * Take the finder answers off an enquiry: the summary, and any service the
+ * answers ticked that the visitor hasn't changed since. Services the visitor
+ * ticked by hand are kept.
+ */
+export function detachFinder(d: EnquiryDraft): EnquiryDraft {
+  return {
+    ...d,
+    services: d.services.filter((s) => !d.finderServices.includes(s)),
+    finderServices: [],
+    finderAttached: false,
+    finderText: '',
+  }
+}
+
+/**
+ * Put finder answers on an enquiry: the summary and, when no services are
+ * ticked yet (or `replace` is set, for the finder journey itself), the
+ * services the visitor asked for in the finder, or "Not sure yet" if they
+ * chose "I'm not sure". Services the visitor has already ticked are left
+ * alone, and the finder's suggestions are never ticked.
+ */
+export function attachFinder(d: EnquiryDraft, f: FinderAnswers, opts: { replace?: boolean } = {}): EnquiryDraft {
+  const base = { ...d, finderAttached: true, finderText: f.summary }
+  if (!opts.replace && d.services.length) return { ...base, finderServices: [] }
+  const services = f.requested.length ? [...f.requested] : [GENERAL]
+  return { ...base, services, finderServices: [...services] }
 }
 
 /* ----------------------------------------------------------------- Draft */
@@ -109,6 +153,8 @@ export interface EnquiryDraft {
   message: string
   /** Service slugs and/or GENERAL */
   services: string[]
+  /** The ticks that came from finder answers and haven't been changed by the visitor since */
+  finderServices: string[]
   finderAttached: boolean
   finderText: string
 }
@@ -119,6 +165,7 @@ export const emptyDraft: EnquiryDraft = {
   phone: '',
   message: '',
   services: [],
+  finderServices: [],
   finderAttached: false,
   finderText: '',
 }
@@ -130,6 +177,7 @@ export function loadDraft(): EnquiryDraft | null {
     ...emptyDraft,
     ...d,
     services: Array.isArray(d.services) ? d.services.filter((s) => s === GENERAL || isServiceSlug(s)) : [],
+    finderServices: Array.isArray(d.finderServices) ? d.finderServices.filter((s) => s === GENERAL || isServiceSlug(s)) : [],
   }
 }
 
@@ -148,7 +196,9 @@ export function clearEnquiryContext() {
 /**
  * Work out the form's starting state from the URL, the draft and the
  * finder handoff. Pure, so the rules are easy to read and test:
- *  - ?from=finder with saved answers → attach them, select every suggested service
+ *  - ?from=finder with saved answers → attach them; tick only the services the
+ *                                      visitor chose (or "Not sure yet"), never
+ *                                      the finder's suggestions
  *  - ?service=x                      → select only x, never attach old answers
  *  - otherwise                       → carry on with the draft as it was
  * The visitor's own typing (name, email, phone, message) is always kept.
@@ -165,15 +215,10 @@ export function initialEnquiry(opts: {
     ...emptyDraft,
     services: opts.defaultService ? [opts.defaultService] : [],
   }
-  if (params.get(FROM_PARAM) === FROM_FINDER && opts.finder) {
-    return {
-      ...base,
-      services: opts.finder.recommended.length ? [...opts.finder.recommended] : [GENERAL],
-      finderAttached: true,
-      finderText: opts.finder.summary,
-    }
-  }
-  if (isServiceSlug(fromUrl)) return { ...base, services: [fromUrl], finderAttached: false, finderText: '' }
-  if (!opts.finder) return { ...base, finderAttached: false, finderText: '' }
+  // The deliberate finder journey starts the services afresh from the answers.
+  if (params.get(FROM_PARAM) === FROM_FINDER && opts.finder) return attachFinder(base, opts.finder, { replace: true })
+  if (isServiceSlug(fromUrl))
+    return { ...base, services: [fromUrl], finderServices: [], finderAttached: false, finderText: '' }
+  if (!opts.finder) return detachFinder(base)
   return base
 }
