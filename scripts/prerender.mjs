@@ -54,7 +54,7 @@ function chunkPreloads(moduleKey) {
 }
 
 const heroImagePreload = {
-  '/': '<link rel="preload" as="image" type="image/avif" imagesrcset="/images/jackie-480.avif 480w, /images/jackie-720.avif 720w, /images/jackie-880.avif 880w" imagesizes="(min-width: 1024px) 40vw, 86vw" fetchpriority="high" />',
+  '/': '<link rel="preload" as="image" type="image/avif" imagesrcset="/images/jackie-480.avif 480w, /images/jackie-720.avif 720w, /images/jackie-880.avif 880w" imagesizes="(min-width: 1440px) 720px, (min-width: 1024px) 50vw, 100vw" fetchpriority="high" />',
   '/about/': '<link rel="preload" as="image" type="image/avif" imagesrcset="/images/jackie-about-640.avif 640w, /images/jackie-about-880.avif 880w" imagesizes="(min-width: 1024px) 30rem, 90vw" fetchpriority="high" />',
 }
 

@@ -252,3 +252,47 @@ production site is indexable, so previews can be shared freely.
 | Facebook, Google and other profiles | the matching setting | nothing |
 | ICO registration line | `icoRegistrationNumber` | nothing |
 | Designer credit in the footer | nothing (only with Jackie's approval) | `features.designCredit = true` in `src/config/site.ts` |
+
+---
+
+## Jackie's checklist: where each item goes
+
+`JACKIE_CONTENT_CHECKLIST.md` is the plain-English version sent to Jackie.
+This is where each answer is entered.
+
+| Checklist item | Where it goes |
+| --- | --- |
+| Reviews, Google rating | `testimonials`, `reviewSummary` (then the `publish` switches) |
+| Qualifications, memberships, software, registrations, insurance | the "Credentials" lists (then `publish.credentials`) |
+| How long she's been doing this | `experience` (then `publish.experience`) |
+| Working hours, reply time | `openingHours`, `responseExpectation` |
+| Why she started, background | the About page biography settings |
+| How she works, areas covered | `workingArrangements`, `serviceArea` (and `address` only if she wants one published) |
+| Social profiles | `facebookUrl`, `googleBusinessProfileUrl`, `otherProfiles` |
+| Photos | `photos` (see `PHOTOGRAPHY_BRIEF.md`) |
+| Business email | `email` (then one real test enquiry: FormSubmit asks the new inbox to confirm once) |
+| ICO number | `icoRegistrationNumber` |
+| Answers to the common questions | the unpublished drafts in `src/content/faqs.ts` |
+| How clients send records | step 3 of "How it works" in `src/content/trust.ts` |
+| Homepage quote | `src/components/sections/MeetJackie.tsx` |
+| Limited companies | Support Finder wording in `src/components/finder/SupportFinder.tsx` |
+| Footer credit | `features.designCredit` in `src/config/site.ts` (only with her approval) |
+
+### Can the site take all of this without a redesign?
+
+Yes. Every setting above was filled with clearly labelled test content at
+realistic lengths, in a temporary copy of the site that was never committed
+or deployed. It was built and checked at desktop (1440 px) and phone
+(390 px) widths in Phase 4 (24 December 2026). Everything appeared in its
+designed place and nothing scrolled sideways. Reviews appeared only on the
+pages they relate to, and the search engine data listed only the reviews
+visible on each page.
+
+The check was repeated after the Phase 5 changes, against the same test
+content, across the full text-size matrix: every page at 320, 375, 390, 430
+and 768 px, at 100%, 150% and 200% text. All 270 combinations passed: no sideways
+scrolling, header and menu usable, and no text cut off.
+
+The line under the homepage introduction lists every qualification,
+membership and software entry, so it reads best with the three or four most
+important ones.

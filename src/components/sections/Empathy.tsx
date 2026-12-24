@@ -9,7 +9,7 @@ const problems = [
   },
   {
     title: 'You’re losing time to admin',
-    text: 'Evenings and weekends disappear into spreadsheets when you’d rather be doing almost anything else.',
+    text: 'Hours disappear into spreadsheets when you’d rather be doing almost anything else.',
   },
   {
     title: 'You’re worried about falling behind',
@@ -26,7 +26,7 @@ export function Empathy() {
             Sound <span className="accent">familiar?</span>
           </h2>
           <p className="mt-5 max-w-[26rem] text-lead text-slate">
-            Running a business is demanding enough without spending your evenings catching up on paperwork.
+            Running a business is demanding enough without spending your spare time catching up on paperwork.
           </p>
         </div>
 
@@ -34,7 +34,7 @@ export function Empathy() {
           {problems.map((s, i) => (
             <li
               key={s.title}
-              className="reveal grid grid-cols-[2.5rem_1fr] gap-x-4 border-b border-line py-5 sm:grid-cols-[3.25rem_1fr] sm:py-6"
+              className="reveal grid grid-cols-[2.5rem_1fr] gap-x-4 border-b border-line py-5 sm:grid-cols-[3.25rem_1fr] sm:py-6 narrow:grid-cols-1 narrow:gap-y-2"
               style={{ '--d': `${i * 70}ms` } as React.CSSProperties}
             >
               <span aria-hidden="true" className="pt-1 font-serif text-[1.375rem] italic leading-none text-teal-700">
@@ -64,7 +64,7 @@ export function Empathy() {
             <EnquiryLink location="empathy" className="btn btn-primary self-start">
               Speak to Jackie <Icon name="arrow" size={18} />
             </EnquiryLink>
-            <a href="/services/catch-up-bookkeeping/" className="arrow-link whitespace-nowrap">
+            <a href="/services/catch-up-bookkeeping/" className="arrow-link">
               Catch-up support <Icon name="arrow" size={16} />
             </a>
           </div>

@@ -274,15 +274,15 @@ export function SupportFinder() {
 
       <div className="js-only overflow-hidden rounded-md border border-line bg-white shadow-soft">
         {/* Status bar */}
-        <div className="flex items-center justify-between gap-4 border-b border-line bg-ivory px-6 py-4 sm:px-10">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-line bg-ivory px-6 py-4 sm:px-10">
           <div className="flex items-center gap-3 sm:gap-4">
             <Progress step={done ? STEPS.length - 1 : step} />
-            <p className="whitespace-nowrap text-[0.9375rem] font-medium text-navy" aria-live="polite">
+            <p className="text-[0.9375rem] font-medium text-navy" aria-live="polite">
               {done ? 'Your summary' : `Question ${step + 1} of ${STEPS.length}`}
             </p>
           </div>
           {step > 0 ? (
-            <button type="button" onClick={restart} className="-mr-2 inline-flex items-center gap-2 whitespace-nowrap rounded-sm px-2 py-1.5 text-[0.9375rem] text-slate hover:text-navy">
+            <button type="button" onClick={restart} className="-mr-2 inline-flex items-center gap-2 rounded-sm px-2 py-1.5 text-[0.9375rem] text-slate hover:text-navy">
               <Icon name="restart" size={17} /> Start again
             </button>
           ) : null}

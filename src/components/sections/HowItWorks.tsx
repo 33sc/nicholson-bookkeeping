@@ -18,12 +18,9 @@ export function HowItWorks({ className, compact = false }: { className?: string;
               Getting started is <span className="accent">simple.</span>
             </h2>
           </div>
-          <div className="lg:pb-1.5">
-            <p className="max-w-[30rem] text-slate">
-              It starts with a friendly conversation about where things are now. We’ll go from there, at a pace that
-              suits you.
-            </p>
-            <EnquiryLink location="how-it-works" className="arrow-link mt-4">
+          {/* Step 1 already describes the first conversation, so no separate introduction here */}
+          <div className="lg:pb-2.5 lg:text-right">
+            <EnquiryLink location="how-it-works" className="arrow-link">
               Start a conversation <Icon name="arrow" size={16} />
             </EnquiryLink>
           </div>
@@ -37,12 +34,12 @@ export function HowItWorks({ className, compact = false }: { className?: string;
             {processSteps.map((s, i) => (
               <li
                 key={s.title}
-                className="reveal relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-8 last:pb-0 lg:block lg:pb-[var(--rise)] lg:last:pb-[var(--rise)]"
+                className="reveal relative grid grid-cols-[3.25rem_1fr] gap-x-5 pb-8 last:pb-0 narrow:grid-cols-1 narrow:gap-y-3 lg:block lg:pb-[var(--rise)] lg:last:pb-[var(--rise)]"
                 style={{ '--d': `${i * 110}ms`, '--rise': `${i * 1.5}rem` } as React.CSSProperties}
               >
                 {/* Mobile timeline rule */}
                 {i < processSteps.length - 1 ? (
-                  <span aria-hidden="true" className="absolute bottom-0 left-[1.625rem] top-14 w-px bg-navy/15 lg:hidden" />
+                  <span aria-hidden="true" className="absolute bottom-0 left-[1.625rem] top-14 w-px bg-navy/15 narrow:hidden lg:hidden" />
                 ) : null}
                 <span className="relative z-10 grid h-[3.25rem] w-[3.25rem] place-items-center rounded-full border border-navy/15 bg-white font-serif text-[1.375rem] text-navy lg:mb-5">
                   {String(i + 1).padStart(2, '0')}

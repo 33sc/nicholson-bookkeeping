@@ -23,7 +23,24 @@ export function Header() {
   const servicesRef = useRef<HTMLLIElement>(null)
   const servicesBtn = useRef<HTMLButtonElement>(null)
   const hoverTimer = useRef<number | undefined>(undefined)
+  const headerRef = useRef<HTMLElement>(null)
   const panelId = useId()
+
+  // Publish the header's real height. With a large browser text size the header can wrap onto
+  // two rows; the mobile menu, sticky elements and anchor offsets all read --header-h.
+  useEffect(() => {
+    const el = headerRef.current
+    if (!el || typeof ResizeObserver === 'undefined') return
+    const root = document.documentElement
+    const set = () => root.style.setProperty('--header-h', `${Math.round(el.getBoundingClientRect().height)}px`)
+    set()
+    const ro = new ResizeObserver(set)
+    ro.observe(el)
+    return () => {
+      ro.disconnect()
+      root.style.removeProperty('--header-h')
+    }
+  }, [])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -64,6 +81,7 @@ export function Header() {
 
   return (
     <header
+      ref={headerRef}
       data-track-location="header"
       className={cn(
         'sticky top-0 z-50 transition-[background-color,box-shadow,border-color] duration-400 ease-out',
@@ -71,7 +89,9 @@ export function Header() {
         scrolled && !mobileOpen ? 'shadow-[0_1px_0_rgba(16,36,61,0.08),0_12px_32px_-24px_rgba(16,36,61,0.35)]' : '',
       )}
     >
-      <div className="wrap flex h-header items-center justify-between gap-3 sm:gap-6">
+      {/* Controls are sized in px and the row may wrap, so a large browser text size never pushes
+          the Menu button off screen. At the standard text size this is the same single row. */}
+      <div className="header-bar mx-auto flex min-h-[68px] w-full max-w-site flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2 sm:gap-x-6 lg:min-h-[80px]">
         <a href="/" className="relative -m-2 block p-2" aria-label="Nicholson Bookkeeping Solutions, home">
           <span className="relative block h-[26px] w-[119px] min-[22.5em]:h-[30px] min-[22.5em]:w-[137px] lg:h-[36px] lg:w-[165px]">
             <Logo
@@ -193,7 +213,7 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-1 min-[22.5em]:gap-2 sm:gap-3">
+        <div className="flex items-center gap-[6px] max-lg:ml-auto min-[22.5em]:gap-2 sm:gap-3">
           <a
             href={site.phone.href}
             className={cn(
@@ -214,7 +234,7 @@ export function Header() {
           <a
             href={site.phone.href}
             className={cn(
-              'grid h-11 w-11 place-items-center rounded-sm transition-colors lg:hidden',
+              'grid h-[44px] w-[44px] flex-none place-items-center rounded-sm transition-colors lg:hidden',
               onNavy ? 'text-white hover:bg-white/10' : 'text-navy hover:bg-navy/5',
             )}
             aria-label={`Call Jackie on ${site.phone.display}`}
@@ -224,7 +244,7 @@ export function Header() {
           <button
             type="button"
             className={cn(
-              'inline-flex h-11 items-center gap-2 rounded-sm px-2.5 text-[0.9375rem] font-semibold transition-colors min-[22.5em]:px-3 lg:hidden',
+              'inline-flex min-h-[44px] items-center gap-[8px] rounded-sm px-[8px] text-[0.9375rem] font-semibold leading-tight transition-colors min-[22.5em]:px-3 lg:hidden',
               onNavy ? 'text-white hover:bg-white/10' : 'text-navy hover:bg-navy/5',
             )}
             aria-expanded={mobileOpen}
@@ -232,7 +252,10 @@ export function Header() {
             onClick={() => setMobileOpen((o) => !o)}
           >
             <Icon name={mobileOpen ? 'close' : 'menu'} size={22} />
-            <span>{mobileOpen ? 'Close' : 'Menu'}</span>
+            <span>
+              {mobileOpen ? 'Close' : 'Menu'}
+              {mobileOpen ? <span className="sr-only"> menu</span> : null}
+            </span>
           </button>
         </div>
       </div>

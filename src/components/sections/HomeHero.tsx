@@ -27,17 +27,19 @@ export function HomeHero() {
       <Swoosh className="pointer-events-none absolute -left-[22rem] top-[-6rem] w-[64rem] max-w-none text-white/[0.025] lg:-left-64" />
 
       <div className="wrap relative grid lg:grid-cols-[minmax(0,52fr)_minmax(0,48fr)] lg:gap-x-12 xl:gap-x-16">
-        <div className="hero-copy pb-12 pt-10 sm:pt-14 lg:pb-20 lg:pt-20 xl:pb-24">
+        {/* Phones: tighter rhythm so Jackie's photograph arrives on the first screen.
+            Desktop keeps its original spacing (the reassurances return under the buttons via grid placement). */}
+        <div className="hero-copy pb-9 pt-7 sm:pb-12 sm:pt-14 lg:col-start-1 lg:row-start-1 lg:pb-0 lg:pt-20">
           <p className="eyebrow">Independent bookkeeping &amp; tax support</p>
-          <h1 id="hero-title" className="hero-title mt-6 text-display text-white sm:mt-7">
+          <h1 id="hero-title" className="hero-title mt-4 text-display text-white sm:mt-7">
             <span className="block">Your books in order.</span>
             <span className="accent block">Your time back.</span>
           </h1>
-          <p className="mt-7 max-w-[34rem] text-lead text-white/80 sm:mt-8">
+          <p className="mt-5 max-w-[34rem] text-lead text-white/80 sm:mt-8">
             I’m Jackie Nicholson. I help sole traders and small businesses stay on top of their bookkeeping, tax
             returns and payroll, with personal support and straightforward explanations.
           </p>
-          <div className="mt-9 flex flex-col gap-3 xs:flex-row xs:flex-wrap sm:mt-10 sm:gap-4 max-lg:[&>.btn]:flex-auto lg:[&>.btn]:flex-none">
+          <div className="mt-7 flex flex-col gap-3 xs:flex-row xs:flex-wrap sm:mt-10 sm:gap-4 max-lg:[&>.btn]:flex-auto lg:[&>.btn]:flex-none">
             <EnquiryLink location="hero" className="btn btn-accent">
               Speak to Jackie <Icon name="arrow" size={18} />
             </EnquiryLink>
@@ -45,23 +47,13 @@ export function HomeHero() {
               Explore services
             </a>
           </div>
-          {/* The reassurances replace the old commitments strip (its #why-us anchor moves here) */}
-          <div id="why-us" className="mt-10 border-t border-white/[0.12] pt-7 lg:mt-12">
-            <ul aria-label="Why work with me" className="flex flex-col gap-3 text-[0.96875rem] text-white/85 sm:flex-row sm:gap-x-9 lg:flex-col xl:flex-row">
-              {reassurances.map((r) => (
-                <li key={r} className="flex items-center gap-2.5 whitespace-nowrap">
-                  <Icon name="check" size={18} className="flex-none text-teal-300" />
-                  <span>{r}</span>
-                </li>
-              ))}
-            </ul>
-            <TrustBar dark className="mt-7" />
-          </div>
         </div>
 
         {/* Phones: full bleed. Tablets: offset right so the face isn't oversized. Desktop: right column. */}
-        <figure className="hero-figure relative -mx-gutter h-[min(122vw,36rem)] sm:ml-[16%] sm:h-[34rem] md:ml-[24%] lg:mx-0 lg:h-auto">
+        <figure className="hero-figure relative -mx-gutter h-[min(122vw,36rem)] sm:ml-[16%] sm:h-[34rem] md:ml-[24%] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:h-auto">
           <div className="absolute inset-0 lg:bottom-0 lg:left-8 lg:top-14 lg:[right:calc(-1*var(--bleed))] xl:left-14">
+            {/* The `sizes` below must match the homepage preload in scripts/prerender.mjs exactly,
+                or phones download a second, unused copy of the photo before this one. */}
             <picture>
               <source
                 type="image/avif"
@@ -93,6 +85,20 @@ export function HomeHero() {
             <span className="mt-1.5 block text-label font-semibold uppercase text-teal-300">{site.ownerRole}</span>
           </figcaption>
         </figure>
+
+        {/* The reassurances (old #why-us anchor). Phones and tablets: one compact row beneath the
+            photograph. Desktop: under the buttons, exactly where they were. */}
+        <div id="why-us" className="pb-10 pt-6 sm:pb-12 sm:pt-8 lg:col-start-1 lg:row-start-2 lg:mt-12 lg:border-t lg:border-white/[0.12] lg:pb-20 lg:pt-7 xl:pb-24">
+          <ul aria-label="Why work with me" className="flex flex-wrap gap-x-6 gap-y-2.5 text-[0.96875rem] text-white/85 sm:gap-x-9 lg:flex-col lg:flex-nowrap lg:gap-3 xl:flex-row xl:gap-x-9">
+            {reassurances.map((r) => (
+              <li key={r} className="flex items-center gap-2.5 lg:whitespace-nowrap">
+                <Icon name="check" size={18} className="flex-none text-teal-300" />
+                <span>{r}</span>
+              </li>
+            ))}
+          </ul>
+          <TrustBar dark className="mt-7" />
+        </div>
       </div>
     </section>
   )

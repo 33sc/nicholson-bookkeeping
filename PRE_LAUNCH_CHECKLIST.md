@@ -27,6 +27,9 @@ answer or approval; everything else can be done by whoever manages the site.
       (off until approved).
 - [ ] Confirms she is happy for the site to go live without prices
       (already decided: none are shown anywhere).
+- [ ] Gives the go-ahead to publish (merge into `main`).
+- [ ] Agrees a time for **one** real test enquiry straight after launch
+      (section 5). No test enquiry has been sent to her at any stage.
 
 ## 2. Content (optional before launch, can follow afterwards)
 
@@ -61,6 +64,14 @@ before merging.
       empty.
 - [ ] Automated checks pass on the final commit (see "Re-running the
       checks" below).
+- [ ] **On real phones** (not yet done: every phone test so far used browser
+      emulation or desktop browser engines): open the preview on an iPhone in
+      Safari and on an Android phone in Chrome. Check the homepage, the menu
+      (open, scroll, close), the support finder and the contact form, then
+      turn on the phone's larger text setting (iPhone: Settings → Accessibility
+      → Display & Text Size → Larger Text; Android: Settings → Display → Font
+      size) and check that nothing runs off the side of the screen. Do not
+      submit the form.
 
 ## 4. Going live
 

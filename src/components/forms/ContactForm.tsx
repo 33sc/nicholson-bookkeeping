@@ -188,16 +188,13 @@ export function ContactForm({ defaultService = null }: { defaultService?: Servic
     const next = detachFinder(values)
     clearFinderAnswers()
     setFinderSaved(null)
+    // Short and plain: the hint above the answers already said which choices they ticked
     setFinderNotice(
-      `Your support finder answers have been removed${
-        removed.length ? `, and so ${removed.length === 1 ? 'has' : 'have'} ${quoteList(removed)}, which they ticked` : ''
-      }.${
-        removed.length
-          ? next.services.length
-            ? ' Anything you ticked yourself is still selected.'
-            : ' Please choose what you’d like help with above.'
-          : ''
-      }`,
+      !removed.length
+        ? 'Your answers have been removed.'
+        : next.services.length
+          ? 'Your answers have been removed. Anything you ticked yourself is still selected.'
+          : 'Your answers have been removed. You can choose your services above.',
     )
     commit(next, 'services')
     requestAnimationFrame(() => document.getElementById(id('services'))?.focus())
@@ -411,7 +408,7 @@ export function ContactForm({ defaultService = null }: { defaultService?: Servic
         <fieldset className="sm:col-span-2" aria-describedby={describedBy('services', true)}>
           <legend className="field-label">What would you like help with?</legend>
           <p id={id('services-hint')} className="field-hint">
-            Choose any that apply. We’ll confirm exactly what you need when we talk.
+            Choose any that apply. “Not sure yet” is fine too.
           </p>
           <div className="grid gap-2 sm:grid-cols-2" data-invalid={errors.services ? 'true' : undefined}>
             {choices.map((c, i) => (

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import { cn } from '@/lib/cn'
+import { softHyphens } from '@/lib/softHyphens'
 
 /** Inner-page hero. Light (ivory) by default; `dark` for navy pages. */
 export function PageHero({
@@ -47,7 +48,7 @@ export function PageHero({
           <div>
             {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
             <h1 id="page-title" className={cn('text-h1', eyebrow && 'mt-5', dark && 'text-white')}>
-              {title}
+              {softHyphens(title)}
             </h1>
             {intro ? (
               <div className={cn('mt-6 max-w-[38rem] text-lead', dark ? 'text-white/80' : 'text-slate')}>{intro}</div>

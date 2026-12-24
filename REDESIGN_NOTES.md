@@ -3,6 +3,7 @@
 Branch: `redesign/premium-2026`. The live site (`main`) is unchanged until
 this branch is reviewed, approved and merged.
 
+- [Phase 5 final polish and pre-launch quality control](#phase-5-final-polish-and-pre-launch-quality-control)
 - [Phase 4 final pre-launch refinement](#phase-4-final-pre-launch-refinement)
 - [Phase 3 polish and pre-launch QA](#phase-3-polish-and-pre-launch-qa)
 - [Phase 2 refinement](#phase-2-refinement)
@@ -17,6 +18,74 @@ this branch is reviewed, approved and merged.
 Related documents: `CONTENT_HANDOVER.md` (updating business information),
 `PRE_LAUNCH_CHECKLIST.md`, `CLIENT_INFORMATION_NEEDED.md`,
 `JACKIE_CONTENT_CHECKLIST.md`, `PHOTOGRAPHY_BRIEF.md`.
+
+---
+
+## Phase 5 final polish and pre-launch quality control
+
+No redesign: typography, colours, photography, page structure and the
+desktop layout are unchanged (an automated pixel comparison of the desktop
+hero at 1440, 1280 and 1024 px is identical). Work was limited to large
+text, the mobile hero, mobile length, the mobile menu and contact copy.
+
+- **Large text (WCAG 1.4.4 and 1.4.10).** At 150% and 200% phone text, every
+  page used to scroll sideways (0 of 270 page × width × text-size
+  combinations passed). Now all 270 pass. Breakpoints are in `em`, so they
+  follow the visitor's text size. When the text is very large for the screen
+  (below 20em wide, e.g. a 390 px phone at 200%), a `narrow:` Tailwind
+  variant and one CSS block (`src/styles/index.css`, "Very narrow for the
+  chosen text size") switch to px gutters, cap card padding, stack icons and
+  arrows above text, step headings down slightly and hyphenate long heading
+  words. At normal text sizes this only applies below 320 px. The header
+  wraps onto a second row instead of overflowing. The hero headline, which
+  is sized to its column, grows with the visitor's text size in this mode
+  (before, it stayed small while the body text grew). Nothing uses
+  `overflow-x: hidden` or overrides the visitor's font size. `src/lib/softHyphens.tsx` adds soft hyphens to
+  "Bookkeeping" and "Straightforward" in page headings, because browsers
+  won't hyphenate capitalised words.
+- **Mobile hero.** Four versions were compared at 390 × 844 and 375 × 812.
+  The chosen one tightens spacing so Jackie's photo shows on the first screen
+  (267 px of it at 390 × 844, was 47 px), keeps the full headline and both
+  buttons, and moves the three reassurances beneath the photo. Rejected: a
+  text link instead of the second button (only 16 px more, demotes "Explore
+  services"), and reassurances above the photo (photo 83 px lower).
+- **Mobile homepage.** 14.4 → 13.6 screens at 390 × 844 by removing
+  repetition: a paragraph in Jackie's introduction that repeated "Who I
+  help", the intro line of "How it works", and (on phones, homepage only) the
+  "Services that may help" column in the Who I help tabs. No service, FAQ or
+  search-engine text was removed. Section spacing was kept.
+- **Mobile menu.** "Speak to Jackie" is pinned to the bottom of the menu
+  (static in very short landscape screens), with the phone and email below
+  it and safe-area padding for the iPhone home indicator. Both `html` and
+  `body` are scroll-locked, the menu scrolls on its own (`overscroll-contain`),
+  focus is trapped, and closing (Escape or Close) returns focus to Menu
+  **without jumping to the top of the page** (a Phase 4 bug: `focus()` on the
+  sticky header scrolled the page). The call bar hides at the contact form
+  and footer, is not rendered on /contact/ or /support-finder/, and is
+  hidden on screens shorter than 34em (landscape, or very large text).
+- **Contact.** Form introduction: "Not sure what you need? Just tell me a
+  little about your situation and we can work it out together." Services
+  hint: "Choose any that apply. “Not sure yet” is fine too." Removal notice:
+  "Your answers have been removed." plus, when relevant, "Anything you ticked
+  yourself is still selected." or "You can choose your services above." (the
+  removal logic is unchanged). Email addresses (`EmailText`) break at the @
+  first, and only between the words of the name when the name itself is too
+  wide, with the domain then on its own line.
+- **Consistency pass.** FAQ questions use `text-wrap: balance` and intro
+  paragraphs `text-wrap: pretty`: no heading, intro or FAQ question ends with
+  a single word on its own line at 1440, 1024, 390 or 375 px.
+- **Performance fix:** the homepage photo preload now asks for the same
+  size as the photo itself, so phones download it once (mobile Lighthouse 88
+  → 98–99 after the photo moved onto the first screen; see "QA results").
+- **Kept on purpose:** section spacing (64 px on phones), the empathy
+  "You're certainly not alone" card, the featured service cards, the
+  homepage quote, and the "Not sure what you need?" support-finder card (it
+  is about five screens from the form's similar line).
+- **Client content.** `JACKIE_CONTENT_CHECKLIST.md` is now a short,
+  non-technical checklist written to Jackie; the technical mapping of each
+  item is in `CONTENT_HANDOVER.md`. The hidden content slots were re-tested
+  with every slot filled with labelled test content (never committed): all
+  270 overflow combinations still pass.
 
 ---
 
@@ -392,30 +461,53 @@ scripts/og/                sharing card template and generator
 
 ## QA results
 
-Measured during Phase 4 (24 December 2026) on the built site served
-locally (with compression, as Vercel serves it). All form tests used an intercepted
-FormSubmit endpoint: no real enquiries were sent. Results on the Vercel
-preview may differ slightly.
+Measured at the end of Phase 5 (24 December 2026) on the built site served
+locally (with compression, as Vercel serves it). All form tests used an
+intercepted FormSubmit endpoint, or one that could not be reached: no real
+enquiries were sent. Results on the Vercel preview may differ slightly.
 
 **Lighthouse 12** (production-mode build, so SEO is measured as it will be
 live; the preview itself is deliberately noindexed):
 
 | Page | Mobile (Perf / A11y / BP / SEO) | Desktop |
 | --- | --- | --- |
-| Home | 97 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
-| Services | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| Home | 99 / 100 / 100 / 100 | 99 / 100 / 100 / 100 |
+| Services | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 | Everyday Bookkeeping | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 | CIS Support | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
-| About | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
-| Who I help | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
-| Support Finder | 96 / 100 / 100 / 100 | 91–100 / 100 / 100 / 100 |
+| About | 100 / 100 / 100 / 100 | 99 / 100 / 100 / 100 |
+| Who I help | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| Support Finder | 96 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 | Contact | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 
-Final commit, production-mode build. Mobile LCP 1.8–2.5 s (simulated slow
-4G), desktop LCP 0.5–0.7 s, CLS ≤ 0.003, TBT ≤ 24 ms. Performance varies by a
-few points between runs (simulated throttling on a shared machine): the
-support finder on desktop scored 91, 100, 100 and 95 in four runs, with the
-heading as the largest element each time.
+Mobile LCP 1.7–2.4 s (simulated slow 4G), desktop LCP 0.4–0.8 s, CLS ≤
+0.003, TBT ≤ 46 ms. Performance varies by a few points between runs
+(simulated throttling on a shared machine). One real problem was found and
+fixed in Phase 5: with Jackie's photo now on the first phone screen, it
+became the largest element, and the homepage preload (`scripts/prerender.mjs`)
+asked for a different size from the image itself, so phones downloaded the
+photo twice and mobile scored 88 (LCP 3.8 s). The preload now matches the
+image's `sizes` exactly; three runs scored 99, 99 and 98 (LCP 1.9–2.1 s). The
+mismatch dated from the first redesign commit.
+
+**Large text (Phase 5, WCAG 1.4.4 and 1.4.10):** all 18 pages, including the
+404 page, at 320, 375, 390, 430 and 768 px and at 100%, 150% and 200% browser
+text size: 270 of 270 combinations with no sideways scrolling, the header and
+Menu button on screen, the menu usable and no clipped text (0 of 270 before
+Phase 5). The same 270 pass with every hidden content slot filled with test
+content. Email addresses checked in 114 places (5 widths × 3 text sizes). Text
+size was emulated: Chromium's default-font-size setting (the equivalent of
+the browser's text-size preference) and Firefox's default font size.
+
+**Browsers and devices:** Chromium (Playwright) for every suite above.
+Firefox 162 (14 checks) and WebKitGTK 2.52 (10 checks: the open-source engine
+Safari is built on, in a Linux browser) via WebDriver: every route at 390 ×
+844, 320 × 568 and 1440, the menu (open, focus, scroll lock, Escape), the
+support finder handover, the removal message, form validation and the email
+address at 320 px; Firefox also at 150% and 200% text. These are desktop
+engines on Linux; phone widths were emulated in a frame, and WebKit was
+tested at 100% text only. **Not yet tested on real phones, or in Safari on
+iOS or macOS** (see `PRE_LAUNCH_CHECKLIST.md`, section 3).
 
 **Build and dependencies:** no build warnings, type errors or lint errors.
 JavaScript: 85 KB gzipped shared bundle (React and the app shell) plus 0.4–6 KB
@@ -481,15 +573,17 @@ Vercel, explains session storage and the finder, says there are no
 advertising or analytics cookies, and makes no ICO registration claim.
 
 **Print:** home, a service page and FAQs print as clean single-column
-documents (checked by rendering the PDF output).
+documents (re-checked in Phase 5 by rendering the PDF output).
 
 **Progressive enhancement:** with JavaScript off, all content is visible,
 tabs show every panel, FAQs open, the form posts directly to FormSubmit and
 the finder page shows a contact fallback.
 
 **Known limitations:**
-- At 200% browser text size on a 390 px phone, the header (logo, phone and
-  Menu) no longer fits on ten pages, so the page scrolls sideways slightly.
-  This is beyond the WCAG reflow requirement (defined at 320 CSS px at
-  standard size, which passes) and 150% text on phones passes.
+- Fixed in Phase 5: at 200% text on a 390 px phone the header no longer
+  fits on one row, so it wraps onto two (logo first, then the call button
+  and Menu); nothing scrolls sideways.
+- Not yet checked on real phones or in Safari (see "Browsers and devices").
+- When printed, the homepage starts Jackie's photo on page 2 rather than
+  splitting it across pages, which leaves space at the foot of page 1.
 - At 320 px, the "How I help sole traders" button wraps to two balanced lines.

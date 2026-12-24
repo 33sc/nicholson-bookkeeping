@@ -91,5 +91,12 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // narrow: the screen is less than about 20 characters of body text wide. With the standard
+    // text size that is only below 320px; with 150% or 200% text it covers most phones. Rows of
+    // icon + text + arrow stack and headings come down a size so whole words fit on a line.
+    function ({ addVariant }) {
+      addVariant('narrow', '@media (max-width: 19.9375em)')
+    },
+  ],
 }

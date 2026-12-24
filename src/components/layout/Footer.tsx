@@ -40,8 +40,8 @@ export function Footer() {
         ) : null}
 
         {/* Link columns */}
-        <div className="grid grid-cols-2 gap-x-6 gap-y-11 py-14 sm:gap-12 lg:grid-cols-[1.25fr_0.9fr_0.9fr_1.35fr] lg:gap-10">
-          <div className="col-span-2 max-w-xs sm:col-span-1">
+        <div className="grid grid-cols-1 gap-x-6 gap-y-11 py-14 min-[19em]:grid-cols-2 sm:gap-12 lg:grid-cols-[1.25fr_0.9fr_0.9fr_1.35fr] lg:gap-10">
+          <div className="max-w-xs min-[19em]:col-span-2 sm:col-span-1">
             <Logo variant="white" className="h-auto w-[180px]" />
             <p className="mt-6 text-small leading-relaxed text-white/70">
               Independent bookkeeping and tax support from Jackie Nicholson, for individuals, sole traders and small
@@ -107,7 +107,7 @@ export function Footer() {
             </ul>
           </nav>
 
-          <div className="col-span-2 sm:col-span-1">
+          <div className="min-[19em]:col-span-2 sm:col-span-1">
             <h2 className="mb-5 font-sans text-label font-semibold uppercase text-teal-300">Contact</h2>
             <address className="space-y-3 text-small not-italic">
               <p className="text-white">{site.owner}</p>

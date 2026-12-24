@@ -15,8 +15,15 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
 
   useEffect(() => {
     if (!open) return
+    // Lock the page behind the menu (html as well as body: iOS Safari only honours both)
+    const root = document.documentElement
+    // Focusing anything in the sticky header can scroll the page to the header's natural
+    // position (the top), so remember where the visitor was and put them back on close
+    const scrollY = window.scrollY
     const prevOverflow = document.body.style.overflow
+    const prevRootOverflow = root.style.overflow
     document.body.style.overflow = 'hidden'
+    root.style.overflow = 'hidden'
     const first = panel.current?.querySelector<HTMLElement>('a, button')
     first?.focus({ preventScroll: true })
     const onKey = (e: KeyboardEvent) => {
@@ -24,7 +31,7 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
         // Hand focus back to the menu button so keyboard users carry on from where they were
         const toggle = panel.current?.closest('header')?.querySelector<HTMLElement>('[aria-controls="mobile-menu"]')
         onClose()
-        toggle?.focus()
+        toggle?.focus({ preventScroll: true })
       }
       if (e.key === 'Tab' && panel.current) {
         // Keep focus inside the menu and the header's close button
@@ -36,10 +43,10 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
         const lastEl = focusables[focusables.length - 1]
         if (e.shiftKey && document.activeElement === firstEl) {
           e.preventDefault()
-          lastEl.focus()
+          lastEl.focus({ preventScroll: true })
         } else if (!e.shiftKey && document.activeElement === lastEl) {
           e.preventDefault()
-          firstEl.focus()
+          firstEl.focus({ preventScroll: true })
         }
       }
     }
@@ -48,6 +55,8 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
     window.addEventListener('resize', onResize)
     return () => {
       document.body.style.overflow = prevOverflow
+      root.style.overflow = prevRootOverflow
+      if (Math.abs(window.scrollY - scrollY) > 1) window.scrollTo({ top: scrollY, behavior: 'instant' })
       document.removeEventListener('keydown', onKey)
       window.removeEventListener('resize', onResize)
     }
@@ -64,11 +73,14 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
       id="mobile-menu"
       ref={panel}
       hidden={!open}
-      className="on-dark fixed inset-x-0 bottom-0 top-header z-40 overflow-y-auto bg-navy lg:hidden"
+      className="on-dark fixed inset-x-0 bottom-0 top-header z-40 overflow-y-auto overscroll-contain bg-navy lg:hidden"
       data-track-location="mobile-menu"
     >
-      <Swoosh className="pointer-events-none absolute -right-24 bottom-24 w-[34rem] text-white/[0.04]" />
-      <nav aria-label="Mobile" className="wrap relative flex min-h-full flex-col pb-[calc(2rem+env(safe-area-inset-bottom))] pt-4">
+      {/* The flourish is clipped by its own wrapper, so it can never make the menu scroll sideways */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <Swoosh className="absolute -right-24 bottom-24 w-[34rem] max-w-none text-white/[0.04]" />
+      </div>
+      <nav aria-label="Mobile" className="wrap relative flex min-h-full flex-col pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-4">
         <ul className="divide-y divide-white/10 border-b border-white/10">
           <li className="py-2">
             <a href="/services/" className={linkCls('/services/')}>
@@ -98,18 +110,20 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
             ),
           )}
         </ul>
-        <div className="mt-auto pt-10">
+        {/* The main action stays in view at the foot of the menu on any phone height. On very
+            short screens (landscape, or a large text size) it simply follows the links instead. */}
+        <div className="menu-cta sticky bottom-0 z-10 -mx-gutter mt-auto bg-navy px-gutter pb-[calc(1rem+env(safe-area-inset-bottom))] pt-5 before:pointer-events-none before:absolute before:inset-x-0 before:-top-6 before:h-6 before:bg-gradient-to-t before:from-navy before:to-transparent before:content-[''] [@media(max-height:22em)]:static [@media(max-height:22em)]:pb-4 [@media(max-height:22em)]:before:hidden">
           <EnquiryLink location="mobile-menu" className="btn btn-accent w-full" onClick={onClose}>
             Speak to Jackie <Icon name="arrow" size={18} />
           </EnquiryLink>
-          <div className="mt-6 grid gap-1 text-white/80">
+        </div>
+        <div className="grid gap-1 text-white/80">
             <a href={site.phone.href} className="flex items-center gap-3 py-2 hover:text-white">
               <Icon name="phone" className="text-teal-300" /> <span className="tabular-nums">{site.phone.display}</span>
             </a>
             <a href={`mailto:${site.email}`} className="flex min-w-0 items-center gap-3 py-2 hover:text-white">
               <Icon name="mail" className="text-teal-300" /> <span className="text-[0.9375rem] [overflow-wrap:anywhere]"><EmailText email={site.email} /></span>
             </a>
-          </div>
         </div>
       </nav>
     </div>

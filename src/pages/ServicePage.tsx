@@ -119,7 +119,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
           </div>
           <ol className="mt-12 grid gap-x-12 border-t border-navy/15 md:grid-cols-2">
             {s.included.map((p, i) => (
-              <li key={p.title} className="reveal grid grid-cols-[2.75rem_1fr] gap-x-4 border-b border-navy/15 py-7">
+              <li key={p.title} className="reveal grid grid-cols-[2.75rem_1fr] gap-x-4 border-b border-navy/15 py-7 narrow:grid-cols-1 narrow:gap-y-2">
                 <span aria-hidden="true" className="font-serif text-[1.25rem] italic text-teal-700">
                   {String(i + 1).padStart(2, '0')}
                 </span>
@@ -168,7 +168,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
             <h2 className="mt-5 text-h3">What you can expect</h2>
             <ul className="mt-8 space-y-6">
               {s.benefits.map((b) => (
-                <li key={b.title} className="flex items-start gap-4">
+                <li key={b.title} className="flex items-start gap-4 narrow:flex-col narrow:gap-2">
                   <span className="mt-0.5 grid h-8 w-8 flex-none place-items-center rounded-full bg-white text-teal-700">
                     <Icon name="check" size={16} />
                   </span>
@@ -206,13 +206,13 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
               const rel = serviceBySlug[r]
               return (
                 <li key={r} className="border-b border-navy/15">
-                  <a href={`/services/${r}/`} className="group grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-x-5 py-5">
+                  <a href={`/services/${r}/`} className="group grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-x-5 py-5 narrow:grid-cols-[minmax(0,1fr)_auto] narrow:gap-y-3">
                     <ServiceGlyph slug={r} className="h-8 w-8 text-navy" />
-                    <span className="min-w-0 sm:flex sm:items-baseline sm:gap-6">
+                    <span className="min-w-0 narrow:col-span-2 narrow:row-start-2 sm:flex sm:items-baseline sm:gap-6">
                       <span className="block font-serif text-[1.375rem] leading-tight text-navy group-hover:text-teal-700 sm:w-[16rem] sm:flex-none">{rel.name}</span>
                       <span className="mt-1 block text-[0.96875rem] text-slate sm:mt-0">{rel.summary}</span>
                     </span>
-                    <span className="grid h-10 w-10 place-items-center rounded-full border border-navy/20 text-navy transition-colors group-hover:border-teal-700 group-hover:bg-teal-700 group-hover:text-white">
+                    <span className="grid h-10 w-10 place-items-center rounded-full border border-navy/20 text-navy transition-colors group-hover:border-teal-700 group-hover:bg-teal-700 group-hover:text-white narrow:col-start-2 narrow:row-start-1">
                       <Icon name="arrow" size={16} />
                     </span>
                   </a>

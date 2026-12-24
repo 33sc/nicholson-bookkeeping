@@ -51,14 +51,8 @@ export function MeetJackie() {
           </h2>
           <div className="prose-nbs mt-6 max-w-prose">
             <p>
-              I work with individuals, sole traders and small businesses who want someone dependable to look after
-              their books and explain things clearly. When you work with Nicholson Bookkeeping Solutions, you’ll deal
-              directly with me, and I’ll take the time to understand your business and where you need the most
-              support.
-            </p>
-            <p>
-              And if your paperwork has got a little out of hand, please don’t worry. That’s exactly what I’m here to
-              help with.
+              When you work with Nicholson Bookkeeping Solutions, you’ll deal directly with me. I’ll take the time to
+              understand your business and where you need the most support, and explain things clearly along the way.
             </p>
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">

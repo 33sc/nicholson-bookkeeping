@@ -51,11 +51,18 @@
 
 @layer base {
   :root {
-    --gutter: clamp(1.25rem, 0.55rem + 3.3vw, 3rem);
+    --gutter-base: clamp(1.25rem, 0.55rem + 3.3vw, 3rem);
+    /* Landscape iPhones: keep text clear of the notch / Dynamic Island (viewport-fit=cover) */
+    --safe-x: max(env(safe-area-inset-left), env(safe-area-inset-right));
+    --gutter: max(var(--gutter-base), var(--safe-x));
+    /* Header and fixed bars: identical to --gutter at the standard text size, but capped in px
+       so a larger browser text size leaves room for the logo, phone and Menu controls */
+    --gutter-ui: max(min(var(--gutter-base), clamp(20px, 8.8px + 3.3vw, 48px)), var(--safe-x));
     /* Distance from the content edge to the viewport edge */
     --bleed: calc(max(0px, (100vw - 80rem) / 2) + var(--gutter));
     --section-y: clamp(4rem, 2.25rem + 4.5vw, 7rem);
-    --header-h: 4.25rem;
+    /* Default only: the header writes its measured height here once hydrated (Header.tsx) */
+    --header-h: 68px;
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     --navy: #10243d;
     --teal: #2aa79b;
@@ -67,7 +74,7 @@
   }
   @media (min-width: 64em) {
     :root {
-      --header-h: 5rem;
+      --header-h: 80px;
     }
   }
 
@@ -75,6 +82,13 @@
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
     scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
+  /* Where the mobile menu exists it locks scrolling with overflow:hidden; on a narrow desktop
+     window this keeps the page from jumping sideways when the scrollbar disappears */
+  @media (max-width: 63.9375em) {
+    html {
+      scrollbar-gutter: stable;
+    }
   }
   @media (prefers-reduced-motion: no-preference) {
     html {
@@ -140,6 +154,10 @@
   .wrap {
     @apply mx-auto w-full max-w-site;
     padding-inline: var(--gutter);
+  }
+  .header-bar,
+  .bar-wrap {
+    padding-inline: var(--gutter-ui);
   }
   .section {
     padding-block: var(--section-y);
@@ -267,6 +285,13 @@
   }
 
   /* Links ------------------------------------------------------------------ */
+  /* The part of an email address before the @ (see EmailText). Kept whole on its line when it fits;
+     it takes the link's underline itself, because underlines don't reach inside inline-blocks. */
+  .email-local {
+    display: inline-block;
+    max-width: 100%;
+    text-decoration: inherit;
+  }
   .link {
     @apply font-medium text-teal-700 underline decoration-teal-700/35 decoration-1 underline-offset-[0.22em] transition-colors hover:decoration-teal-700;
   }
@@ -397,6 +422,11 @@
   }
   .faq-item summary {
     @apply flex cursor-pointer list-none items-start justify-between gap-6 py-6 font-serif text-h4 text-navy transition-colors;
+    text-wrap: balance;
+  }
+  /* Intro paragraphs: avoid a lone word on the last line */
+  .text-lead {
+    text-wrap: pretty;
   }
   .faq-item summary::-webkit-details-marker {
     display: none;
@@ -438,6 +468,62 @@
   }
   .faq-answer {
     @apply max-w-prose pb-7 pr-10 text-body text-slate-700;
+  }
+}
+
+/* Very narrow for the chosen text size (200% text on a phone is like a 195px screen).
+   Matches the Tailwind `narrow:` variant. At the standard text size this only applies below
+   320px. A word too long for its line may break rather than push the page sideways. */
+@media (max-width: 19.9375em) {
+  :where(p, li, dd, dt, h1, h2, h3, h4, label, legend, a, button, summary, blockquote, figcaption, span) {
+    overflow-wrap: anywhere;
+  }
+  /* Spacing that grows with the text size eats the line, so gutters and card side padding
+     switch to small fixed amounts here */
+  :root {
+    --gutter-base: clamp(16px, 5vw, 24px);
+  }
+  :is(.p-5, .p-6, .p-7, .p-8, .p-9, .p-10, .px-5, .px-6, .px-7, .px-8, .px-9, .px-10) {
+    padding-inline: max(16px, 0.625rem);
+  }
+  .faq-item summary {
+    gap: 0.75rem;
+  }
+  .faq-answer {
+    padding-right: 0;
+  }
+  .btn {
+    padding-inline: 0.75rem;
+  }
+  /* One step down the type scale so whole words fit; the hierarchy is kept */
+  .text-display {
+    font-size: 2.125rem;
+  }
+  .text-h1 {
+    font-size: 1.875rem;
+  }
+  .text-h2 {
+    font-size: 1.625rem;
+  }
+  .text-h3 {
+    font-size: 1.375rem;
+  }
+  .text-\[1\.5rem\],
+  .text-\[1\.375rem\] {
+    font-size: 1.25rem;
+  }
+  /* A word too long for the line is hyphenated rather than broken at an arbitrary letter.
+     Only long words (10+ letters) are hyphenated, so short headings never are. */
+  :where(h1, h2, h3, .text-display, .text-h1, .text-h2, .text-h3) {
+    hyphens: auto;
+    hyphenate-limit-chars: 10 4 4;
+  }
+  /* Labels: drop the decorative rule and some tracking so whole words fit */
+  .eyebrow {
+    letter-spacing: 0.06em;
+  }
+  .eyebrow::before {
+    display: none;
   }
 }
 
@@ -488,6 +574,17 @@ html:not(.js) .tabs-list {
 }
 .hero-title > span {
   white-space: nowrap;
+}
+/* Narrow for the chosen text size (e.g. 125%+ text on a phone): the lines may wrap, and the
+   headline grows with the browser text size instead of being held to the column width. */
+@media (max-width: 19.9375em) {
+  /* Still the largest type on the page (h1s elsewhere drop to 1.875rem) */
+  .hero-title {
+    font-size: 2.375rem;
+  }
+  .hero-title > span {
+    white-space: normal;
+  }
 }
 .hero-photo {
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V44C76 68 40 88 0 92Z' fill='%23fff'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;

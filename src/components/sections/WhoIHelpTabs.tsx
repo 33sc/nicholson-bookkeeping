@@ -43,7 +43,8 @@ export function WhoIHelpTabs({ headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h
           <div>
             <p className="eyebrow">Who I help</p>
             <Heading id="who-title" className={cn('mt-5 text-white', headingLevel === 'h1' ? 'text-h1' : 'text-h2')}>
-              Bookkeeping that fits <span className="accent">the way you work.</span>
+              {/* Soft hyphen: Chrome will not hyphenate a capitalised word (see lib/softHyphens) */}
+              Book{'\u00AD'}keeping that fits <span className="accent">the way you work.</span>
             </Heading>
           </div>
           <p className="text-white/75 lg:pb-1.5">Choose the description that sounds most like you.</p>
@@ -53,7 +54,7 @@ export function WhoIHelpTabs({ headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h
           <div
             role="tablist"
             aria-label="Who I help"
-            className="tabs-list grid grid-cols-2 gap-2 lg:grid-cols-4"
+            className="tabs-list grid grid-cols-2 gap-2 lg:grid-cols-4 narrow:grid-cols-1"
           >
             {audienceTabs.map((t, i) => (
               <button
@@ -113,7 +114,14 @@ export function WhoIHelpTabs({ headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h
                     </EnquiryLink>
                   </div>
                 </div>
-                <div className="flex flex-col justify-between gap-7 border-t border-line bg-ivory p-7 sm:p-9 lg:border-l lg:border-t-0">
+                {/* On the homepage this repeats the services section just above it, so phones skip it there;
+                    the panel's own button leads to the audience page, which lists these services */}
+                <div
+                  className={cn(
+                    'flex flex-col justify-between gap-7 border-t border-line bg-ivory p-7 sm:p-9 lg:border-l lg:border-t-0',
+                    headingLevel !== 'h1' && 'max-sm:hidden',
+                  )}
+                >
                   <Illustration name={t.illustration} className="mx-auto hidden max-w-[12.5rem] sm:block" />
                   <div>
                     <p className="mb-3 text-label font-semibold uppercase text-slate-500">Services that may help</p>
@@ -121,7 +129,7 @@ export function WhoIHelpTabs({ headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h
                       {t.services.map((slug) => (
                         <li key={slug}>
                           <a href={`/services/${slug}/`} className="group flex items-center gap-3 py-3 text-[0.96875rem] font-medium hover:text-teal-700">
-                            <ServiceGlyph slug={slug} className="h-6 w-6" />
+                            <ServiceGlyph slug={slug} className="h-6 w-6 narrow:hidden" />
                             <span className="flex-1">{serviceBySlug[slug].name}</span>
                             <Icon name="arrow" size={16} className="text-slate-500 group-hover:text-teal-700" />
                           </a>

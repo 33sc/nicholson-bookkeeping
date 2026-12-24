@@ -12,8 +12,8 @@ Every item below is entered in one file, `src/config/business.ts`.
 `CONTENT_HANDOVER.md` explains each setting, where it appears and how to
 switch it on.
 
-**Short version:** `JACKIE_CONTENT_CHECKLIST.md` is a one-page, prioritised
-checklist of the twelve items most worth sending.
+**Short version:** `JACKIE_CONTENT_CHECKLIST.md` is a one-page, plain-English
+checklist written for Jackie, with nothing technical in it.
 
 ---
 

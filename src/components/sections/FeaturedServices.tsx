@@ -28,9 +28,9 @@ export function FeaturedServices() {
         <div className="mt-10 grid gap-6 lg:mt-14 lg:grid-cols-2 lg:gap-8">
           {featuredServices.map((s) => (
             <article key={s.slug} aria-labelledby={`svc-${s.slug}`} className="reveal flex min-w-0 flex-col overflow-hidden rounded-md border border-line bg-white">
-              <div className="flex items-end justify-between gap-6 bg-mint/70 px-7 pt-6 sm:px-9 sm:pt-7">
-                <p className="pb-6 text-label font-semibold uppercase text-teal-700 sm:pb-7">{s.name}</p>
-                <Illustration name={s.illustration} draw className="w-[8.5rem] max-w-[65%] flex-none sm:w-[10.5rem]" />
+              <div className="flex items-end justify-between gap-6 bg-mint/70 px-7 pt-6 sm:px-9 sm:pt-7 narrow:flex-col narrow:items-start narrow:gap-2">
+                <p className="pb-6 text-label font-semibold uppercase text-teal-700 sm:pb-7 narrow:pb-0">{s.name}</p>
+                <Illustration name={s.illustration} draw className="w-[8.5rem] max-w-[65%] flex-none sm:w-[10.5rem] narrow:self-end" />
               </div>
               <div className="flex flex-1 flex-col p-7 sm:p-9">
                 <h3 id={`svc-${s.slug}`} className="text-h3">
@@ -66,16 +66,16 @@ export function FeaturedServices() {
               <li key={s.slug} className="reveal border-b border-navy/15">
                 <a
                   href={`/services/${s.slug}/`}
-                  className="group -mx-3 grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-x-4 rounded-sm px-3 py-5 sm:gap-x-5"
+                  className="group -mx-3 grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-x-4 rounded-sm px-3 py-5 sm:gap-x-5 narrow:mx-0 narrow:grid-cols-[minmax(0,1fr)_auto] narrow:gap-y-3 narrow:px-0"
                 >
                   <ServiceGlyph slug={s.slug} className="h-8 w-8 text-navy transition-colors group-hover:text-teal-700" />
-                  <span className="min-w-0">
+                  <span className="min-w-0 narrow:col-span-2 narrow:row-start-2">
                     <span className="block font-serif text-[1.375rem] leading-tight text-navy transition-colors group-hover:text-teal-700">
                       {s.name}
                     </span>
                     <span className="mt-1 block text-[0.9375rem] leading-snug text-slate">{s.summary}</span>
                   </span>
-                  <span className="grid h-10 w-10 place-items-center rounded-full border border-navy/15 text-navy transition-all duration-400 ease-out group-hover:border-teal-700 group-hover:bg-teal-700 group-hover:text-white">
+                  <span className="grid h-10 w-10 place-items-center rounded-full border border-navy/15 text-navy transition-all duration-400 ease-out group-hover:border-teal-700 group-hover:bg-teal-700 group-hover:text-white narrow:col-start-2 narrow:row-start-1">
                     <Icon name="arrow" size={17} />
                   </span>
                 </a>

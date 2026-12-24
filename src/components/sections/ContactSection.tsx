@@ -134,7 +134,9 @@ export function ContactSection({
         <div className="relative print:hidden">
           <div className="px-gutter py-14 sm:py-20 lg:px-0 lg:py-24 lg:pl-14">
             <h2 className="font-serif text-h3 text-navy">Send Jackie a message</h2>
-            <p className="mt-3 text-slate">Tell me a little about what you need and I’ll get back to you.</p>
+            <p className="mt-3 text-slate">
+              Not sure what you need? Just tell me a little about your situation and we can work it out together.
+            </p>
             <div className="mt-8">
               <ContactForm defaultService={defaultService} />
             </div>
