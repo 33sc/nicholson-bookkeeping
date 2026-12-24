@@ -5,7 +5,8 @@ import { cn } from '@/lib/cn'
 /**
  * Verified proof points: a review rating, an experience statement and
  * qualification / membership / software marks. Everything comes from
- * content/trust.ts and each kind has its own switch in config/site.ts.
+ * config/business.ts (via content/trust.ts) and each kind has its own
+ * switch in business.ts → publish.
  * With nothing verified (as now) this renders nothing at all: no empty
  * row, no placeholder.
  */

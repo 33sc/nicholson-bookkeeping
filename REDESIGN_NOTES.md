@@ -3,6 +3,7 @@
 Branch: `redesign/premium-2026`. The live site (`main`) is unchanged until
 this branch is reviewed, approved and merged.
 
+- [Phase 3 polish and pre-launch QA](#phase-3-polish-and-pre-launch-qa)
 - [Phase 2 refinement](#phase-2-refinement)
 - [What's included](#whats-included)
 - [How to update the site](#how-to-update-the-site)
@@ -11,6 +12,47 @@ this branch is reviewed, approved and merged.
 - [Privacy, forms and analytics](#privacy-forms-and-analytics)
 - [Development](#development)
 - [QA results](#qa-results)
+
+Related documents: `CONTENT_HANDOVER.md` (updating business information),
+`PRE_LAUNCH_CHECKLIST.md`, `CLIENT_INFORMATION_NEEDED.md`,
+`PHOTOGRAPHY_BRIEF.md`.
+
+---
+
+## Phase 3 polish and pre-launch QA
+
+A polish and quality pass. Typography, palette, hero composition and page
+structure are unchanged; no sections or features were added.
+
+- **One file for business information:** `src/config/business.ts` holds
+  every fact about Jackie and the business (contact details, hours, working
+  arrangements, profiles, biography, credentials, reviews) plus the
+  `publish` switches. `src/config/site.ts`, `content/trust.ts` and
+  `content/about.ts` now read from it. See `CONTENT_HANDOVER.md`.
+- **Copy:** tightened throughout. A "What happens next" panel in the contact
+  section, a plain-English line under the form, and an ICO line in the
+  privacy policy that appears only once a registration number is supplied.
+- **Sharing cards:** a 1200×630 card for each page (16, generated from
+  `scripts/og/`), with alt text in `og:image:alt` and `twitter:image:alt`.
+- **Print styles:** pages print as clean single-column documents: navigation,
+  form, mobile bar and decoration hidden, FAQs opened, dark sections printed
+  on white, contact details in the footer line.
+- **Art direction fixes:** the FAQ page no longer ends with two calls to
+  action; audience-page service cards give the summary the full width on
+  phones.
+- **Support finder:** edits to transferred answers are kept if the visitor
+  detaches and re-adds them (`updateFinderSummary()`).
+- **Privacy:** nothing is written to the browser just for visiting a page.
+  The enquiry draft is stored only once the visitor starts an enquiry
+  (types, ticks a service, or arrives from a service or finder link).
+- **Accessibility and text size:** breakpoints are in `em` and the header
+  height in `rem`, so the layout adapts when visitors enlarge text in their
+  browser settings. On screens 480 px wide or less, buttons may wrap to a
+  balanced second line rather than overflow (previously three buttons
+  overflowed their containers by 9–31 px at 320 px). Touch targets of at least
+  24 px; the menu's Escape key returns focus to the menu button; one heading
+  level fixed on the contact page.
+- **SEO:** nine titles shortened to fit search results; headings unchanged.
 
 ---
 
@@ -43,8 +85,9 @@ illustrations, navigation and page structure.
   visible focus on options. See "Support Finder and enquiry lifecycle" below.
 - **Enquiry form:** tick-box services (several allowed) instead of a single
   dropdown; the message becomes optional when finder answers are attached.
-- **Typography:** buttons never wrap; labels, legends and definitions use
-  pretty wrapping; headings balance.
+- **Typography:** buttons don't wrap at standard text sizes (Phase 3 allows a
+  balanced wrap on screens of 480 px or less, for enlarged text); labels,
+  legends and definitions use pretty wrapping; headings balance.
 
 ### Support Finder and enquiry lifecycle
 
@@ -120,62 +163,22 @@ Old single-page anchors still work: `/#services`, `/#about`, `/#how-it-works`,
 All business details, switches and content are plain TypeScript files.
 Change the file, commit, and Vercel rebuilds automatically.
 
-### Contact details, hours, social links: `src/config/site.ts`
-- `phone`, `email`: used everywhere, including the form destination.
-  **If the email changes, the FormSubmit inbox must be re-activated** (FormSubmit
-  sends a one-time confirmation email to the new address on the first
-  submission).
-- `social`: add `{ label: 'Facebook', url: 'https://www.facebook.com/…' }`.
-- `openingHours`: e.g. `[{ days: 'Monday to Friday', hours: '9am to 5pm' }]`.
-- `responseExpectation`: e.g. `'I usually reply within one working day.'`
-- `serviceArea`, `address`: only if Jackie wants them published. They also
-  feed the search engine data.
+### Business information: `src/config/business.ts`
+Contact details, opening hours, reply times, working arrangements, service
+area, online profiles, experience, biography, values, photographs,
+credentials, ICO number, reviews and the `publish` switches all live in this
+one file. Anything left empty (`[]` or `null`) is hidden automatically.
+**`CONTENT_HANDOVER.md` explains every setting, where it appears and how to
+switch each hidden section on.**
 
-Anything left empty (`[]` or `null`) is hidden automatically.
+If the email changes, the FormSubmit inbox must be re-activated (FormSubmit
+sends a one-time confirmation email to the new address on the first
+submission).
 
-### Feature switches: `src/config/site.ts` → `features`
-| Switch | Shows |
-| --- | --- |
-| `testimonials` | Reviews section, "Reviews" menu item, review schema |
-| `credentials` | Credential marks in the hero trust bar and the About page section |
-| `reviewSummary` | Review rating line in the hero trust bar (needs `reviewSummary` in `trust.ts`) |
-| `experience` | Experience line in the hero trust bar and About caption (needs `experience` in `trust.ts`) |
-| `designCredit` | "Website by Southsea Design" in the footer (only with client approval) |
-
-### Testimonials: `src/content/trust.ts`
-1. Add approved entries to `testimonials`:
-   ```ts
-   {
-     quote: 'Exactly what the client wrote.',
-     name: 'Jane Smith',
-     business: 'Smith Plumbing',          // or occupation: 'Self-employed plumber'
-     source: 'Google review',
-     sourceUrl: 'https://g.co/…',          // optional
-     services: ['bookkeeping'],            // optional: also shows on these service pages
-   }
-   ```
-2. Set `features.testimonials = true`.
-3. Optional: fill `featuredStory` with a real, approved case study.
-
-Only publish reviews with the client's permission. Never edit a review's
-meaning or write one on a client's behalf.
-
-### Credentials and software: `src/content/trust.ts`
-Add to `credentials` (`name` exactly as the organisation writes it, `kind`:
-`'qualification'`, `'membership'` or `'software'`, optional `detail`, `url`,
-and `logo` path under `/public`), then set `features.credentials = true`.
-Only add memberships and certifications that are current and verifiable.
-
-### Review rating and experience: `src/content/trust.ts`
-- `reviewSummary`: `{ source, rating, count, url }` from a real public
-  review profile, then `features.reviewSummary = true`.
-- `experience`: one short line Jackie has approved (e.g. "Bookkeeping since
-  2012"), then `features.experience = true`.
-
-### About page sections: `src/content/about.ts`
-`whyStarted` and `background` (one string per paragraph), `values` (title +
-text) and `photos` (genuine photographs only). Each section stays hidden
-while its list is empty.
+### Other switches: `src/config/site.ts`
+- `features.designCredit`: "Website by Southsea Design" in the footer (only
+  with client approval).
+- `analytics`: off. See "Privacy, forms and analytics".
 
 ### Services: `src/content/services.ts`
 Each service has its name, headline, intro, pains, what's included, who it's
@@ -207,14 +210,17 @@ Current files in `public/images/`:
 - `jackie-480|720|880.avif|webp`: homepage hero portrait
 - `jackie-about-640|880.avif|webp`: landscape crop for the About page
 - `jackie-face-240|480.avif|webp`: small circular crop beside the Meet Jackie quote
-- `og/default.jpg`: 1200×630 social sharing image
+- `og/*.jpg`: 1200×630 sharing cards, one per page (`default.jpg` is the
+  homepage and fallback)
 
 To replace the portrait, export the new photo at the same widths in AVIF and
 WebP (e.g. with squoosh.app, quality about 60 for AVIF and 75 for WebP), keep
 the same file names, and check the hero crop at mobile and desktop widths.
-Per-page social images can be added as `public/images/og/<page>.jpg`
-(`home`, `services-bookkeeping`, `about`…); the build picks them up
-automatically.
+Sharing cards are generated from `scripts/og/cards.mjs` with
+`node scripts/og/generate.mjs` (see `CONTENT_HANDOVER.md`). The cards include
+the hero portrait, so regenerate them after replacing it. The build matches
+`public/images/og/<page>.jpg` to each page (`services-payroll` for
+`/services/payroll/`) and falls back to `default.jpg`.
 
 ---
 
@@ -302,8 +308,10 @@ site. Set `SITE_INDEXABLE=false` to force noindex even in production.
   so enquiries keep arriving in the same inbox. Payload: name, email, phone
   (optional), service, message and, only if the visitor ticks the box, their
   Support Finder summary.
-- No cookies. sessionStorage holds only the chosen service and (if the
-  visitor opts in) the finder summary, and clears when the tab closes.
+- No cookies and no localStorage. sessionStorage holds the enquiry draft
+  (only once the visitor starts an enquiry) and, if the visitor chooses to
+  bring them, their finder answers; both clear when the enquiry is sent or the
+  tab closes. Visiting pages stores nothing.
 - Fonts are self-hosted, so there are no calls to Google.
 - **Analytics hooks** (`src/lib/analytics.ts`) fire local events for key
   actions (CTA clicks, phone/email clicks, finder steps, form start, success,
@@ -329,7 +337,8 @@ Structure:
 
 ```
 src/
-  config/site.ts           business details, feature switches, form backend
+  config/business.ts       every business detail and the publish switches
+  config/site.ts           fixed site settings, design credit, form backend, analytics
   content/                 services, faqs, audiences, trust, navigation
   pages/                   one component per page type
   components/
@@ -343,63 +352,97 @@ src/
   lib/                     seo, enquiry (sessionStorage), analytics
   routes.ts                every route with title, description and breadcrumbs
 scripts/prerender.mjs      writes static HTML, sitemap, robots, manifest
+scripts/og/                sharing card template and generator
 ```
 
 ---
 
 ## QA results
 
-Measured on the built site served locally (with compression, as Vercel
-serves it), after the Phase 2 refinement. Results on the Vercel preview may
-differ slightly.
+Measured after the Phase 3 changes on the built site served locally (with
+compression, as Vercel serves it). All form tests used an intercepted
+FormSubmit endpoint: no real enquiries were sent. Results on the Vercel
+preview may differ slightly.
 
 **Lighthouse 12** (production-mode build, so SEO is measured as it will be
 live; the preview itself is deliberately noindexed):
 
 | Page | Mobile (Perf / A11y / BP / SEO) | Desktop |
 | --- | --- | --- |
-| Home | 98 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
-| Services | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| Home | 97 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 | CIS Support | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
-| Construction | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
-| About | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
-| Support Finder | 96 / 100 / 100 / 100 | 99 / 100 / 100 / 100 |
-| Contact | 100 / 100 / 100 / 100 | 99 / 100 / 100 / 100 |
+| Support Finder | 96 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| Contact | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 
-Mobile LCP 1.7–2.4 s (simulated slow 4G), desktop LCP 0.5–0.8 s,
-CLS ≤ 0.003, TBT ≤ 60 ms. Mobile performance varies by a few points between
+Mobile LCP 1.9–2.5 s (simulated slow 4G), desktop LCP 0.5–0.6 s,
+CLS ≤ 0.002, TBT ≤ 30 ms. Mobile performance varies by a few points between
 runs (simulated throttling).
 
+**Build and dependencies:** no build warnings, type errors or lint errors.
+JavaScript: 85 KB gzipped shared bundle (React and the app shell) plus 0.4–6 KB
+per page; CSS 12 KB gzipped; three self-hosted WOFF2 fonts (136 KB). Two
+production dependencies (React and React DOM); `npm audit` reports 0
+vulnerabilities.
+
+**Support finder regression (61 checks):** every business type × service
+combination, "not sure" for each type, all six services, mutual exclusivity
+of "not sure", empty-selection error, ambiguous combinations (individual +
+payroll or VAT, limited company + Self Assessment, sole trader + CIS,
+contractor + VAT), CIS and limited-company notes, Back / Change / Start
+again, refresh mid-finder, browser back and forward, transfer surviving a
+refresh, editing and clearing transferred answers, unrelated enquiries,
+mocked failures (500, network abort, FormSubmit error) with retry, payload
+contents and storage clearing. Plus **finder lifecycle (31)** and **user
+journeys (55)**.
+
+**Mobile (35 checks):** no horizontal overflow or clipped text across 18
+pages at 320, 375, 390, 430, 768, 1024, 1363, 1440 and 1920 px (162
+combinations); touch targets at least 24 × 24 px; hero heading and call to
+action above the fold at 320 × 568, 375 × 667, 390 × 844 and 430 × 932; menu
+(44 px button, focus trap, scroll lock, Escape returns focus); mobile call
+bar (appears after scrolling, 48 px buttons, hides near the footer and while
+typing, absent on contact and finder); anchors clear the sticky header;
+form keyboards, autocomplete, 16 px inputs; safe-area padding; zoom allowed.
+
 **Accessibility:** axe-core (WCAG 2.0/2.1/2.2 A and AA plus best practice):
-0 violations on all 18 pages. Keyboard: skip link, visible focus (including
-finder options), services menu (Enter/Escape), tabs (arrow keys, Home, End;
-inactive panels hidden from assistive technology), finder focus management,
-form error summary with focus. One `h1` per page and no skipped heading
-levels.
+0 violations on all 18 pages at 1280 and 375 px. 25 further checks: browser
+text size 150% and 200% at 1280 and 768 px, and 150% on a 390 px phone,
+without overflow (1.4.4); reflow at 320 and 640 px (1.4.10); text spacing
+(1.4.12); reduced motion; skip link; visible and unobscured focus (2.4.11);
+tabs (arrow keys, Home, End, roving tabindex); FAQs by keyboard; form error
+summary focus and field descriptions. One `h1` per page and no skipped
+heading levels.
 
-**Responsive:** no horizontal overflow or clipped text on any page at 320,
-360, 375, 390, 430, 768, 1024, 1280, 1440 and 1920 px (180 page/width
-combinations). Typography sweep at 320–1363 px: no wrapping buttons or
-navigation links; remaining short last lines are in long headings at 320 px
-only.
+**SEO (28 checks, on both the preview and a production-mode build):** unique
+titles of 30–65 characters and descriptions of 70–160; `lang="en-GB"`;
+canonical production URLs; noindex on every preview page and indexable in
+production; 404 always noindex; robots.txt and a 17-page sitemap correct for
+each build; Open Graph and Twitter tags with per-page 1200 × 630 cards and alt
+text; valid JSON-LD (AccountingService, Person, WebSite, Service, FAQPage
+matching the visible questions, BreadcrumbList, AboutPage, ContactPage) with
+no unconfirmed address, area, rating, review, price or hours; alt text and
+dimensions on every image; all internal links and anchors resolve; no thin
+content pages and no location pages. No console errors or warnings on any
+page.
 
-**Links and metadata:** all 53 internal links and anchors resolve; every page
-has a unique title, a description of 160 characters or fewer, a canonical
-URL, an Open Graph image and structured data (FAQPage, AboutPage,
-ContactPage and Service where relevant). No location or service area is
-published. `robots.txt`, `sitemap.xml`, the 404 page and trailing-slash
-redirects behave as expected. No console errors or warnings on any page.
+**Privacy (21 checks):** no third-party requests while browsing all 18 pages
+(fonts self-hosted); no cookies; no localStorage; nothing in session storage
+from browsing; finder answers stored only after the visitor chooses to bring
+them; no answers in the address bar; storage emptied after sending; the
+analytics hook is never called. The privacy policy names FormSubmit and
+Vercel, explains session storage and the finder, says there are no
+advertising or analytics cookies, and makes no ICO registration claim.
+
+**Print:** home, a service page and FAQs print as clean single-column
+documents (checked by rendering the PDF output).
 
 **Progressive enhancement:** with JavaScript off, all content is visible,
-tabs show every panel, FAQs open, the form posts directly to FormSubmit
-(tick-box services included) and the finder page shows a contact fallback.
-With reduced motion, nothing animates and nothing starts hidden.
+tabs show every panel, FAQs open, the form posts directly to FormSubmit and
+the finder page shows a contact fallback.
 
-**User journeys (55 automated checks) and finder lifecycle (31 checks), all
-passing:** sole trader months behind (desktop), CIS contractor (mobile),
-small business payroll (keyboard only, including failed submission and
-retry), individual Self Assessment (tabs), bookkeeping novice (FAQ → finder
-→ enquiry with answers), "speak to Jackie" (validation, triple-click submit
-sends once, analytics events contain no personal data), mobile Support
-Finder, and the answer lifecycle described above. All form tests used an
-intercepted FormSubmit endpoint: no real enquiries were sent.
+**Known limitations:**
+- At 200% browser text size on a 390 px phone, the header (logo, phone and
+  Menu) no longer fits on ten pages, so the page scrolls sideways slightly.
+  This is beyond the WCAG reflow requirement (defined at 320 CSS px at
+  standard size, which passes) and 150% text on phones passes.
+- At 320 px, the "How I help sole traders" button wraps to two balanced lines.

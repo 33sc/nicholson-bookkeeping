@@ -6,7 +6,7 @@ import { cn } from '@/lib/cn'
 
 /**
  * Reviews. Renders NOTHING until genuine, approved testimonials exist in
- * content/trust.ts and features.testimonials is true. No carousel.
+ * config/business.ts and publish.testimonials is true. No carousel.
  */
 export function Testimonials({ service, className }: { service?: string; className?: string }) {
   if (!features.testimonials) return null

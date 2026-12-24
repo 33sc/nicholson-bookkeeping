@@ -8,6 +8,10 @@ or **written but waiting for confirmation**.
 Nothing here should be filled in with estimates or examples. If something
 does not apply, say so and it can be removed.
 
+Every item below is entered in one file, `src/config/business.ts`.
+`CONTENT_HANDOVER.md` explains each setting, where it appears and how to
+switch it on.
+
 ---
 
 ## Start here: the ten things that would make the biggest difference
@@ -41,11 +45,16 @@ built and currently hidden, so no design work is needed once it arrives.
 | **Memberships** | Professional body membership and AML supervision, exactly as the body writes them, plus any logo you're licensed to use. | Hero trust line and the About page (grouped under "Memberships") |
 | **Software and certifications** | Which bookkeeping software you work with, and any official partner or certification status (only if you hold it). | Hero trust line and the About page (grouped under "Software"), and an FAQ answer |
 | **Experience** | One short line you're comfortable with, e.g. "Bookkeeping since 2012". | Hero trust line and the About page portrait caption |
-| **Facebook page** | The direct link to your business page. The current site links to a Facebook *search* results page, not your page, so it has been hidden. | Footer and contact section |
-| **Opening hours** | The hours you're happy to publish, or confirmation that you'd rather not show them. | Contact section, footer, search engine data |
+| **Insurance** | Professional indemnity (or other) cover you're happy to mention, worded as you'd like it shown. | About page (grouped under "Insurance") |
+| **Registrations** | Anything else you'd like shown, e.g. HMRC agent status, exactly as the register describes it. | About page (grouped under "Registrations") |
+| **ICO registration** | Whether you're registered with the Information Commissioner's Office, and your registration number if you'd like it shown. | Privacy policy |
+| **Facebook page** | The direct link to your business page. The current site links to a Facebook *search* results page, not your page, so it has been hidden. | Footer and search engine data |
+| **Google Business Profile** | The link to your Google Maps / Business Profile listing, if you have one. | Footer and search engine data |
+| **Other profiles** | LinkedIn or any other genuine business profile. | Footer and search engine data |
+| **Opening hours** | The hours you're happy to publish, or confirmation that you'd rather not show them. | Contact section and footer |
 | **Reply times** | A realistic line you're comfortable committing to, e.g. "I usually reply within one working day", or confirmation that you'd rather not say. | Contact section, form success message |
-| **Where you work** | Whether you work remotely, in person, or both, and any areas you want to name (town, county). No location has been published because none was confirmed. | Contact section, FAQs, search engine data |
-| **Business address** | Only if you want one published. Not needed for the site to work. | Footer, search engine data |
+| **Where you work** | One sentence in your words on whether you work remotely, in person, or both, plus any areas you want to name (town, county). No location has been published because none was confirmed, and no separate town pages will be created. | Contact section (the sentence), search engine data (the areas) |
+| **Business address** | Only if you want one published. Not needed for the site to work. | Search engine data only |
 
 ## 2. Your About page, in your own words
 

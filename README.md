@@ -12,8 +12,12 @@ npm run dev      # local development
 npm run build    # production build into dist/
 ```
 
-- **Updating content, contact details, reviews or credentials:** see
-  [REDESIGN_NOTES.md](./REDESIGN_NOTES.md#how-to-update-the-site).
+- **Updating contact details, hours, reviews, credentials or the About
+  page:** everything is in `src/config/business.ts`; see
+  [CONTENT_HANDOVER.md](./CONTENT_HANDOVER.md).
+- **Going live:** [PRE_LAUNCH_CHECKLIST.md](./PRE_LAUNCH_CHECKLIST.md).
+- **Design decisions, page copy files and QA results:**
+  [REDESIGN_NOTES.md](./REDESIGN_NOTES.md).
 - **Information still needed from Jackie:**
   [CLIENT_INFORMATION_NEEDED.md](./CLIENT_INFORMATION_NEEDED.md).
 - **Photography:** [PHOTOGRAPHY_BRIEF.md](./PHOTOGRAPHY_BRIEF.md).

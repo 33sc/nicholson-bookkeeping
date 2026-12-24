@@ -127,5 +127,11 @@ expression. Not corporate, not glossy, not "accountant pointing at a laptop".
 
 ## Where to put them
 Send the selects to whoever maintains the site. They replace the files in
-`public/images/` (see "Updating photos" in `REDESIGN_NOTES.md`); About page
-gallery photos are listed in `src/content/about.ts`.
+`public/images/` (see "Updating photos" in `REDESIGN_NOTES.md`). About page
+gallery photos are added to `photos` in `src/config/business.ts` (see
+`CONTENT_HANDOVER.md` → "Photographs").
+
+The sharing cards (the preview image when a page link is posted on
+Facebook, WhatsApp or LinkedIn) use the hero portrait. After a new hero
+portrait is chosen, regenerate the cards (`node scripts/og/generate.mjs`) so
+every link preview matches the site.
