@@ -130,7 +130,7 @@ export function ContactSection({
           </div>
         </div>
 
-        <div className="relative">
+        <div className="relative print:hidden">
           <div className="px-gutter py-14 sm:py-20 lg:px-0 lg:py-24 lg:pl-14">
             <h2 className="font-serif text-h3 text-navy">Send Jackie a message</h2>
             <p className="mt-3 text-slate">Tell me a little about what you need and I’ll get back to you.</p>

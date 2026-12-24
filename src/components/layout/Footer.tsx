@@ -17,7 +17,11 @@ export function Footer() {
     <footer className="on-dark relative overflow-hidden bg-navy-950 text-white/75" data-track-location="footer">
       <Swoosh className="pointer-events-none absolute -right-40 -top-10 w-[56rem] max-w-none text-white/[0.035]" />
 
-      <div className="wrap relative">
+      {/* Print only: one contact line in place of the footer */}
+      <p className="hidden text-[10pt] print:block">
+        {site.name} · {site.phone.display} · {site.email} · {site.url.replace('https://', '')}
+      </p>
+      <div className="wrap relative print:hidden">
         {/* Closing statement (only where the page has no call to action of its own) */}
         {showClosing ? (
         <div className="flex flex-col gap-8 border-b border-white/10 py-16 lg:flex-row lg:items-end lg:justify-between lg:py-20">

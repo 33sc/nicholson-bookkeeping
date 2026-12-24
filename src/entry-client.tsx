@@ -25,3 +25,17 @@ async function start() {
 }
 
 start()
+
+// Print every FAQ answer, then close the ones that were closed before.
+window.addEventListener('beforeprint', () => {
+  document.querySelectorAll<HTMLDetailsElement>('details:not([open])').forEach((d) => {
+    d.dataset.printOpened = ''
+    d.open = true
+  })
+})
+window.addEventListener('afterprint', () => {
+  document.querySelectorAll<HTMLDetailsElement>('details[data-print-opened]').forEach((d) => {
+    d.open = false
+    delete d.dataset.printOpened
+  })
+})

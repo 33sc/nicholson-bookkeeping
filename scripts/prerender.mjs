@@ -12,6 +12,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { ogCards, ogAlt } from './og/cards.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
@@ -58,10 +59,14 @@ const heroImagePreload = {
 }
 
 // --- Social images -----------------------------------------------------------
+// One card per page where scripts/og/cards.mjs defines it; the homepage card otherwise.
+const defaultCard = ogCards.find((c) => c.key === 'default')
 function ogImageFor(route) {
-  const key = route.path === '/' ? 'home' : route.path.replace(/^\/|\/$/g, '').replace(/\//g, '-')
-  const candidate = `/images/og/${key}.jpg`
-  return fs.existsSync(path.join(dist, candidate)) ? candidate : '/images/og/default.jpg'
+  const key = route.path === '/' ? 'default' : route.path.replace(/^\/|\/$/g, '').replace(/\//g, '-')
+  const card = ogCards.find((c) => c.key === key)
+  const file = `/images/og/${key}.jpg`
+  if (card && fs.existsSync(path.join(dist, file))) return { ogImage: file, ogImageAlt: ogAlt(card) }
+  return { ogImage: '/images/og/default.jpg', ogImageAlt: ogAlt(defaultCard) }
 }
 
 // --- Render ------------------------------------------------------------------
@@ -82,7 +87,7 @@ function writePage(route, outFile, { html, head }) {
 
 let count = 0
 for (const route of routes) {
-  const result = await render(route, { indexable, ogImage: ogImageFor(route) })
+  const result = await render(route, { indexable, ...ogImageFor(route) })
   const outFile = path.join(dist, route.path, 'index.html')
   writePage(route, outFile, result)
   count++
@@ -90,7 +95,7 @@ for (const route of routes) {
 
 // 404 page (served by Vercel for unknown paths)
 {
-  const result = await render(notFoundRoute, { indexable: false, ogImage: '/images/og/default.jpg' })
+  const result = await render(notFoundRoute, { indexable: false, ...ogImageFor({ path: '/' }) })
   writePage(notFoundRoute, path.join(dist, '404.html'), result)
 }
 

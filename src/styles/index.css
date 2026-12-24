@@ -595,3 +595,95 @@ html:not(.js) .tabs-list {
     animation: none;
   }
 }
+
+/* ------------------------------------------------------------------
+   PRINT
+   Browsers drop background colours when printing, so navy sections are
+   printed as dark text on white. Navigation, buttons, the form and the
+   fixed bars are left out; the footer prints a single contact line.
+   ------------------------------------------------------------------ */
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  body {
+    color: #10243d;
+  }
+  header[data-track-location='header'] {
+    position: static !important;
+    background: #fff !important;
+  }
+  header[data-track-location='header'] nav,
+  header[data-track-location='header'] button,
+  header[data-track-location='header'] .btn,
+  header[data-track-location='header'] a[href^='tel:'],
+  [data-track-location='mobile-bar'],
+  [role='dialog'],
+  form,
+  .btn,
+  .skip-link {
+    display: none !important;
+  }
+  header img[src*='logo-white'] {
+    display: none !important;
+  }
+  header img[src*='logo-navy'] {
+    opacity: 1 !important;
+  }
+  .on-dark,
+  .bg-navy,
+  .bg-navy-950 {
+    background: transparent !important;
+    color: #10243d !important;
+  }
+  .on-dark :is(h1, h2, h3, h4, p, li, dt, dd, span, a, figcaption, strong, b) {
+    color: #10243d !important;
+  }
+  .on-dark .accent,
+  .on-dark .eyebrow {
+    color: #0f6b63 !important;
+  }
+  .js .reveal,
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .draw,
+  .js .draw-on-view {
+    stroke-dashoffset: 0 !important;
+  }
+  .section {
+    padding-top: 10mm !important;
+    padding-bottom: 10mm !important;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  li,
+  article,
+  figure,
+  details,
+  blockquote {
+    break-inside: avoid;
+  }
+  details .faq-icon {
+    display: none;
+  }
+  img {
+    max-width: 100% !important;
+  }
+}

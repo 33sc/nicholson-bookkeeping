@@ -49,11 +49,11 @@ export function Empathy() {
         </ol>
 
         {/* Reassurance: full width, with the receipts illustration */}
-        <div className="reveal relative grid items-center gap-x-10 gap-y-6 overflow-hidden rounded-md bg-mint px-7 py-8 sm:px-10 sm:py-9 md:grid-cols-[auto_minmax(0,1fr)_auto] lg:col-span-2">
+        <div className="reveal relative grid items-center gap-x-10 gap-y-6 overflow-hidden rounded-md bg-mint px-7 py-8 sm:px-10 sm:py-9 md:grid-cols-[auto_minmax(0,1fr)_auto] lg:col-span-2 print:block">
           <svg viewBox="0 0 400 200" aria-hidden="true" className="pointer-events-none absolute -bottom-12 -right-10 w-64 text-teal/20" fill="currentColor">
             <path d="M4 124C46 186 182 206 396 4C206 172 70 174 4 124Z" />
           </svg>
-          <Illustration name="receipts" draw className="relative hidden w-[9.5rem] md:block lg:w-[11rem]" />
+          <Illustration name="receipts" draw className="relative hidden w-[9.5rem] md:block lg:w-[11rem] print:!hidden" />
           <div className="relative">
             <p className="font-serif text-[1.625rem] leading-snug text-navy sm:text-[1.75rem]">You’re certainly not alone.</p>
             <p className="mt-2 max-w-[34rem] text-navy/80">

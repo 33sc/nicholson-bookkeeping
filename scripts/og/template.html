@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<!-- Rendered at 1200x630 by generate.mjs. Paths are relative to this file. -->
+<style>
+  @font-face { font-family: N; src: url(../../src/assets/fonts/newsreader-display.woff2) format('woff2'); font-weight: 300 600; }
+  @font-face { font-family: NI; src: url(../../src/assets/fonts/newsreader-display-italic.woff2) format('woff2'); font-weight: 300 600; }
+  @font-face { font-family: D; src: url(../../src/assets/fonts/dm-sans.woff2) format('woff2'); font-weight: 400 700; }
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; }
+  body { background: #10243d; overflow: hidden; position: relative; font-family: D; -webkit-font-smoothing: antialiased; }
+  .arc { position: absolute; left: -120px; top: -40px; width: 1100px; height: 700px; }
+  .logo { position: absolute; left: 76px; top: 62px; width: 218px; }
+  .copy { position: absolute; left: 76px; top: 0; bottom: 0; width: 630px; display: flex; flex-direction: column; justify-content: center; padding-top: 34px; }
+  .eyebrow { display: flex; align-items: center; gap: 18px; color: #7fd0c6; font-weight: 600; font-size: 15px; letter-spacing: 0.2em; text-transform: uppercase; }
+  .eyebrow::before { content: ''; width: 34px; height: 1.5px; background: #2aa79b; }
+  h1 { margin-top: 22px; font-family: N; font-weight: 400; color: #fff; font-size: 76px; line-height: 1.04; letter-spacing: -0.012em; text-wrap: pretty; }
+  h1 em { font-family: NI; font-style: italic; color: #7fd0c6; }
+  .sign { position: absolute; left: 76px; bottom: 58px; color: rgba(255, 255, 255, 0.72); font-size: 21px; }
+  .sign b { color: #fff; font-weight: 600; }
+  .photo { position: absolute; right: 0; top: 0; width: 470px; height: 630px; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V58C78 76 44 93 0 99Z' fill='%23fff'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+  .photo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+</style>
+</head>
+<body>
+  <svg class="arc" viewBox="0 0 1100 700" aria-hidden="true"><path d="M0 205C250 190 520 120 800 0" fill="none" stroke="#fff" stroke-opacity="0.055" stroke-width="2" /></svg>
+  <img class="logo" src="../../public/images/logo-white.png" alt="" />
+  <div class="copy">
+    <p class="eyebrow" id="eyebrow"></p>
+    <h1 id="headline"></h1>
+  </div>
+  <p class="sign"><b>Jackie Nicholson</b> · Founder &amp; Bookkeeper</p>
+  <div class="photo">
+    <img src="../../public/images/jackie-880.webp" alt="" />
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-8 98.2C40 93.5 74 79 106 53C78 82 42 98 -8 101.4Z" fill="#2aa79b" /></svg>
+  </div>
+  <script>
+    // Card text arrives in the URL hash as JSON; the heading shrinks to fit card.lines (default 3) lines.
+    const card = JSON.parse(decodeURIComponent(location.hash.slice(1)))
+    document.getElementById('eyebrow').textContent = card.eyebrow
+    const h = document.getElementById('headline')
+    h.append(card.lead + ' ')
+    const em = document.createElement('em'); em.textContent = card.accent
+    // A complete sentence before the accent: start the accent on its own line, as on the site
+    if (/[.?!]$/.test(card.lead)) h.append(document.createElement('br'))
+    h.append(em)
+    document.fonts.ready.then(() => {
+      let size = 76
+      const lineH = () => size * 1.04
+      const maxLines = card.lines || 3
+      while (h.getBoundingClientRect().height > lineH() * maxLines + 2 && size > 48) { size -= 2; h.style.fontSize = size + 'px' }
+      document.body.dataset.ready = String(size)
+    })
+  </script>
+</body>
+</html>

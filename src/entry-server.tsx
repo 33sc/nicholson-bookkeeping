@@ -1,11 +1,11 @@
 import { renderToString } from 'react-dom/server'
 import { App } from './App'
 import { routes, notFoundRoute, type RouteDef } from './routes'
-import { buildHead } from './lib/seo'
+import { buildHead, type HeadOptions } from './lib/seo'
 
 export { routes, notFoundRoute }
 
-export async function render(route: RouteDef, opts: { indexable: boolean; ogImage: string }) {
+export async function render(route: RouteDef, opts: HeadOptions) {
   const mod = await route.load()
   const Page = mod.default
   const html = renderToString(

@@ -21,6 +21,8 @@ const WEBSITE_ID = `${site.url}/#website`
 export interface HeadOptions {
   indexable: boolean
   ogImage: string
+  /** Describes the sharing card (scripts/og/cards.mjs) */
+  ogImageAlt: string
 }
 
 export function fullTitle(route: RouteDef): string {
@@ -168,11 +170,13 @@ export function buildHead(route: RouteDef, opts: HeadOptions): string {
     `<meta property="og:image" content="${og}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="${esc(`${site.name}: Your books in order. Your time back.`)}" />`,
+    `<meta property="og:image:type" content="image/jpeg" />`,
+    `<meta property="og:image:alt" content="${esc(opts.ogImageAlt)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(title)}" />`,
     `<meta name="twitter:description" content="${esc(route.description)}" />`,
     `<meta name="twitter:image" content="${og}" />`,
+    `<meta name="twitter:image:alt" content="${esc(opts.ogImageAlt)}" />`,
   ]
   if (route.kind !== 'notFound') {
     const json = JSON.stringify(structuredData(route)).replace(/</g, '\\u003c')
