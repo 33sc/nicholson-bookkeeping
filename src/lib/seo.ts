@@ -30,7 +30,21 @@ export function fullTitle(route: RouteDef): string {
   return `${route.title} | ${site.shortName}`
 }
 
-function businessSchema() {
+/**
+ * The reviews a page actually shows, so review markup never describes
+ * content that isn't on the page: up to four on the homepage, a service
+ * page's own reviews on that page, and none anywhere else. Mirrors
+ * components/sections/Testimonials.tsx.
+ */
+function visibleReviews(route: RouteDef) {
+  if (!features.testimonials) return []
+  if (route.kind === 'home') return testimonials.slice(0, 4)
+  const slug = route.kind === 'service' ? route.props?.slug : undefined
+  if (typeof slug === 'string') return testimonials.filter((t) => t.services?.includes(slug)).slice(0, 4)
+  return []
+}
+
+function businessSchema(route: RouteDef) {
   const schema: Record<string, unknown> = {
     '@type': ['AccountingService', 'ProfessionalService'],
     '@id': BUSINESS_ID,
@@ -52,9 +66,10 @@ function businessSchema() {
     schema.areaServed = site.serviceArea.map((name) => ({ '@type': 'Place', name }))
   }
   if (site.social.length) schema.sameAs = site.social.map((s) => s.url)
-  if (features.testimonials && testimonials.length) {
+  const reviews = visibleReviews(route)
+  if (reviews.length) {
     // Individual reviews only; no aggregate rating is generated.
-    schema.review = testimonials.slice(0, 5).map((t) => ({
+    schema.review = reviews.map((t) => ({
       '@type': 'Review',
       reviewBody: t.quote,
       author: { '@type': 'Person', name: t.name },
@@ -89,7 +104,7 @@ function breadcrumbSchema(route: RouteDef) {
 }
 
 export function structuredData(route: RouteDef): Record<string, unknown> {
-  const graph: Record<string, unknown>[] = [businessSchema(), personSchema()]
+  const graph: Record<string, unknown>[] = [businessSchema(route), personSchema()]
 
   const webPage: Record<string, unknown> = {
     '@type': route.kind === 'about' ? 'AboutPage' : route.kind === 'contact' ? 'ContactPage' : route.kind === 'faq' ? 'FAQPage' : 'WebPage',
