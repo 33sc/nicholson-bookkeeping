@@ -50,10 +50,10 @@ export const site = {
 export const features = {
   ...publish,
   /**
-   * Southsea Design credit in the footer. Only switch on once the credit has
-   * been approved by the client.
+   * Southsea Design credit in the footer. Switched on for launch
+   * (24 December 2026). Set to false to remove it.
    */
-  designCredit: false,
+  designCredit: true,
 }
 
 export const designCredit = {

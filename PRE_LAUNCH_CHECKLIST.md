@@ -23,8 +23,9 @@ answer or approval; everything else can be done by whoever manages the site.
 - [ ] Approves the privacy policy, says whether she is registered with the
       ICO (and the number, if it should be shown), and how long enquiry
       emails are kept.
-- [ ] Approves or declines the "Website by Southsea Design" footer credit
-      (off until approved).
+- [x] "Website by Southsea Design" footer credit: switched on for launch
+      (`features.designCredit` in `src/config/site.ts`; set to `false` to
+      remove it).
 - [ ] Confirms she is happy for the site to go live without prices
       (already decided: none are shown anywhere).
 - [ ] Gives the go-ahead to publish (merge into `main`).

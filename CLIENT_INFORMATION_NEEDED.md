@@ -138,8 +138,8 @@ on how you work. Send a sentence or two for any you'd like to include:
 
 ## 5. Approvals
 
-- **Designer credit.** A small "Website by Southsea Design" link is built into
-  the footer and switched off. It will only be switched on with your approval.
+- **Designer credit.** A small "Website by Southsea Design" link is in the
+  footer, switched on at launch. It can be removed with one setting.
 - **Photography.** The site uses your existing portrait twice: the homepage
   hero and the About page, each cropped differently, plus a small circular
   version beside the homepage quote. A short shoot would add variety. See

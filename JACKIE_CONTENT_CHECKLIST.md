@@ -75,8 +75,6 @@ Send things over in any order. An email is perfect.
   your workspace. There's a short photography guide if you'd like one.
 - [ ] **A business email address**, only if you decide to set one up. Your
   Gmail address keeps working until then.
-- [ ] **The small "Website by Southsea Design" credit** in the footer: yes or
-  no? It stays off unless you say yes.
 
 ---
 

@@ -278,8 +278,8 @@ sends a one-time confirmation email to the new address on the first
 submission).
 
 ### Other switches: `src/config/site.ts`
-- `features.designCredit`: "Website by Southsea Design" in the footer (only
-  with client approval).
+- `features.designCredit`: "Website by Southsea Design" in the footer,
+  linking to southseadesign.co. On since launch; `false` removes it.
 - `analytics`: off. See "Privacy, forms and analytics".
 
 ### Services: `src/content/services.ts`
