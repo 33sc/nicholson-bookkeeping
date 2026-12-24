@@ -402,18 +402,20 @@ live; the preview itself is deliberately noindexed):
 
 | Page | Mobile (Perf / A11y / BP / SEO) | Desktop |
 | --- | --- | --- |
-| Home | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
-| Services | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| Home | 97 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| Services | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 | Everyday Bookkeeping | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 | CIS Support | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 | About | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
-| Who I help | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
-| Support Finder | 96 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| Who I help | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| Support Finder | 96 / 100 / 100 / 100 | 91–100 / 100 / 100 / 100 |
 | Contact | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 
-Mobile LCP 1.8–2.5 s (simulated slow 4G), desktop LCP 0.4–0.6 s,
-CLS ≤ 0.003, TBT ≤ 30 ms. Mobile performance varies by a few points between
-runs (simulated throttling).
+Final commit, production-mode build. Mobile LCP 1.8–2.5 s (simulated slow
+4G), desktop LCP 0.5–0.7 s, CLS ≤ 0.003, TBT ≤ 24 ms. Performance varies by a
+few points between runs (simulated throttling on a shared machine): the
+support finder on desktop scored 91, 100, 100 and 95 in four runs, with the
+heading as the largest element each time.
 
 **Build and dependencies:** no build warnings, type errors or lint errors.
 JavaScript: 85 KB gzipped shared bundle (React and the app shell) plus 0.4–6 KB
