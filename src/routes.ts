@@ -40,7 +40,7 @@ export const routes: RouteDef[] = [
     path: '/',
     module: 'src/pages/Home.tsx',
     load: () => import('./pages/Home'),
-    title: 'Nicholson Bookkeeping Solutions | Independent Bookkeeping & Tax Support',
+    title: 'Nicholson Bookkeeping Solutions | Bookkeeping & Tax Support',
     description:
       'Personal bookkeeping from Jackie Nicholson: everyday bookkeeping, Self Assessment, VAT, payroll and CIS for sole traders and small businesses, in plain English.',
     theme: 'dark',
@@ -74,7 +74,7 @@ export const routes: RouteDef[] = [
     path: '/who-i-help/',
     module: 'src/pages/WhoIHelp.tsx',
     load: () => import('./pages/WhoIHelp'),
-    title: 'Who I Help: Sole Traders, Small Businesses & Construction',
+    title: 'Who I Help: Sole Traders & Small Firms',
     description:
       'Bookkeeping that fits the way you work. Support for individuals, sole traders, small businesses, contractors and subcontractors from Jackie Nicholson.',
     theme: 'dark',
@@ -97,7 +97,7 @@ export const routes: RouteDef[] = [
     path: '/about/',
     module: 'src/pages/About.tsx',
     load: () => import('./pages/About'),
-    title: 'About Jackie Nicholson, Independent Bookkeeper',
+    title: 'Meet Jackie Nicholson, Bookkeeper',
     description:
       'Meet Jackie Nicholson, the bookkeeper behind Nicholson Bookkeeping Solutions. Personal, plain-English support for individuals, sole traders and small firms.',
     theme: 'light',
@@ -109,7 +109,7 @@ export const routes: RouteDef[] = [
     path: '/support-finder/',
     module: 'src/pages/SupportFinderPage.tsx',
     load: () => import('./pages/SupportFinderPage'),
-    title: 'Support Finder: Which Bookkeeping Services Do I Need?',
+    title: 'Which Bookkeeping Services Do I Need?',
     description:
       'Answer four quick questions to see which bookkeeping services might suit you. No email address needed, and nothing is sent until you choose to contact Jackie.',
     theme: 'dark',

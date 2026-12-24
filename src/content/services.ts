@@ -125,7 +125,7 @@ export const services: Service[] = [
     related: ['self-assessment', 'vat-returns', 'catch-up-bookkeeping'],
     enquiryLabel: 'Ask about bookkeeping',
     seo: {
-      title: 'Everyday Bookkeeping & Bank Reconciliations',
+      title: 'Bookkeeping & Bank Reconciliations',
       description:
         'Accurate, up-to-date bookkeeping and bank reconciliations from Jackie Nicholson, an independent bookkeeper for sole traders and small businesses.',
     },
@@ -405,7 +405,7 @@ export const services: Service[] = [
     related: ['bookkeeping', 'self-assessment', 'payroll'],
     enquiryLabel: 'Ask about CIS',
     seo: {
-      title: 'CIS Support for Contractors & Subcontractors',
+      title: 'CIS Support for Contractors',
       description:
         'Construction Industry Scheme returns and deductions managed for contractors and subcontractors, alongside everyday bookkeeping, by Jackie Nicholson.',
     },

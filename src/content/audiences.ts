@@ -149,9 +149,9 @@ export const audiencePages: AudiencePageContent[] = [
     enquiryService: 'bookkeeping',
     illustration: 'receipts',
     seo: {
-      title: 'Bookkeeping for Sole Traders & the Self-Employed',
+      title: 'Bookkeeping for Sole Traders',
       description:
-        'Everyday bookkeeping, Self Assessment tax returns and catch-up support for sole traders and self-employed professionals, from independent bookkeeper Jackie Nicholson.',
+        'Everyday bookkeeping, Self Assessment and catch-up support for sole traders and the self-employed, from independent bookkeeper Jackie Nicholson.',
     },
   },
   {
@@ -189,7 +189,7 @@ export const audiencePages: AudiencePageContent[] = [
     enquiryService: 'bookkeeping',
     illustration: 'quarters',
     seo: {
-      title: 'Bookkeeping, VAT & Payroll for Small Businesses',
+      title: 'Small Business Bookkeeping & Payroll',
       description:
         'Ongoing bookkeeping, VAT returns and payroll for small businesses, with direct access to your bookkeeper. Personal support from Jackie Nicholson.',
     },
@@ -252,7 +252,7 @@ export const audiencePages: AudiencePageContent[] = [
       },
     ],
     seo: {
-      title: 'Bookkeeping & CIS Support for Construction',
+      title: 'Construction Bookkeeping & CIS',
       description:
         'CIS returns and deductions, everyday bookkeeping and Self Assessment for contractors and subcontractors in the construction industry, from Jackie Nicholson.',
     },
