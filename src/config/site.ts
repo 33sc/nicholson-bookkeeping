@@ -74,8 +74,12 @@ export const site = {
 export const features = {
   /** Shows the testimonials section, the "Reviews" nav item and review schema. */
   testimonials: false,
-  /** Shows the verified credentials / software logo strip. */
+  /** Shows verified qualifications, memberships and software certifications. */
   credentials: false,
+  /** Shows the verified review rating (content/trust.ts → reviewSummary). */
+  reviewSummary: false,
+  /** Shows the confirmed experience statement (content/trust.ts → experience). */
+  experience: false,
   /**
    * Southsea Design credit in the footer. Only switch on once the credit has
    * been approved by the client.

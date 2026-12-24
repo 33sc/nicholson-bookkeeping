@@ -28,6 +28,7 @@ export function FaqSection({
   intro,
   id = 'faqs',
   showAllLink = true,
+  showContact = true,
   className,
 }: {
   ids: string[]
@@ -35,6 +36,8 @@ export function FaqSection({
   intro?: string
   id?: string
   showAllLink?: boolean
+  /** Phone and email in the aside; off where a contact panel is already next to it */
+  showContact?: boolean
   className?: string
 }) {
   const items = ids.map((i) => faqById[i]).filter(Boolean)
@@ -55,6 +58,7 @@ export function FaqSection({
             {intro ??
               'No question is too small. If yours isn’t answered here, just ask. I’m always happy to explain.'}
           </p>
+          {showContact ? (
           <div className="mt-8 space-y-3 text-[0.96875rem]" data-track-location="faq-aside">
             <a href={site.phone.href} className="flex items-center gap-3 font-medium text-navy hover:text-teal-700">
               <Icon name="phone" size={18} className="text-teal-700" />
@@ -65,8 +69,9 @@ export function FaqSection({
               <span className="min-w-0 [overflow-wrap:anywhere]"><EmailText email={site.email} /></span>
             </a>
           </div>
+          ) : null}
           {showAllLink ? (
-            <a href="/faqs/" className="arrow-link mt-9">
+            <a href="/faqs/" className={cn('arrow-link', showContact ? 'mt-9' : 'mt-7')}>
               See all FAQs <Icon name="arrow" size={16} />
             </a>
           ) : null}

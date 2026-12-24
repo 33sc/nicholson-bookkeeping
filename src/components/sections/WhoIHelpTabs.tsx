@@ -39,15 +39,17 @@ export function WhoIHelpTabs({ headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h
       </svg>
       <div className="wrap relative">
         {headingLevel === 'h1' ? <Breadcrumbs dark className="-mt-6 mb-12 sm:-mt-10 lg:-mt-14" /> : null}
-        <div className="max-w-[44rem]">
-          <p className="eyebrow">Who I help</p>
-          <Heading id="who-title" className={cn('mt-5 text-white', headingLevel === 'h1' ? 'text-h1' : 'text-h2')}>
-            Bookkeeping that fits <span className="accent">the way you work.</span>
-          </Heading>
-          <p className="mt-6 text-lead text-white/75">Choose the description that sounds most like you.</p>
+        <div className="grid gap-x-16 gap-y-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
+          <div>
+            <p className="eyebrow">Who I help</p>
+            <Heading id="who-title" className={cn('mt-5 text-white', headingLevel === 'h1' ? 'text-h1' : 'text-h2')}>
+              Bookkeeping that fits <span className="accent">the way you work.</span>
+            </Heading>
+          </div>
+          <p className="text-white/75 lg:pb-1.5">Choose the description that sounds most like you.</p>
         </div>
 
-        <div className="tabs mt-12 lg:mt-14">
+        <div className="tabs mt-9 lg:mt-12">
           <div
             role="tablist"
             aria-label="Who I help"
@@ -87,14 +89,14 @@ export function WhoIHelpTabs({ headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h
               aria-labelledby={`tab-${t.id}`}
               tabIndex={0}
               data-active={active === i || undefined}
-              className="tab-panel on-light mt-6 overflow-hidden rounded-md bg-white text-navy focus-visible:outline-offset-4"
+              className="tab-panel on-light mt-5 overflow-hidden rounded-md bg-white text-navy focus-visible:outline-offset-4"
             >
               <div className="grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-                <div className="p-7 sm:p-10 lg:p-12">
+                <div className="p-7 sm:p-9 lg:p-10">
                   <p className="tab-nojs-label text-label font-semibold uppercase text-teal-700">{t.label}</p>
                   <PanelHeading className="text-h3">{t.headline}</PanelHeading>
                   <p className="mt-4 max-w-[36rem] text-slate">{t.copy}</p>
-                  <ul className="mt-7 space-y-3">
+                  <ul className="mt-6 space-y-2.5">
                     {t.benefits.map((b) => (
                       <li key={b} className="flex items-start gap-3">
                         <Icon name="check" size={18} className="mt-[3px] text-teal-700" />
@@ -102,7 +104,7 @@ export function WhoIHelpTabs({ headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+                  <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
                     <a href={t.cta.href} className="btn btn-primary">
                       {t.cta.label} <Icon name="arrow" size={18} />
                     </a>
@@ -111,8 +113,8 @@ export function WhoIHelpTabs({ headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h
                     </EnquiryLink>
                   </div>
                 </div>
-                <div className="flex flex-col justify-between gap-8 border-t border-line bg-ivory p-7 sm:p-10 lg:border-l lg:border-t-0">
-                  <Illustration name={t.illustration} className="mx-auto hidden max-w-[15rem] sm:block" />
+                <div className="flex flex-col justify-between gap-7 border-t border-line bg-ivory p-7 sm:p-9 lg:border-l lg:border-t-0">
+                  <Illustration name={t.illustration} className="mx-auto hidden max-w-[12.5rem] sm:block" />
                   <div>
                     <p className="mb-3 text-label font-semibold uppercase text-slate-500">Services that may help</p>
                     <ul className="divide-y divide-line border-y border-line">

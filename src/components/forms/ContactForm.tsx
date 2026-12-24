@@ -450,9 +450,9 @@ export function ContactForm({ defaultService = null }: { defaultService?: Servic
           <textarea
             id={id('message')}
             name="message"
-            rows={5}
+            rows={4}
             required={!messageOptional}
-            className="field min-h-[8.5rem] resize-y"
+            className="field min-h-[7.5rem] resize-y"
             value={values.message}
             onChange={(e) => update('message', e.target.value)}
             onBlur={() => blur('message')}

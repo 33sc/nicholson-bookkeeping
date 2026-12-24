@@ -2,6 +2,7 @@ import { EnquiryLink } from '@/components/ui/EnquiryLink'
 import { Icon } from '@/components/ui/Icon'
 import { Swoosh } from '@/components/brand/Brand'
 import { site } from '@/config/site'
+import { TrustBar } from '@/components/sections/TrustBar'
 
 /**
  * Portrait art direction: the photograph runs full height and bleeds off the
@@ -11,11 +12,8 @@ import { site } from '@/config/site'
  */
 // Masks live in index.css (.hero-photo) so mobile and desktop can use different cuts.
 
-const reassurances = [
-  'Personal, one-to-one support',
-  'Clear, straightforward communication',
-  'No judgement if you’re behind',
-]
+/** Short on purpose so the three sit on one balanced row from tablet up. */
+const reassurances = ['Personal support', 'Plain-English advice', 'No judgement']
 
 export function HomeHero() {
   return (
@@ -29,15 +27,15 @@ export function HomeHero() {
       <Swoosh className="pointer-events-none absolute -left-[22rem] top-[-6rem] w-[64rem] max-w-none text-white/[0.025] lg:-left-64" />
 
       <div className="wrap relative grid lg:grid-cols-[minmax(0,52fr)_minmax(0,48fr)] lg:gap-x-12 xl:gap-x-16">
-        <div className="hero-copy pb-12 pt-10 sm:pt-14 lg:pb-24 lg:pt-20 xl:pb-28">
+        <div className="hero-copy pb-12 pt-10 sm:pt-14 lg:pb-20 lg:pt-20 xl:pb-24">
           <p className="eyebrow">Independent bookkeeping &amp; tax support</p>
           <h1 id="hero-title" className="hero-title mt-6 text-display text-white sm:mt-7">
             <span className="block">Your books in order.</span>
             <span className="accent block">Your time back.</span>
           </h1>
-          <p className="mt-7 max-w-[35rem] text-lead text-white/80 sm:mt-8">
-            I’m Jackie Nicholson, and I help sole traders and small businesses stay on top of their bookkeeping, tax
-            returns and payroll. You’ll always deal directly with me, with everything explained in plain English.
+          <p className="mt-7 max-w-[34rem] text-lead text-white/80 sm:mt-8">
+            I’m Jackie Nicholson. I help sole traders and small businesses stay on top of their bookkeeping, tax
+            returns and payroll, with personal support and straightforward explanations.
           </p>
           <div className="mt-9 flex flex-col gap-3 xs:flex-row xs:flex-wrap sm:mt-10 sm:gap-4">
             <EnquiryLink location="hero" className="btn btn-accent">
@@ -47,18 +45,23 @@ export function HomeHero() {
               Explore services
             </a>
           </div>
-          <ul className="mt-11 grid gap-x-6 gap-y-3 border-t border-white/[0.12] pt-7 text-[0.9375rem] text-white/80 sm:grid-cols-3 lg:mt-14 lg:grid-cols-1 xl:grid-cols-3">
-            {reassurances.map((r) => (
-              <li key={r} className="flex items-start gap-3">
-                <Icon name="check" size={18} className="mt-[2px] flex-none text-teal-300" />
-                <span>{r}</span>
-              </li>
-            ))}
-          </ul>
+          {/* The reassurances replace the old commitments strip (its #why-us anchor moves here) */}
+          <div id="why-us" className="mt-10 border-t border-white/[0.12] pt-7 lg:mt-12">
+            <ul aria-label="Why work with me" className="flex flex-col gap-3 text-[0.96875rem] text-white/85 sm:flex-row sm:gap-x-9 lg:flex-col xl:flex-row">
+              {reassurances.map((r) => (
+                <li key={r} className="flex items-center gap-2.5 whitespace-nowrap">
+                  <Icon name="check" size={18} className="flex-none text-teal-300" />
+                  <span>{r}</span>
+                </li>
+              ))}
+            </ul>
+            <TrustBar dark className="mt-7" />
+          </div>
         </div>
 
-        <figure className="hero-figure relative -mx-gutter h-[min(118vw,36rem)] sm:h-[40rem] lg:mx-0 lg:h-auto">
-          <div className="absolute inset-0 lg:bottom-0 lg:left-0 lg:top-10 lg:[right:calc(-1*var(--bleed))]">
+        {/* Phones: full bleed. Tablets: offset right so the face isn't oversized. Desktop: right column. */}
+        <figure className="hero-figure relative -mx-gutter h-[min(122vw,36rem)] sm:ml-[16%] sm:h-[34rem] md:ml-[24%] lg:mx-0 lg:h-auto">
+          <div className="absolute inset-0 lg:bottom-0 lg:left-8 lg:top-14 lg:[right:calc(-1*var(--bleed))] xl:left-14">
             <picture>
               <source
                 type="image/avif"
@@ -74,18 +77,18 @@ export function HomeHero() {
                 alt="Jackie Nicholson smiling in her office, wearing a white shirt and glasses"
                 fetchPriority="high"
                 decoding="async"
-                className="hero-photo absolute inset-0 h-full w-full object-cover object-[50%_18%]"
+                className="hero-photo absolute inset-0 h-full w-full object-cover object-top"
               />
             </picture>
             {/* Tapered teal swoosh tracing the cut, rising past the frame */}
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible lg:hidden" aria-hidden="true">
-              <path d="M-6 96C38 92 76 76 106 46C78 79 40 98 -6 99Z" fill="#2AA79B" className="hero-swoosh" />
+              <path d="M-6 92C38 88 74 70 106 40C76 73 40 94 -6 95Z" fill="#2AA79B" className="hero-swoosh" />
             </svg>
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 hidden h-full w-full overflow-visible lg:block" aria-hidden="true">
-              <path d="M-6 99.5C40 96.5 78 82 106 56C80 85.5 42 101 -6 102.5Z" fill="#2AA79B" className="hero-swoosh" />
+              <path d="M-6 98.5C40 93 76 72 106 45C78 76.5 42 97.5 -6 101.5Z" fill="#2AA79B" className="hero-swoosh" />
             </svg>
           </div>
-          <figcaption className="absolute bottom-6 right-gutter text-right sm:bottom-8 lg:bottom-10 lg:right-0">
+          <figcaption className="absolute bottom-5 right-gutter text-right sm:bottom-7 lg:bottom-6 lg:right-0">
             <span className="block font-serif text-[1.1875rem] leading-tight text-white sm:text-[1.3125rem]">{site.owner}</span>
             <span className="mt-1.5 block text-label font-semibold uppercase text-teal-300">{site.ownerRole}</span>
           </figcaption>

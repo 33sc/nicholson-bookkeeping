@@ -24,10 +24,12 @@ export function ContactSection({
           data-track-location="contact-panel"
         >
           <Swoosh className="pointer-events-none absolute -bottom-16 -left-24 w-[34rem] max-w-none text-white/[0.04] lg:-left-64" />
-          <div className="relative px-gutter py-16 sm:py-20 lg:px-0 lg:py-28 lg:pr-16">
+          <div className="relative px-gutter py-16 sm:py-20 lg:px-0 lg:py-24 lg:pr-14">
             <p className="eyebrow">Contact</p>
             <Heading id={`${id}-title`} className={headingLevel === 'h1' ? 'mt-5 text-h1 text-white' : 'mt-5 text-h2 text-white'}>
-              Let’s take the paperwork <span className="accent">off your plate.</span>
+              {/* Separate blocks so each phrase balances on its own (no lone “paperwork”) */}
+              <span className="block">Let’s take the paperwork</span>{' '}
+              <span className="accent block">off your plate.</span>
             </Heading>
             <p className="mt-6 text-lead text-white/80">
               Whether you’re looking for ongoing bookkeeping support or simply want to ask a question, I’d love to hear
@@ -77,10 +79,10 @@ export function ContactSection({
         </div>
 
         <div className="relative">
-          <div className="px-gutter py-14 sm:py-20 lg:px-0 lg:py-28 lg:pl-16">
+          <div className="px-gutter py-14 sm:py-20 lg:px-0 lg:py-24 lg:pl-14">
             <h2 className="font-serif text-h3 text-navy">Send Jackie a message</h2>
             <p className="mt-3 text-slate">Tell me a little about what you need and I’ll get back to you.</p>
-            <div className="mt-9">
+            <div className="mt-8">
               <ContactForm defaultService={defaultService} />
             </div>
           </div>

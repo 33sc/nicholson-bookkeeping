@@ -6,7 +6,7 @@
  * AND the matching flag in src/config/site.ts is switched on.
  */
 
-/** Service commitments shown in the strip under the homepage hero. */
+/** Service commitments, shown on the About page ("What you can count on"). */
 export const commitments = [
   {
     title: 'Direct access to Jackie',
@@ -33,19 +33,19 @@ export const commitments = [
 export const processSteps = [
   {
     title: 'Tell me about your business',
-    text: 'We’ll discuss how you’re currently managing your finances and where you’d like support.',
+    text: 'A friendly chat about how you manage things now and where you’d like support.',
   },
   {
     title: 'Agree on the right support',
-    text: 'I’ll explain what I recommend and what’s included before we get started.',
+    text: 'I’ll explain what I recommend and what’s included before we start.',
   },
   {
     title: 'Get everything organised',
-    text: 'We’ll establish a straightforward way to manage your records and share the information I need.',
+    text: 'We’ll set up a simple way for you to share the records I need.',
   },
   {
     title: 'Enjoy ongoing support',
-    text: 'I’ll look after the agreed bookkeeping responsibilities and keep you informed along the way.',
+    text: 'I’ll look after the agreed work and keep you informed along the way.',
   },
 ]
 
@@ -80,6 +80,8 @@ export interface CaseStudy {
 export const featuredStory: CaseStudy | null = null
 
 export interface Credential {
+  /** Groups the item on the About page and in the homepage trust bar */
+  kind: 'qualification' | 'membership' | 'software'
   /** e.g. 'Association of Accounting Technicians' */
   name: string
   /** e.g. 'Licensed member' – exactly as the organisation describes it */
@@ -91,3 +93,27 @@ export interface Credential {
 
 /** Verified memberships, qualifications and software certifications only. */
 export const credentials: Credential[] = []
+
+/**
+ * A verified review rating, e.g. from Google Business Profile. Only add the
+ * figures exactly as the source shows them, with a link to the source.
+ * Shown in the homepage trust bar when features.reviewSummary is on.
+ */
+export interface ReviewSummary {
+  /** e.g. 'Google' */
+  source: string
+  /** e.g. 5 or 4.9, out of 5 */
+  rating: number
+  /** Number of reviews the rating is based on */
+  count: number
+  url: string
+}
+
+export const reviewSummary: ReviewSummary | null = null
+
+/**
+ * A confirmed experience statement in Jackie's words, e.g. 'Bookkeeping
+ * since 2009'. Shown in the homepage trust bar and on the About page when
+ * features.experience is on.
+ */
+export const experience: string | null = null

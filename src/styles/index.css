@@ -54,7 +54,7 @@
     --gutter: clamp(1.25rem, 0.55rem + 3.3vw, 3rem);
     /* Distance from the content edge to the viewport edge */
     --bleed: calc(max(0px, (100vw - 80rem) / 2) + var(--gutter));
-    --section-y: clamp(4.75rem, 3rem + 6vw, 8.75rem);
+    --section-y: clamp(4rem, 2.25rem + 4.5vw, 7rem);
     --header-h: 68px;
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     --navy: #10243d;
@@ -351,7 +351,7 @@
   /* Tick-box choices (services in the enquiry form). Styled from the checkbox
      state itself, so it also works without JavaScript. */
   .choice {
-    @apply relative flex min-h-[3rem] cursor-pointer items-center gap-3 rounded-sm border border-line-strong bg-white px-4 py-2.5 text-[1rem] leading-snug text-navy transition-[border-color,background-color] duration-250;
+    @apply relative flex min-h-[2.875rem] cursor-pointer items-center gap-3 rounded-sm border border-line-strong bg-white px-4 py-2 text-[1rem] leading-snug text-navy transition-[border-color,background-color] duration-250;
   }
   .choice:hover {
     @apply border-navy/40;
@@ -468,13 +468,13 @@ html:not(.js) .tabs-list {
   white-space: nowrap;
 }
 .hero-photo {
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V50C78 74 42 92 0 96Z' fill='%23fff'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V50C78 74 42 92 0 96Z' fill='%23fff'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V44C76 68 40 88 0 92Z' fill='%23fff'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V44C76 68 40 88 0 92Z' fill='%23fff'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
 }
 @media (min-width: 1024px) {
   .hero-photo {
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V61C80 80 44 95 0 100Z' fill='%23fff'/%3E%3C/svg%3E");
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V61C80 80 44 95 0 100Z' fill='%23fff'/%3E%3C/svg%3E");
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V50C78 70 44 91 0 99Z' fill='%23fff'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V50C78 70 44 91 0 99Z' fill='%23fff'/%3E%3C/svg%3E");
   }
 }
 .hero-swoosh {
