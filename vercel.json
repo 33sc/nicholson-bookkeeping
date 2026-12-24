@@ -6,12 +6,18 @@
   "trailingSlash": true,
   "redirects": [
     { "source": "/privacy", "destination": "/privacy-policy/", "permanent": true },
+    { "source": "/privacy/", "destination": "/privacy-policy/", "permanent": true },
     { "source": "/privacy-policy.html", "destination": "/privacy-policy/", "permanent": true },
     { "source": "/about-jackie", "destination": "/about/", "permanent": true },
+    { "source": "/about-jackie/", "destination": "/about/", "permanent": true },
     { "source": "/who-we-help", "destination": "/who-i-help/", "permanent": true },
+    { "source": "/who-we-help/", "destination": "/who-i-help/", "permanent": true },
     { "source": "/how-it-works", "destination": "/#how-it-works", "permanent": true },
+    { "source": "/how-it-works/", "destination": "/#how-it-works", "permanent": true },
     { "source": "/services/bank-reconciliations", "destination": "/services/bookkeeping/", "permanent": true },
+    { "source": "/services/bank-reconciliations/", "destination": "/services/bookkeeping/", "permanent": true },
     { "source": "/services/tax-returns", "destination": "/services/self-assessment/", "permanent": true },
+    { "source": "/services/tax-returns/", "destination": "/services/self-assessment/", "permanent": true },
     { "source": "/index.html", "destination": "/", "permanent": true }
   ],
   "headers": [
