@@ -55,7 +55,7 @@ it is a missing quote, comma or bracket on the line you changed.
 
 | Setting | Example | Appears in |
 | --- | --- | --- |
-| `phone.display` | `'07729 028009'` | Header, mobile menu, contact section, footer, every "Call" link |
+| `phone.display` | `'07729 028009'` | Header, mobile menu, mobile call bar, contact section, footer, every "Call" link |
 | `phone.href` and `phone.e164` | `'tel:+447729028009'`, `'+447729028009'` | Tap-to-call links and search engine data. Change all three together |
 | `email` | `'nicholsonbookkeepingsolutions@gmail.com'` | Contact section, footer, privacy policy, search engine data **and the address the contact form sends to** |
 | `openingHours` | `[{ days: 'Monday to Friday', hours: '9am to 5pm' }]` | Contact section and footer |

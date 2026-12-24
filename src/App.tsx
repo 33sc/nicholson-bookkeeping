@@ -3,6 +3,7 @@ import type { RouteDef } from './routes'
 import { RouteContext } from './lib/route-context'
 import { Header } from './components/layout/Header'
 import { Footer } from './components/layout/Footer'
+import { MobileActionBar } from './components/layout/MobileActionBar'
 import { RevealController } from './components/ui/Reveal'
 
 export function App({ route, children }: { route: RouteDef; children: ReactNode }) {
@@ -20,6 +21,7 @@ export function App({ route, children }: { route: RouteDef; children: ReactNode 
         {children}
       </main>
       <Footer />
+      <MobileActionBar />
       <RevealController />
     </RouteContext.Provider>
   )

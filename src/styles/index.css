@@ -148,7 +148,8 @@
     @apply mx-auto w-full max-w-site;
     padding-inline: var(--gutter);
   }
-  .header-bar {
+  .header-bar,
+  .bar-wrap {
     padding-inline: var(--gutter-ui);
   }
   .section {
@@ -737,6 +738,7 @@ html:not(.js) .tabs-list {
   header[data-track-location='header'] button,
   header[data-track-location='header'] .btn,
   header[data-track-location='header'] a[href^='tel:'],
+  [data-track-location='mobile-bar'],
   [role='dialog'],
   form,
   .btn,
