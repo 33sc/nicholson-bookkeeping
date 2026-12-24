@@ -1,11 +1,12 @@
 import { EmailText } from '@/components/ui/EmailText'
-import { site, features, designCredit } from '@/config/site'
+import { site, features } from '@/config/site'
 import { services } from '@/content/services'
 import { audiencePages } from '@/content/audiences'
 import { Logo, Swoosh } from '@/components/brand/Brand'
 import { Icon } from '@/components/ui/Icon'
 import { EnquiryLink } from '@/components/ui/EnquiryLink'
 import { useRoute } from '@/lib/route-context'
+import { SouthseaFooter } from './SouthseaFooter'
 
 /** Pages that end without their own call to action get the footer's closing band. */
 const CLOSING_BAND_PATHS = ['/privacy-policy/']
@@ -104,6 +105,11 @@ export function Footer() {
                   FAQs
                 </a>
               </li>
+              <li>
+                <a href="/privacy-policy/" className="inline-block py-1 transition-colors hover:text-white">
+                  Privacy policy
+                </a>
+              </li>
             </ul>
           </nav>
 
@@ -144,26 +150,14 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-white/10 py-8 text-[0.875rem] text-white/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>
+        {/* With the Southsea Design Co. band on, the copyright line moves into the band below */}
+        {features.designCredit ? null : (
+          <p className="border-t border-white/10 py-8 text-[0.875rem] text-white/60">
             © {__BUILD_YEAR__} {site.name}
           </p>
-          <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <li>
-              <a href="/privacy-policy/" className="inline-block py-1 transition-colors hover:text-white">
-                Privacy policy
-              </a>
-            </li>
-            {features.designCredit ? (
-              <li>
-                <a href={designCredit.url} className="inline-block py-1 transition-colors hover:text-white">
-                  {designCredit.label}
-                </a>
-              </li>
-            ) : null}
-          </ul>
-        </div>
+        )}
       </div>
+      {features.designCredit ? <SouthseaFooter /> : null}
     </footer>
   )
 }

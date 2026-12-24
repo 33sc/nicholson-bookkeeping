@@ -1,5 +1,6 @@
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import './styles/index.css'
+import './styles/southsea-footer.css'
 import { App } from './App'
 import { matchRoute } from './routes'
 import { initAnalytics } from './lib/analytics'

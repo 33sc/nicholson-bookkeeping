@@ -251,7 +251,7 @@ production site is indexable, so previews can be shared freely.
 | About page biography, values, photos | the matching setting | nothing |
 | Facebook, Google and other profiles | the matching setting | nothing |
 | ICO registration line | `icoRegistrationNumber` | nothing |
-| Designer credit in the footer | nothing: switched on at launch | `features.designCredit` in `src/config/site.ts` (`false` removes it) |
+| Southsea Design Co. band at the foot of every page | nothing: switched on at launch | `features.designCredit` in `src/config/site.ts` |
 
 ---
 
@@ -276,7 +276,7 @@ This is where each answer is entered.
 | How clients send records | step 3 of "How it works" in `src/content/trust.ts` |
 | Homepage quote | `src/components/sections/MeetJackie.tsx` |
 | Limited companies | Support Finder wording in `src/components/finder/SupportFinder.tsx` |
-| Footer credit | `features.designCredit` in `src/config/site.ts` (on since launch) |
+| Southsea Design Co. band | `features.designCredit` in `src/config/site.ts` (on since launch) |
 
 ### Can the site take all of this without a redesign?
 

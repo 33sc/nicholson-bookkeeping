@@ -138,8 +138,9 @@ on how you work. Send a sentence or two for any you'd like to include:
 
 ## 5. Approvals
 
-- **Designer credit.** A small "Website by Southsea Design" link is in the
-  footer, switched on at launch. It can be removed with one setting.
+- **Designer credit.** The "Website by Southsea Design Co." band (sea waves
+  and the studio logo) closes every page, below the footer. It shows the
+  business name and copyright on the left.
 - **Photography.** The site uses your existing portrait twice: the homepage
   hero and the About page, each cropped differently, plus a small circular
   version beside the homepage quote. A short shoot would add variety. See

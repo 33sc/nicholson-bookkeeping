@@ -1,0 +1,44 @@
+/* Website by Southsea Design Co.: the studio's standard credit footer, on every site it builds.
+   Copied unchanged from site-kit (brand/southsea-design-co/footer/southsea-footer.html; source
+   templates/credit.mjs). Keep the colours, logo and wording as they are. Site-specific settings
+   are in the block at the end of this file. */
+.sdc{--sdc-band:#005184;--sdc-mid:#006CBA;--sdc-sky:#55BEF0;--sdc-ink:#ECF3F8;position:relative;z-index:6;display:block;margin:0;padding:0;border:0;background:none;
+  color:var(--sdc-ink);font-family:inherit;line-height:1.5;text-align:left}
+.sdc *{box-sizing:border-box}.sdc p{margin:0}.sdc a{text-decoration:none}.sdc svg{max-width:none}
+.sdc-sea{background:var(--sdc-above,transparent);position:relative;height:clamp(56px,7vw,100px);overflow:hidden;margin-top:0;pointer-events:none}
+.sdc-sea i{position:absolute;left:0;bottom:-1px;height:100%;width:calc(100% + var(--wl));--wl:640px;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 100' preserveAspectRatio='none'%3E%3Cpath d='M0 50Q120 14 240 50T480 50V100H0Z'/%3E%3C/svg%3E") 0 100%/var(--wl) 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 100' preserveAspectRatio='none'%3E%3Cpath d='M0 50Q120 14 240 50T480 50V100H0Z'/%3E%3C/svg%3E") 0 100%/var(--wl) 100% repeat-x;animation:sdcDrift 26s linear infinite}
+.sdc-sea .sdc-w1{background:var(--sdc-sky);opacity:.45}
+.sdc-sea .sdc-w2{height:80%;--wl:520px;background:var(--sdc-mid);opacity:.8;animation-duration:19s;animation-direction:reverse}
+.sdc-sea .sdc-w3{height:62%;--wl:420px;background:var(--sdc-band);animation-duration:13s}
+@keyframes sdcDrift{to{transform:translateX(calc(-1 * var(--wl)))}}
+.sdc-band{background:var(--sdc-band);padding:6px 0 calc(36px + env(safe-area-inset-bottom,0px))}
+.sdc-in{max-width:1180px;margin:0 auto;padding-left:max(clamp(20px,4vw,56px),env(safe-area-inset-left,0px));padding-right:max(clamp(20px,4vw,56px),env(safe-area-inset-right,0px));
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 40px}
+.sdc-own{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;font-size:13px;color:color-mix(in srgb,var(--sdc-ink) 80%,transparent)}
+.sdc-own a{color:inherit}
+.sdc-name{font-family:inherit;font-weight:600;font-size:16px;letter-spacing:.02em;color:var(--sdc-ink)}
+.sdc-by{display:inline-flex;align-items:center;gap:14px;color:var(--sdc-ink);text-decoration:none;border-radius:6px}
+.sdc-by small{font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:color-mix(in srgb,var(--sdc-ink) 72%,transparent)}
+.sdc-logo{display:block;height:30px;width:auto;transition:transform .3s}
+.sdc-l1{fill:var(--sdc-ink)}.sdc-l2{fill:var(--sdc-sky)}.sdc-lw{fill:none;stroke:var(--sdc-sky);stroke-width:42;stroke-linecap:round}
+.sdc-by:hover .sdc-logo{transform:translateY(-2px)}
+.sdc-by:focus-visible{outline:2px solid var(--sdc-sky);outline-offset:6px}
+@media(max-width:640px){.sdc-in{flex-direction:column;align-items:flex-start}.sdc-logo{height:26px}}
+@media(prefers-reduced-motion:reduce){.sdc-sea i{animation:none}.sdc-logo{transition:none}}
+
+/* Nicholson Bookkeeping Solutions: the two settings the kit asks each site to make */
+.sdc {
+  --sdc-above: #0b1a2e; /* the footer above (navy-950), so the waves rise straight out of it */
+}
+.sdc .sdc-in {
+  /* Line the band up with the footer content above: same width and side padding as .wrap */
+  max-width: 80rem;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+@media print {
+  .sdc {
+    display: none;
+  }
+}

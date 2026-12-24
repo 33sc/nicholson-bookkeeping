@@ -279,8 +279,9 @@ sends a one-time confirmation email to the new address on the first
 submission).
 
 ### Other switches: `src/config/site.ts`
-- `features.designCredit`: "Website by Southsea Design" in the footer,
-  linking to southseadesign.co. On since launch; `false` removes it.
+- `features.designCredit`: the "Website by Southsea Design Co." band at the
+  foot of every page (see "After launch"). On since launch; `false` puts a
+  plain copyright line back in its place.
 - `analytics`: off. See "Privacy, forms and analytics".
 
 ### Services: `src/content/services.ts`
@@ -445,7 +446,8 @@ src/
   content/                 services, faqs, audiences, trust, navigation
   pages/                   one component per page type
   components/
-    layout/                header, mobile menu, footer, mobile action bar
+    layout/                header, mobile menu, footer, Southsea Design Co. band,
+                           mobile action bar
     sections/              homepage and shared page sections
     finder/                Support Finder
     forms/                 enquiry form
@@ -606,3 +608,17 @@ the finder page shows a contact fallback.
   shortcuts sit in a landmark screen reader users can find or skip, and its
   background is now solid navy (it was 97% opaque, so page text showed
   faintly through it).
+- **Southsea Design Co. footer band (24 December 2026).** The small "Website
+  by Southsea Design" text link was replaced by the studio's standard footer
+  band from site-kit (`brand/southsea-design-co/footer/southsea-footer.html`,
+  source `templates/credit.mjs`): drifting sea waves rising out of the
+  footer, then a blue band with "Nicholson Bookkeeping Solutions © 2026" on
+  the left and "Website by" plus the Southsea Design Co. logo (linking to
+  southseadesign.co) on the right. Markup: `SouthseaFooter.tsx`; CSS:
+  `src/styles/southsea-footer.css`, copied unchanged, with only the two
+  per-site settings the kit asks for (the colour above the waves, and the
+  band lined up with the footer's container). The copyright line moved into
+  the band and "Privacy policy" moved into the footer's "More" links. Its
+  colours, logo, wording and link stay as the kit has them. The waves stop
+  for visitors who ask for reduced motion, and the band is left out of
+  print.

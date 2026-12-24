@@ -50,15 +50,11 @@ export const site = {
 export const features = {
   ...publish,
   /**
-   * Southsea Design credit in the footer. Switched on for launch
-   * (24 December 2026). Set to false to remove it.
+   * "Website by Southsea Design Co." band at the foot of every page (waves, studio logo, link to
+   * southseadesign.co; components/layout/SouthseaFooter.tsx). On since launch (24 December 2026).
+   * false puts a plain copyright line back in its place.
    */
   designCredit: true,
-}
-
-export const designCredit = {
-  label: 'Website by Southsea Design',
-  url: 'https://southseadesign.co/',
 }
 
 /**
