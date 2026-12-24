@@ -28,7 +28,7 @@ export function CtaBand({
           </h2>
           <p className="mt-6 max-w-measure text-lead text-white/75">{text}</p>
         </div>
-        <div className="flex flex-col gap-4 sm:flex-row lg:justify-end">
+        <div className="flex flex-col gap-4 sm:flex-row lg:flex-col xl:flex-row xl:justify-end">
           <EnquiryLink service={service} location={location} className="btn btn-accent">
             {label} <Icon name="arrow" size={18} />
           </EnquiryLink>

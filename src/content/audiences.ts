@@ -95,7 +95,7 @@ export interface AudiencePageContent {
   enquiryService: ServiceSlug
   illustration: IllustrationKey
   /** Optional sub-audiences with their own anchor, e.g. #contractors */
-  segments?: { id: string; title: string; text: string; points: string[]; service: ServiceSlug; cta: string }[]
+  segments?: { id: string; title: string; text: string; points: string[]; service: ServiceSlug; cta: string; ctaContext: string }[]
   seo: { title: string; description: string }
 }
 
@@ -218,7 +218,8 @@ export const audiencePages: AudiencePageContent[] = [
           'Payroll too, if you employ staff',
         ],
         service: 'cis-support',
-        cta: 'Ask about CIS for contractors',
+        cta: 'Ask about CIS',
+        ctaContext: ' for contractors',
       },
       {
         id: 'subcontractors',
@@ -231,7 +232,8 @@ export const audiencePages: AudiencePageContent[] = [
           'Help getting up to date if things have slipped',
         ],
         service: 'cis-support',
-        cta: 'Ask about CIS for subcontractors',
+        cta: 'Ask about CIS',
+        ctaContext: ' for subcontractors',
       },
     ],
     seo: {

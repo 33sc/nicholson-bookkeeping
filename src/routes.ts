@@ -42,7 +42,7 @@ export const routes: RouteDef[] = [
     load: () => import('./pages/Home'),
     title: 'Nicholson Bookkeeping Solutions | Independent Bookkeeping & Tax Support',
     description:
-      'Friendly, personal bookkeeping from Jackie Nicholson. Everyday bookkeeping, Self Assessment, VAT returns, payroll and CIS support for sole traders and small businesses, explained in plain English.',
+      'Personal bookkeeping from Jackie Nicholson: everyday bookkeeping, Self Assessment, VAT, payroll and CIS for sole traders and small businesses, in plain English.',
     theme: 'dark',
     kind: 'home',
     sitemapPriority: 1,
@@ -53,7 +53,7 @@ export const routes: RouteDef[] = [
     load: () => import('./pages/Services'),
     title: 'Bookkeeping & Tax Services',
     description:
-      'Everyday bookkeeping, Self Assessment, VAT returns, payroll, CIS support and catch-up bookkeeping from Jackie Nicholson, an independent bookkeeper you deal with directly.',
+      'Bookkeeping, Self Assessment, VAT returns, payroll, CIS and catch-up bookkeeping from Jackie Nicholson, an independent bookkeeper you deal with directly.',
     theme: 'light',
     crumbs: [home, servicesCrumb],
     sitemapPriority: 0.9,
@@ -99,7 +99,7 @@ export const routes: RouteDef[] = [
     load: () => import('./pages/About'),
     title: 'About Jackie Nicholson, Independent Bookkeeper',
     description:
-      'Meet Jackie Nicholson, the bookkeeper behind Nicholson Bookkeeping Solutions. Personal, plain-English support for individuals, sole traders and small businesses.',
+      'Meet Jackie Nicholson, the bookkeeper behind Nicholson Bookkeeping Solutions. Personal, plain-English support for individuals, sole traders and small firms.',
     theme: 'light',
     kind: 'about',
     crumbs: [home, { name: 'About Jackie', path: '/about/' }],
@@ -134,7 +134,7 @@ export const routes: RouteDef[] = [
     load: () => import('./pages/Contact'),
     title: 'Contact Jackie Nicholson',
     description:
-      'Get in touch with Jackie Nicholson about bookkeeping, Self Assessment, VAT, payroll or CIS. Call 07729 028009, email or send a message. You don’t need to have everything organised first.',
+      'Ask Jackie Nicholson about bookkeeping, Self Assessment, VAT, payroll or CIS. Call 07729 028009, email or send a message. No need to be organised first.',
     theme: 'light',
     kind: 'contact',
     crumbs: [home, { name: 'Contact', path: '/contact/' }],

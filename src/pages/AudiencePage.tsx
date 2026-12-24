@@ -71,7 +71,7 @@ export default function AudiencePage({ slug }: { slug: AudiencePageContent['slug
 
       {a.segments?.length ? (
         <section aria-label="Contractors and subcontractors" className="section bg-white !pt-0">
-          <div className="wrap grid gap-6 md:grid-cols-2 lg:gap-8">
+          <div className="wrap grid gap-6 lg:grid-cols-2 lg:gap-8">
             {a.segments.map((g) => (
               <article
                 key={g.id}
@@ -92,7 +92,8 @@ export default function AudiencePage({ slug }: { slug: AudiencePageContent['slug
                   ))}
                 </ul>
                 <EnquiryLink service={g.service} location={`segment-${g.id}`} className="arrow-link mt-auto pt-7">
-                  {g.cta} <Icon name="arrow" size={16} />
+                  {g.cta}
+                  <span className="sr-only">{g.ctaContext}</span> <Icon name="arrow" size={16} />
                 </EnquiryLink>
               </article>
             ))}

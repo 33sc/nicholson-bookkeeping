@@ -20,7 +20,7 @@ export function Footer() {
       <div className="wrap relative">
         {/* Closing statement (only where the page has no call to action of its own) */}
         {showClosing ? (
-        <div className="flex flex-col gap-8 border-b border-white/10 py-16 md:flex-row md:items-end md:justify-between lg:py-20">
+        <div className="flex flex-col gap-8 border-b border-white/10 py-16 lg:flex-row lg:items-end lg:justify-between lg:py-20">
           <p className="max-w-[16ch] font-serif text-h2 leading-[1.05] text-white">
             Your books in order. <span className="accent">Your time back.</span>
           </p>
@@ -36,8 +36,8 @@ export function Footer() {
         ) : null}
 
         {/* Link columns */}
-        <div className="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.9fr_0.9fr_1.35fr] lg:gap-10">
-          <div className="max-w-xs">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-11 py-14 sm:gap-12 lg:grid-cols-[1.25fr_0.9fr_0.9fr_1.35fr] lg:gap-10">
+          <div className="col-span-2 max-w-xs sm:col-span-1">
             <Logo variant="white" className="h-auto w-[180px]" />
             <p className="mt-6 text-small leading-relaxed text-white/70">
               Independent bookkeeping and tax support from Jackie Nicholson, for individuals, sole traders and small
@@ -49,10 +49,10 @@ export function Footer() {
             <h2 id="footer-services" className="mb-5 font-sans text-label font-semibold uppercase text-teal-300">
               Services
             </h2>
-            <ul className="space-y-2.5 text-small">
+            <ul className="space-y-1 text-small">
               {services.map((s) => (
                 <li key={s.slug}>
-                  <a href={`/services/${s.slug}/`} className="transition-colors hover:text-white">
+                  <a href={`/services/${s.slug}/`} className="inline-block py-1 transition-colors hover:text-white">
                     {s.name}
                   </a>
                 </li>
@@ -64,46 +64,46 @@ export function Footer() {
             <h2 id="footer-practice" className="mb-5 font-sans text-label font-semibold uppercase text-teal-300">
               Who I help
             </h2>
-            <ul className="space-y-2.5 text-small">
+            <ul className="space-y-1 text-small">
               <li>
-                <a href="/who-i-help/" className="transition-colors hover:text-white">
+                <a href="/who-i-help/" className="inline-block py-1 transition-colors hover:text-white">
                   Overview
                 </a>
               </li>
               {audiencePages.map((a) => (
                 <li key={a.slug}>
-                  <a href={`/who-i-help/${a.slug}/`} className="transition-colors hover:text-white">
+                  <a href={`/who-i-help/${a.slug}/`} className="inline-block py-1 transition-colors hover:text-white">
                     {a.navLabel}
                   </a>
                 </li>
               ))}
               <li>
-                <a href="/services/self-assessment/" className="transition-colors hover:text-white">
+                <a href="/services/self-assessment/" className="inline-block py-1 transition-colors hover:text-white">
                   Individuals
                 </a>
               </li>
             </ul>
             <h2 className="mb-5 mt-9 font-sans text-label font-semibold uppercase text-teal-300">More</h2>
-            <ul className="space-y-2.5 text-small">
+            <ul className="space-y-1 text-small">
               <li>
-                <a href="/about/" className="transition-colors hover:text-white">
+                <a href="/about/" className="inline-block py-1 transition-colors hover:text-white">
                   About Jackie
                 </a>
               </li>
               <li>
-                <a href="/support-finder/" className="transition-colors hover:text-white">
+                <a href="/support-finder/" className="inline-block py-1 transition-colors hover:text-white">
                   Support finder
                 </a>
               </li>
               <li>
-                <a href="/faqs/" className="transition-colors hover:text-white">
+                <a href="/faqs/" className="inline-block py-1 transition-colors hover:text-white">
                   FAQs
                 </a>
               </li>
             </ul>
           </nav>
 
-          <div>
+          <div className="col-span-2 sm:col-span-1">
             <h2 className="mb-5 font-sans text-label font-semibold uppercase text-teal-300">Contact</h2>
             <address className="space-y-3 text-small not-italic">
               <p className="text-white">{site.owner}</p>
@@ -146,13 +146,13 @@ export function Footer() {
           </p>
           <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <li>
-              <a href="/privacy-policy/" className="transition-colors hover:text-white">
+              <a href="/privacy-policy/" className="inline-block py-1 transition-colors hover:text-white">
                 Privacy policy
               </a>
             </li>
             {features.designCredit ? (
               <li>
-                <a href={designCredit.url} className="transition-colors hover:text-white">
+                <a href={designCredit.url} className="inline-block py-1 transition-colors hover:text-white">
                   {designCredit.label}
                 </a>
               </li>

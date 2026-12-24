@@ -100,6 +100,9 @@
   p,
   li,
   dd,
+  dt,
+  label,
+  legend,
   blockquote {
     text-wrap: pretty;
   }
@@ -179,7 +182,7 @@
 
   /* Buttons ---------------------------------------------------------------- */
   .btn {
-    @apply relative inline-flex min-h-[3.25rem] items-center justify-center gap-3 rounded-sm px-6 font-sans text-[1rem] font-semibold leading-none tracking-[0.005em] transition-[background-color,border-color,color,box-shadow,transform] duration-250 ease-out;
+    @apply relative inline-flex min-h-[3.25rem] items-center justify-center gap-3 whitespace-nowrap rounded-sm px-6 font-sans text-[1rem] font-semibold leading-none tracking-[0.005em] transition-[background-color,border-color,color,box-shadow,transform] duration-250 ease-out;
     -webkit-tap-highlight-color: transparent;
   }
   .btn svg {

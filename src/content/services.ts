@@ -201,7 +201,7 @@ export const services: Service[] = [
     seo: {
       title: 'Self Assessment Tax Returns',
       description:
-        'Self Assessment tax returns prepared carefully and submitted to HMRC for you. Personal, plain-English support for individuals and sole traders from Jackie Nicholson.',
+        'Self Assessment tax returns prepared carefully and submitted to HMRC for you, with plain-English support for individuals and sole traders from Jackie Nicholson.',
     },
   },
   {
@@ -267,7 +267,7 @@ export const services: Service[] = [
     seo: {
       title: 'VAT Returns & Making Tax Digital',
       description:
-        'VAT returns prepared and submitted in line with Making Tax Digital requirements. Personal bookkeeping support from Jackie Nicholson for small businesses and sole traders.',
+        'VAT returns prepared and submitted in line with Making Tax Digital. Personal support from Jackie Nicholson for VAT-registered small businesses and sole traders.',
     },
   },
   {
