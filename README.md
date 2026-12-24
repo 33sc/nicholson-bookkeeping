@@ -15,6 +15,7 @@ npm run build    # production build into dist/
 - **Updating contact details, hours, reviews, credentials or the About
   page:** everything is in `src/config/business.ts`; see
   [CONTENT_HANDOVER.md](./CONTENT_HANDOVER.md).
+- **What to ask Jackie for:** [JACKIE_CONTENT_CHECKLIST.md](./JACKIE_CONTENT_CHECKLIST.md).
 - **Going live:** [PRE_LAUNCH_CHECKLIST.md](./PRE_LAUNCH_CHECKLIST.md).
 - **Design decisions, page copy files and QA results:**
   [REDESIGN_NOTES.md](./REDESIGN_NOTES.md).
