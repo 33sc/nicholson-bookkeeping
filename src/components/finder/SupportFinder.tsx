@@ -397,14 +397,14 @@ export function SupportFinder() {
                 ['Your records now', label(CURRENT, answers.current), 2],
                 ['Timing', label(TIMING, answers.timing), 3],
               ].map(([k, v, i]) => (
-                <div key={k as string} className="flex items-start justify-between gap-4">
-                  <div>
-                    <dt className="text-label font-semibold uppercase text-slate-500">{k}</dt>
-                    <dd className="mt-1 text-navy">{v}</dd>
-                  </div>
-                  <button type="button" className="link flex-none text-[0.875rem]" onClick={() => setStep(i as number)}>
-                    Change<span className="sr-only"> {String(k).toLowerCase()}</span>
-                  </button>
+                <div key={k as string}>
+                  <dt className="flex items-start justify-between gap-4">
+                    <span className="text-label font-semibold uppercase text-slate-500">{k}</span>
+                    <button type="button" className="link flex-none text-[0.875rem]" onClick={() => setStep(i as number)}>
+                      Change<span className="sr-only"> {String(k).toLowerCase()}</span>
+                    </button>
+                  </dt>
+                  <dd className="mt-1 text-navy">{v}</dd>
                 </div>
               ))}
             </dl>
