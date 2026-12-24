@@ -37,7 +37,7 @@ export function HomeHero() {
             I’m Jackie Nicholson. I help sole traders and small businesses stay on top of their bookkeeping, tax
             returns and payroll, with personal support and straightforward explanations.
           </p>
-          <div className="mt-9 flex flex-col gap-3 xs:flex-row xs:flex-wrap sm:mt-10 sm:gap-4">
+          <div className="mt-9 flex flex-col gap-3 xs:flex-row xs:flex-wrap sm:mt-10 sm:gap-4 max-lg:[&>.btn]:flex-auto lg:[&>.btn]:flex-none">
             <EnquiryLink location="hero" className="btn btn-accent">
               Speak to Jackie <Icon name="arrow" size={18} />
             </EnquiryLink>

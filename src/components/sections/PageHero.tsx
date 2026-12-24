@@ -52,7 +52,7 @@ export function PageHero({
             {intro ? (
               <div className={cn('mt-6 max-w-[38rem] text-lead', dark ? 'text-white/80' : 'text-slate')}>{intro}</div>
             ) : null}
-            {actions ? <div className="mt-9 flex flex-col gap-3 xs:flex-row xs:flex-wrap sm:gap-4">{actions}</div> : null}
+            {actions ? <div className="mt-9 flex flex-col gap-3 xs:flex-row xs:flex-wrap sm:gap-4 max-sm:[&>.btn]:flex-auto">{actions}</div> : null}
           </div>
           {aside ? <div>{aside}</div> : null}
         </div>
