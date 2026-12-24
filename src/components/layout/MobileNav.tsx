@@ -15,15 +15,33 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
 
   useEffect(() => {
     if (!open) return
-    // Lock the page behind the menu (html as well as body: iOS Safari only honours both)
-    const root = document.documentElement
-    // Focusing anything in the sticky header can scroll the page to the header's natural
-    // position (the top), so remember where the visitor was and put them back on close
-    const scrollY = window.scrollY
-    const prevOverflow = document.body.style.overflow
-    const prevRootOverflow = root.style.overflow
-    document.body.style.overflow = 'hidden'
-    root.style.overflow = 'hidden'
+    // Keep the page behind the menu still without touching html/body overflow. Setting
+    // overflow:hidden on both makes <body> a scroll container, which unpins the sticky header
+    // (taking the Close button off screen) and can leave iOS Safari with fixed and sticky
+    // elements out of place after the menu closes. Instead, swipes and wheel turns are only
+    // allowed to scroll the menu itself, and never past its ends.
+    let lastY = 0
+    const atEnd = (el: HTMLElement, dy: number) =>
+      (dy > 0 && el.scrollTop <= 0) || (dy < 0 && el.scrollTop + el.clientHeight >= el.scrollHeight - 1)
+    const onTouchStart = (e: TouchEvent) => {
+      lastY = e.touches[0]?.clientY ?? 0
+    }
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches.length > 1 || !e.cancelable) return // leave pinch-zoom alone
+      const y = e.touches[0]?.clientY ?? 0
+      const dy = y - lastY // positive: finger moving down, content moving towards its top
+      lastY = y
+      const el = panel.current
+      if (!el || !el.contains(e.target as Node) || atEnd(el, dy)) e.preventDefault()
+    }
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey) return // pinch-zoom on a trackpad
+      const el = panel.current
+      if (!el || !el.contains(e.target as Node) || atEnd(el, -e.deltaY)) e.preventDefault()
+    }
+    document.addEventListener('touchstart', onTouchStart, { passive: true })
+    document.addEventListener('touchmove', onTouchMove, { passive: false })
+    document.addEventListener('wheel', onWheel, { passive: false })
     const first = panel.current?.querySelector<HTMLElement>('a, button')
     first?.focus({ preventScroll: true })
     const onKey = (e: KeyboardEvent) => {
@@ -54,9 +72,9 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
     document.addEventListener('keydown', onKey)
     window.addEventListener('resize', onResize)
     return () => {
-      document.body.style.overflow = prevOverflow
-      root.style.overflow = prevRootOverflow
-      if (Math.abs(window.scrollY - scrollY) > 1) window.scrollTo({ top: scrollY, behavior: 'instant' })
+      document.removeEventListener('touchstart', onTouchStart)
+      document.removeEventListener('touchmove', onTouchMove)
+      document.removeEventListener('wheel', onWheel)
       document.removeEventListener('keydown', onKey)
       window.removeEventListener('resize', onResize)
     }

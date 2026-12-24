@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useId } from 'react'
+import { useCallback, useEffect, useRef, useState, useId } from 'react'
 import { useRoute } from '@/lib/route-context'
 import { site } from '@/config/site'
 import { featuredServices, supportingServices } from '@/content/services'
@@ -20,6 +20,8 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  // Stable, so the menu's open/close effect runs once per open rather than on every re-render
+  const closeMobile = useCallback(() => setMobileOpen(false), [])
   const servicesRef = useRef<HTMLLIElement>(null)
   const servicesBtn = useRef<HTMLButtonElement>(null)
   const hoverTimer = useRef<number | undefined>(undefined)
@@ -259,7 +261,7 @@ export function Header() {
           </button>
         </div>
       </div>
-      <MobileNav open={mobileOpen} onClose={() => setMobileOpen(false)} />
+      <MobileNav open={mobileOpen} onClose={closeMobile} />
     </header>
   )
 }

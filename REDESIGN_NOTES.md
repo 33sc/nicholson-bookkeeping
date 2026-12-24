@@ -56,13 +56,11 @@ text, the mobile hero, mobile length, the mobile menu and contact copy.
   search-engine text was removed. Section spacing was kept.
 - **Mobile menu.** "Speak to Jackie" is pinned to the bottom of the menu
   (static in very short landscape screens), with the phone and email below
-  it and safe-area padding for the iPhone home indicator. Both `html` and
-  `body` are scroll-locked, the menu scrolls on its own (`overscroll-contain`),
-  focus is trapped, and closing (Escape or Close) returns focus to Menu
-  **without jumping to the top of the page** (a Phase 4 bug: `focus()` on the
-  sticky header scrolled the page). The call bar hides at the contact form
-  and footer, is not rendered on /contact/ or /support-finder/, and is
-  hidden on screens shorter than 34em (landscape, or very large text).
+  it and safe-area padding for the iPhone home indicator. The menu scrolls on
+  its own (`overscroll-contain`) while the page behind stays still, focus is
+  trapped, and closing (Escape or Close) returns focus to Menu without moving
+  the page. (Since launch the page is held still by touch and wheel handlers
+  rather than `overflow: hidden` on `html` and `body`; see "After launch".)
 - **Contact.** Form introduction: "Not sure what you need? Just tell me a
   little about your situation and we can work it out together." Services
   hint: "Choose any that apply. “Not sure yet” is fine too." Removal notice:
@@ -137,7 +135,7 @@ structure are unchanged; no sections or features were added.
 - **Sharing cards:** a 1200×630 card for each page (16, generated from
   `scripts/og/`), with alt text in `og:image:alt` and `twitter:image:alt`.
 - **Print styles:** pages print as clean single-column documents: navigation,
-  form, mobile bar and decoration hidden, FAQs opened, dark sections printed
+  form and decoration hidden, FAQs opened, dark sections printed
   on white, contact details in the footer line.
 - **Art direction fixes:** the FAQ page no longer ends with two calls to
   action; audience-page service cards give the summary the full width on
@@ -253,8 +251,6 @@ Old single-page anchors still work: `/#services`, `/#about`, `/#how-it-works`,
   reminder not to send bank details or passwords. Works without JavaScript.
 - **Who I help tabs** (accessible ARIA tabs; all content visible without JS).
 - **FAQ accordions** using native `<details>` (work without JS).
-- **Mobile action bar** ("Call Jackie" / "Send a message") that appears after
-  scrolling and hides near the form and footer.
 - **Testimonials, customer story, review rating, experience and credentials
   systems**, built and hidden.
 
@@ -444,7 +440,7 @@ src/
   content/                 services, faqs, audiences, trust, navigation
   pages/                   one component per page type
   components/
-    layout/                header, mobile menu, footer, mobile action bar
+    layout/                header, mobile menu, footer
     sections/              homepage and shared page sections
     finder/                Support Finder
     forms/                 enquiry form
@@ -587,3 +583,18 @@ the finder page shows a contact fallback.
 - When printed, the homepage starts Jackie's photo on page 2 rather than
   splitting it across pages, which leaves space at the foot of page 1.
 - At 320 px, the "How I help sole traders" button wraps to two balanced lines.
+
+## After launch
+
+- **Sticky menu at the top only (24 December 2026).** On an iPhone the header
+  could scroll out of view and the bottom "Call Jackie / Send a message" bar
+  could sit partway up the screen. The cause was the mobile menu's scroll
+  lock: `overflow: hidden` on both `html` and `body` made `<body>` a scroll
+  container, which unpinned the sticky header while the menu was open (the
+  Close button went off screen) and could leave iOS Safari with fixed and
+  sticky elements out of place afterwards. The lock now uses touch and wheel
+  handlers that only let the menu itself scroll, so the header stays pinned
+  at the top at all times. At the client's request the bottom bar was
+  removed: the sticky header (logo, call button, Menu, and "Speak to Jackie"
+  from 640 px up) is the only menu. `scrollbar-gutter: stable`, which only
+  existed for the old lock, was removed too.

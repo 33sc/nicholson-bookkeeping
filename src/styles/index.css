@@ -83,13 +83,6 @@
     text-rendering: optimizeLegibility;
     scroll-padding-top: calc(var(--header-h) + 1rem);
   }
-  /* Where the mobile menu exists it locks scrolling with overflow:hidden; on a narrow desktop
-     window this keeps the page from jumping sideways when the scrollbar disappears */
-  @media (max-width: 63.9375em) {
-    html {
-      scrollbar-gutter: stable;
-    }
-  }
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
@@ -155,8 +148,7 @@
     @apply mx-auto w-full max-w-site;
     padding-inline: var(--gutter);
   }
-  .header-bar,
-  .bar-wrap {
+  .header-bar {
     padding-inline: var(--gutter-ui);
   }
   .section {
@@ -745,7 +737,6 @@ html:not(.js) .tabs-list {
   header[data-track-location='header'] button,
   header[data-track-location='header'] .btn,
   header[data-track-location='header'] a[href^='tel:'],
-  [data-track-location='mobile-bar'],
   [role='dialog'],
   form,
   .btn,
