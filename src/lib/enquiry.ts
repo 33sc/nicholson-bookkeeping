@@ -87,6 +87,12 @@ export function loadFinderAnswers(): FinderAnswers | null {
   return { ...a, recommended: a.recommended.filter(isServiceSlug) }
 }
 
+/** Keep the visitor's own edits to the summary, so "Add my answers" later brings back their version. */
+export function updateFinderSummary(summary: string) {
+  const a = loadFinderAnswers()
+  if (a && summary.trim()) saveFinderAnswers({ ...a, summary })
+}
+
 /** Forget finder answers everywhere: the handoff and any copy in the draft. */
 export function clearFinderAnswers() {
   store()?.removeItem(FINDER_KEY)

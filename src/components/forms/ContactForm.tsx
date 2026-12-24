@@ -13,6 +13,7 @@ import {
   initialEnquiry,
   loadDraft,
   loadFinderAnswers,
+  updateFinderSummary,
   saveDraft,
   type EnquiryDraft,
 } from '@/lib/enquiry'
@@ -422,7 +423,13 @@ export function ContactForm({ defaultService = null }: { defaultService?: Servic
               rows={7}
               className="field mt-3 min-h-[11rem] bg-white text-[0.96875rem] [field-sizing:content]"
               value={values.finderText}
-              onChange={(e) => commit({ ...values, finderText: e.target.value })}
+              onChange={(e) => {
+                commit({ ...values, finderText: e.target.value })
+                if (e.target.value.trim()) {
+                  updateFinderSummary(e.target.value)
+                  setFinderSaved(e.target.value)
+                }
+              }}
               aria-describedby={id('finder-hint')}
             />
           </div>
