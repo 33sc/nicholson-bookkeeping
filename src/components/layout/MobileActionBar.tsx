@@ -61,10 +61,10 @@ export function MobileActionBar() {
       aria-hidden={!visible}
     >
       <div className="wrap grid grid-cols-2 gap-3 py-3">
-        <a href={site.phone.href} className="btn btn-ghost-light min-h-12 px-3 text-[0.9375rem]" tabIndex={visible ? 0 : -1}>
+        <a href={site.phone.href} className="btn btn-ghost-light min-h-12 whitespace-nowrap px-3 text-[0.9375rem]" tabIndex={visible ? 0 : -1}>
           <Icon name="phone" size={18} className="text-teal-300" /> Call Jackie
         </a>
-        <EnquiryLink location="mobile-bar" className="btn btn-accent min-h-12 px-3 text-[0.9375rem]" tabIndex={visible ? 0 : -1}>
+        <EnquiryLink location="mobile-bar" className="btn btn-accent min-h-12 whitespace-nowrap px-3 text-[0.9375rem]" tabIndex={visible ? 0 : -1}>
           Send a message
         </EnquiryLink>
       </div>

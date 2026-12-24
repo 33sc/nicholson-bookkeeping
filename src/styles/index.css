@@ -55,7 +55,7 @@
     /* Distance from the content edge to the viewport edge */
     --bleed: calc(max(0px, (100vw - 80rem) / 2) + var(--gutter));
     --section-y: clamp(4rem, 2.25rem + 4.5vw, 7rem);
-    --header-h: 68px;
+    --header-h: 4.25rem;
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     --navy: #10243d;
     --teal: #2aa79b;
@@ -65,9 +65,9 @@
     --line: #dfe7e6;
     interpolate-size: allow-keywords;
   }
-  @media (min-width: 1024px) {
+  @media (min-width: 64em) {
     :root {
-      --header-h: 80px;
+      --header-h: 5rem;
     }
   }
 
@@ -187,6 +187,25 @@
   }
   .btn svg {
     @apply transition-transform duration-400 ease-out;
+  }
+  /* Phones: a long label wraps instead of pushing the page wider (large text settings) */
+  @media (max-width: 30em) {
+    .btn {
+      white-space: normal;
+      text-align: center;
+      text-wrap: balance;
+      line-height: 1.25;
+    }
+    .btn svg {
+      flex: none;
+    }
+  }
+  /* The smallest phones: a little less padding so labels stay on one line */
+  @media (max-width: 22.5em) {
+    .btn {
+      gap: 0.5rem;
+      padding-inline: 1rem;
+    }
   }
   .btn:hover svg.arrow {
     transform: translateX(3px);
@@ -474,7 +493,7 @@ html:not(.js) .tabs-list {
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V44C76 68 40 88 0 92Z' fill='%23fff'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V44C76 68 40 88 0 92Z' fill='%23fff'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
 }
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .hero-photo {
     -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V50C78 70 44 91 0 99Z' fill='%23fff'/%3E%3C/svg%3E");
     mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V50C78 70 44 91 0 99Z' fill='%23fff'/%3E%3C/svg%3E");

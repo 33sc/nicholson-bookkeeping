@@ -5,12 +5,14 @@ export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     screens: {
-      xs: '400px',
-      sm: '640px',
-      md: '768px',
-      lg: '1024px',
-      xl: '1280px',
-      '2xl': '1536px',
+      // In em, so the layout also adapts when a visitor sets a larger default text size
+      // (identical to 400/640/768/1024/1280/1536px at the standard 16px)
+      xs: '25em',
+      sm: '40em',
+      md: '48em',
+      lg: '64em',
+      xl: '80em',
+      '2xl': '96em',
     },
     extend: {
       colors: {

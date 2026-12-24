@@ -25,6 +25,7 @@ export function ContactSection({
   showNextSteps?: boolean
 }) {
   const Heading = headingLevel
+  const SubHeading = headingLevel === 'h1' ? 'h2' : 'h3'
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="relative overflow-hidden bg-white">
       <div className="lg:mx-auto lg:grid lg:max-w-site lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:px-gutter">
@@ -52,7 +53,7 @@ export function ContactSection({
 
             {showNextSteps ? (
               <div className="mt-10 border-t border-white/[0.12] pt-8">
-                <h3 className="font-sans text-label font-semibold uppercase text-teal-300">What happens next</h3>
+                <SubHeading className="font-sans text-label font-semibold uppercase text-teal-300">What happens next</SubHeading>
                 <ol className="mt-4 space-y-3 text-white/85">
                   {nextSteps.map((step, i) => (
                     <li key={step} className="flex gap-4">

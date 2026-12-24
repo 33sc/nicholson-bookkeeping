@@ -73,7 +73,7 @@ export function Header() {
     >
       <div className="wrap flex h-header items-center justify-between gap-3 sm:gap-6">
         <a href="/" className="relative -m-2 block p-2" aria-label="Nicholson Bookkeeping Solutions, home">
-          <span className="relative block h-[26px] w-[119px] min-[360px]:h-[30px] min-[360px]:w-[137px] lg:h-[36px] lg:w-[165px]">
+          <span className="relative block h-[26px] w-[119px] min-[22.5em]:h-[30px] min-[22.5em]:w-[137px] lg:h-[36px] lg:w-[165px]">
             <Logo
               variant="navy"
               eager
@@ -193,7 +193,7 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-1 min-[360px]:gap-2 sm:gap-3">
+        <div className="flex items-center gap-1 min-[22.5em]:gap-2 sm:gap-3">
           <a
             href={site.phone.href}
             className={cn(
@@ -224,7 +224,7 @@ export function Header() {
           <button
             type="button"
             className={cn(
-              'inline-flex h-11 items-center gap-2 rounded-sm px-2.5 text-[0.9375rem] font-semibold transition-colors min-[360px]:px-3 lg:hidden',
+              'inline-flex h-11 items-center gap-2 rounded-sm px-2.5 text-[0.9375rem] font-semibold transition-colors min-[22.5em]:px-3 lg:hidden',
               onNavy ? 'text-white hover:bg-white/10' : 'text-navy hover:bg-navy/5',
             )}
             aria-expanded={mobileOpen}

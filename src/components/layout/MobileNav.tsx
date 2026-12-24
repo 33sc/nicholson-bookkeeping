@@ -20,7 +20,12 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
     const first = panel.current?.querySelector<HTMLElement>('a, button')
     first?.focus({ preventScroll: true })
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
+      if (e.key === 'Escape') {
+        // Hand focus back to the menu button so keyboard users carry on from where they were
+        const toggle = panel.current?.closest('header')?.querySelector<HTMLElement>('[aria-controls="mobile-menu"]')
+        onClose()
+        toggle?.focus()
+      }
       if (e.key === 'Tab' && panel.current) {
         // Keep focus inside the menu and the header's close button
         const header = panel.current.closest('header')!
@@ -38,7 +43,7 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
         }
       }
     }
-    const onResize = () => window.innerWidth >= 1024 && onClose()
+    const onResize = () => window.matchMedia('(min-width: 64em)').matches && onClose()
     document.addEventListener('keydown', onKey)
     window.addEventListener('resize', onResize)
     return () => {

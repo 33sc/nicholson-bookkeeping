@@ -61,7 +61,7 @@ export function Empathy() {
             </p>
           </div>
           <div className="relative flex flex-col gap-x-8 gap-y-4 xs:flex-row xs:items-center md:flex-col md:items-start lg:flex-row lg:items-center">
-            <EnquiryLink location="empathy" className="btn btn-primary self-start whitespace-nowrap">
+            <EnquiryLink location="empathy" className="btn btn-primary self-start">
               Speak to Jackie <Icon name="arrow" size={18} />
             </EnquiryLink>
             <a href="/services/catch-up-bookkeeping/" className="arrow-link whitespace-nowrap">

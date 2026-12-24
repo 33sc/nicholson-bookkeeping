@@ -27,10 +27,10 @@ export function FeaturedServices() {
 
         <div className="mt-10 grid gap-6 lg:mt-14 lg:grid-cols-2 lg:gap-8">
           {featuredServices.map((s) => (
-            <article key={s.slug} aria-labelledby={`svc-${s.slug}`} className="reveal flex flex-col overflow-hidden rounded-md border border-line bg-white">
+            <article key={s.slug} aria-labelledby={`svc-${s.slug}`} className="reveal flex min-w-0 flex-col overflow-hidden rounded-md border border-line bg-white">
               <div className="flex items-end justify-between gap-6 bg-mint/70 px-7 pt-6 sm:px-9 sm:pt-7">
                 <p className="pb-6 text-label font-semibold uppercase text-teal-700 sm:pb-7">{s.name}</p>
-                <Illustration name={s.illustration} draw className="w-[8.5rem] flex-none sm:w-[10.5rem]" />
+                <Illustration name={s.illustration} draw className="w-[8.5rem] max-w-[65%] flex-none sm:w-[10.5rem]" />
               </div>
               <div className="flex flex-1 flex-col p-7 sm:p-9">
                 <h3 id={`svc-${s.slug}`} className="text-h3">
@@ -94,7 +94,7 @@ export function FeaturedServices() {
               to me.
             </p>
           </div>
-          <a href="/support-finder/" className="btn btn-ghost self-start whitespace-nowrap sm:self-auto" data-track="cta_click" data-track-label="finder-services">
+          <a href="/support-finder/" className="btn btn-ghost self-start sm:self-auto" data-track="cta_click" data-track-label="finder-services">
             Try the support finder <Icon name="arrow" size={18} />
           </a>
         </div>

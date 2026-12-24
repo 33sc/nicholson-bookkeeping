@@ -146,7 +146,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
                 <li key={a.title} className="border-l-2 border-teal pl-5">
                   <h3 className="font-sans text-[1.0625rem] font-semibold text-navy">
                     {a.href ? (
-                      <a href={a.href} className="hover:text-teal-700">
+                      <a href={a.href} className="-my-1 inline-block py-1 hover:text-teal-700">
                         {a.title}
                       </a>
                     ) : (
