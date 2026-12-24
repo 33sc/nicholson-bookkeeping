@@ -3,6 +3,7 @@
 Branch: `redesign/premium-2026`. The live site (`main`) is unchanged until
 this branch is reviewed, approved and merged.
 
+- [Phase 2 refinement](#phase-2-refinement)
 - [What's included](#whats-included)
 - [How to update the site](#how-to-update-the-site)
 - [Design decisions](#design-decisions)
@@ -13,18 +14,74 @@ this branch is reviewed, approved and merged.
 
 ---
 
+## Phase 2 refinement
+
+A refinement pass on the approved direction: same palette, type, voice,
+illustrations, navigation and page structure.
+
+- **Homepage about 26% shorter** (1363 × 936 viewport: 10,260 px → 7,631 px;
+  390 px phone: 15,188 px → 12,174 px). Services now start at 1,686 px instead
+  of 2,545 px. Achieved by removing duplication, not by shrinking type:
+  - the separate commitments strip is merged into the hero reassurances;
+  - the Support Finder section is replaced by a prompt under the services;
+  - featured services sit side by side, with the other four as an index;
+  - Meet Jackie uses a typographic quote instead of a second portrait;
+  - How it works and Who I help are tighter; section spacing reduced.
+- **Hero:** new introduction, three reassurances on one row, more breathing
+  room around the portrait (smaller frame, top-anchored crop, offset on
+  tablets) and a caption clear of the teal curve.
+- **Trust bar** (`TrustBar`): verified review rating, experience and
+  credential marks under the hero reassurances. Renders nothing until real
+  details are added and switched on.
+- **About page:** clearer purpose, anchored `#how-i-work`, a Working with me
+  FAQ block and configurable sections (`src/content/about.ts`).
+- **Construction page:** `#contractors` and `#subcontractors` sections; the
+  CIS, Bookkeeping and Self Assessment pages link straight to them.
+- **Support Finder fixed and refined:** answers are stored separately from
+  the enquiry draft and only attached when the visitor arrives from the
+  finder; an editable, first-person summary; quicker step transitions;
+  visible focus on options. See "Support Finder and enquiry lifecycle" below.
+- **Enquiry form:** tick-box services (several allowed) instead of a single
+  dropdown; the message becomes optional when finder answers are attached.
+- **Typography:** buttons never wrap; labels, legends and definitions use
+  pretty wrapping; headings balance.
+
+### Support Finder and enquiry lifecycle
+
+Everything stays in the visitor's own browser (`sessionStorage`) until they
+press Send. Nothing is put in the URL apart from a service slug or
+`?from=finder`, both removed from the address bar on arrival.
+
+| Key | Holds | Cleared when |
+| --- | --- | --- |
+| `nbs:finder` | The latest finder answers and summary | The finder is restarted or started again, the visitor removes or forgets them, or the enquiry is sent |
+| `nbs:draft` | Name, email, phone, message, ticked services, whether finder answers are attached | The enquiry is sent |
+
+Rules (`initialEnquiry()` in `src/lib/enquiry.ts`):
+- Arriving with `?from=finder` attaches the latest answers and ticks the
+  recommended services.
+- Arriving from an "Ask about X" button ticks **only** X and does not attach
+  old finder answers; the form offers "Add my answers" instead.
+- Otherwise the visitor's own draft is restored.
+
+Tests: `finder-lifecycle` (31 checks) covers the reviewer's CIS/catch-up
+journey, unrelated enquiries, opting out, reloads, a second finder run,
+sending without a message and storage being cleared after sending.
+
+---
+
 ## What's included
 
 ### Pages (18 static HTML pages)
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Homepage: hero, commitments, "Sound familiar?", featured services, Meet Jackie, (reviews, hidden), Who I help tabs, Support Finder intro, How it works, FAQs, contact |
+| `/` | Homepage: hero (with reassurances and hidden trust bar), "Sound familiar?", services with a finder prompt, Meet Jackie, (reviews, hidden), Who I help tabs, How it works, FAQs, contact |
 | `/services/` | Comparison index: all six services with what's included and who each suits, plus a jump menu |
 | `/services/bookkeeping/` · `/self-assessment/` · `/vat-returns/` · `/payroll/` · `/cis-support/` · `/catch-up-bookkeeping/` | One page per service: pains, what's included, who it's for, benefits, process, FAQs, related services |
 | `/who-i-help/` | Audience tabs and overview |
-| `/who-i-help/sole-traders/` · `/small-businesses/` · `/construction/` | One page per audience |
-| `/about/` | Jackie's story, how she works, who she works with |
+| `/who-i-help/sole-traders/` · `/small-businesses/` · `/construction/` | One page per audience (construction has `#contractors` and `#subcontractors`) |
+| `/about/` | Working with Jackie, how she works (`#how-i-work`), who she works with, common questions; hidden sections for her story, background, values, credentials and photos |
 | `/support-finder/` | Four-question guided finder with a personal summary |
 | `/faqs/` | All published FAQs by topic |
 | `/contact/` | Contact details and enquiry form |
@@ -37,14 +94,14 @@ Old single-page anchors still work: `/#services`, `/#about`, `/#how-it-works`,
 ### Features
 - **Services menu** (desktop dropdown and full-screen mobile menu), sticky header
   that adapts to dark and light pages, active-page indication, phone link.
-- **"Ask about this service" buttons** pre-select the service on the enquiry
-  form. The choice is remembered for the visit (sessionStorage) so it survives
-  moving between pages.
+- **"Ask about this service" buttons** tick that service (only that one) on
+  the enquiry form. Visitors can tick several services.
 - **Support Finder**: 4 questions (question 2 multi-select), progress, back,
   restart, change any answer, keyboard support, a plain-English summary with a
   disclaimer, links to suggested services, and an optional "bring my answers"
-  that copies the summary into the enquiry form. Nothing is sent anywhere until
-  the visitor submits the form. No email gate.
+  that attaches an editable summary to the enquiry form. Nothing is sent
+  anywhere until the visitor submits the form. No email gate. Reachable from
+  the Services menu, the homepage services, every service page and the footer.
 - **Enquiry form**: inline validation, error summary, loading state,
   duplicate-submit guard, honeypot plus a minimum fill time for spam, error
   recovery with phone/email fallback, success message, privacy note, and a
@@ -53,7 +110,8 @@ Old single-page anchors still work: `/#services`, `/#about`, `/#how-it-works`,
 - **FAQ accordions** using native `<details>` (work without JS).
 - **Mobile action bar** ("Call Jackie" / "Send a message") that appears after
   scrolling and hides near the form and footer.
-- **Testimonials, customer story and credentials systems**, built and hidden.
+- **Testimonials, customer story, review rating, experience and credentials
+  systems**, built and hidden.
 
 ---
 
@@ -79,7 +137,9 @@ Anything left empty (`[]` or `null`) is hidden automatically.
 | Switch | Shows |
 | --- | --- |
 | `testimonials` | Reviews section, "Reviews" menu item, review schema |
-| `credentials` | Credentials/software strip and About page section |
+| `credentials` | Credential marks in the hero trust bar and the About page section |
+| `reviewSummary` | Review rating line in the hero trust bar (needs `reviewSummary` in `trust.ts`) |
+| `experience` | Experience line in the hero trust bar and About caption (needs `experience` in `trust.ts`) |
 | `designCredit` | "Website by Southsea Design" in the footer (only with client approval) |
 
 ### Testimonials: `src/content/trust.ts`
@@ -101,10 +161,21 @@ Only publish reviews with the client's permission. Never edit a review's
 meaning or write one on a client's behalf.
 
 ### Credentials and software: `src/content/trust.ts`
-Add to `credentials` (`name` exactly as the organisation writes it, optional
-`detail`, `url`, and `logo` path under `/public`), then set
-`features.credentials = true`. Only add memberships and certifications that
-are current and verifiable.
+Add to `credentials` (`name` exactly as the organisation writes it, `kind`:
+`'qualification'`, `'membership'` or `'software'`, optional `detail`, `url`,
+and `logo` path under `/public`), then set `features.credentials = true`.
+Only add memberships and certifications that are current and verifiable.
+
+### Review rating and experience: `src/content/trust.ts`
+- `reviewSummary`: `{ source, rating, count, url }` from a real public
+  review profile, then `features.reviewSummary = true`.
+- `experience`: one short line Jackie has approved (e.g. "Bookkeeping since
+  2012"), then `features.experience = true`.
+
+### About page sections: `src/content/about.ts`
+`whyStarted` and `background` (one string per paragraph), `values` (title +
+text) and `photos` (genuine photographs only). Each section stays hidden
+while its list is empty.
 
 ### Services: `src/content/services.ts`
 Each service has its name, headline, intro, pains, what's included, who it's
@@ -134,9 +205,8 @@ there when adding a new service or audience.
 ### Updating photos
 Current files in `public/images/`:
 - `jackie-480|720|880.avif|webp`: homepage hero portrait
-- `jackie-arch-360|600.avif|webp`: closer crop for the homepage arch ("Meet Jackie")
 - `jackie-about-640|880.avif|webp`: landscape crop for the About page
-- `jackie-face-240|480.avif|webp`: close crop (kept for future use)
+- `jackie-face-240|480.avif|webp`: small circular crop beside the Meet Jackie quote
 - `og/default.jpg`: 1200×630 social sharing image
 
 To replace the portrait, export the new photo at the same widths in AVIF and
@@ -153,8 +223,9 @@ automatically.
 - **Jackie at the centre.** The hero pairs the promise ("Your books in order.
   Your time back.") with a large, art-directed portrait. The photo bleeds to
   the right edge and is cut by a rising curve taken from the logo's swoosh,
-  which also carries her name. The same arch motif frames her in "Meet Jackie"
-  and on the About page.
+  which also carries her name. "Meet Jackie" uses a typographic quote with a
+  small circular portrait, so the photograph isn't repeated at full size, and
+  the About page uses a separate landscape crop.
 - **Brand kept, refined.** Logo untouched. Palette from the brief: Midnight
   Navy `#10243D`, Deep Navy `#192F4D`, Signature Teal `#2AA79B`, Deep Teal
   `#0F766E` for buttons (white text passes AA), Soft Mint `#E5F4F1`, Warm Ivory
@@ -170,9 +241,9 @@ automatically.
   original line illustrations (navy line, mint fill, teal swoosh) replaces
   stock imagery.
 - **Varied rhythm, no templates.** Each section uses a different structure:
-  editorial commitment row, sticky heading with numbered list, alternating
-  service spreads with an index list, arched portrait, tabs on navy, a finder
-  preview card, a rising timeline, a split FAQ, a two-tone contact block. No
+  a split problem list with a reassurance panel, paired service cards with an
+  index list and finder prompt, a typographic quote, tabs on navy, a rising
+  timeline, a split FAQ, a two-tone contact block. No
   bento grids, no repeated three-card rows, no blobs or glassmorphism.
 - **Empathy before selling.** "Sound familiar?" names the real situations
   (receipts piling up, weekends lost, embarrassment) before services appear,
@@ -279,47 +350,56 @@ scripts/prerender.mjs      writes static HTML, sitemap, robots, manifest
 ## QA results
 
 Measured on the built site served locally (with compression, as Vercel
-serves it). Results on the Vercel preview may differ slightly.
+serves it), after the Phase 2 refinement. Results on the Vercel preview may
+differ slightly.
 
 **Lighthouse 12** (production-mode build, so SEO is measured as it will be
-live; the preview build scores 69 for SEO only because it is deliberately
-noindexed):
+live; the preview itself is deliberately noindexed):
 
 | Page | Mobile (Perf / A11y / BP / SEO) | Desktop |
 | --- | --- | --- |
-| Home | 97 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
-| Services | 95 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
-| Everyday Bookkeeping | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| Home | 98 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| Services | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 | CIS Support | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
-| Who I help | 99 / 100 / 100 / 100 | 99 / 100 / 100 / 100 |
 | Construction | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
-| About | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
-| Support Finder | 96 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
-| FAQs | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
-| Contact | 95 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
-| Privacy | 97 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| About | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| Support Finder | 96 / 100 / 100 / 100 | 99 / 100 / 100 / 100 |
+| Contact | 100 / 100 / 100 / 100 | 99 / 100 / 100 / 100 |
 
-Mobile LCP 1.7–2.7 s (simulated slow 4G), CLS ≤ 0.003, TBT ≤ 40 ms. Mobile
-performance varies by a few points between runs (simulated throttling).
+Mobile LCP 1.7–2.4 s (simulated slow 4G), desktop LCP 0.5–0.8 s,
+CLS ≤ 0.003, TBT ≤ 60 ms. Mobile performance varies by a few points between
+runs (simulated throttling).
 
 **Accessibility:** axe-core (WCAG 2.0/2.1/2.2 A and AA plus best practice):
-0 violations on all 18 pages at 1280 px and 375 px. Keyboard: skip link,
-visible focus, services menu (Enter/Escape), tabs (arrow keys, Home, End),
-finder focus management, form error summary with focus.
+0 violations on all 18 pages. Keyboard: skip link, visible focus (including
+finder options), services menu (Enter/Escape), tabs (arrow keys, Home, End;
+inactive panels hidden from assistive technology), finder focus management,
+form error summary with focus. One `h1` per page and no skipped heading
+levels.
 
 **Responsive:** no horizontal overflow or clipped text on any page at 320,
-360, 375, 390, 430, 768, 1024, 1280, 1440 and 1920 px.
+360, 375, 390, 430, 768, 1024, 1280, 1440 and 1920 px (180 page/width
+combinations). Typography sweep at 320–1363 px: no wrapping buttons or
+navigation links; remaining short last lines are in long headings at 320 px
+only.
+
+**Links and metadata:** all 53 internal links and anchors resolve; every page
+has a unique title, a description of 160 characters or fewer, a canonical
+URL, an Open Graph image and structured data (FAQPage, AboutPage,
+ContactPage and Service where relevant). No location or service area is
+published. `robots.txt`, `sitemap.xml`, the 404 page and trailing-slash
+redirects behave as expected. No console errors or warnings on any page.
 
 **Progressive enhancement:** with JavaScript off, all content is visible,
-tabs show every panel, FAQs open, the form posts directly to FormSubmit and
-the finder page shows a contact fallback. With reduced motion, nothing
-animates and nothing starts hidden.
+tabs show every panel, FAQs open, the form posts directly to FormSubmit
+(tick-box services included) and the finder page shows a contact fallback.
+With reduced motion, nothing animates and nothing starts hidden.
 
-**User journeys (55 automated checks, all passing):** sole trader months
-behind (desktop), CIS contractor (mobile), small business payroll (keyboard
-only, including failed submission and retry), individual Self Assessment
-(tabs), bookkeeping novice (FAQ → finder → enquiry with answers), "speak to
-Jackie" (validation, triple-click submit sends once, analytics events contain
-no personal data), mobile Support Finder (validation, multi-select, back,
-restart). All form tests used an intercepted FormSubmit endpoint: no real
-enquiries were sent.
+**User journeys (55 automated checks) and finder lifecycle (31 checks), all
+passing:** sole trader months behind (desktop), CIS contractor (mobile),
+small business payroll (keyboard only, including failed submission and
+retry), individual Self Assessment (tabs), bookkeeping novice (FAQ → finder
+→ enquiry with answers), "speak to Jackie" (validation, triple-click submit
+sends once, analytics events contain no personal data), mobile Support
+Finder, and the answer lifecycle described above. All form tests used an
+intercepted FormSubmit endpoint: no real enquiries were sent.
