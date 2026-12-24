@@ -3,6 +3,7 @@
 Branch: `redesign/premium-2026`. The live site (`main`) is unchanged until
 this branch is reviewed, approved and merged.
 
+- [Phase 4 final pre-launch refinement](#phase-4-final-pre-launch-refinement)
 - [Phase 3 polish and pre-launch QA](#phase-3-polish-and-pre-launch-qa)
 - [Phase 2 refinement](#phase-2-refinement)
 - [What's included](#whats-included)
@@ -15,7 +16,39 @@ this branch is reviewed, approved and merged.
 
 Related documents: `CONTENT_HANDOVER.md` (updating business information),
 `PRE_LAUNCH_CHECKLIST.md`, `CLIENT_INFORMATION_NEEDED.md`,
-`PHOTOGRAPHY_BRIEF.md`.
+`JACKIE_CONTENT_CHECKLIST.md`, `PHOTOGRAPHY_BRIEF.md`.
+
+---
+
+## Phase 4 final pre-launch refinement
+
+No redesign: typography, colours, hero, photography, navigation and page
+structure are unchanged. One behaviour change, one accessibility fix and one
+structured-data fix.
+
+- **Support finder: requests versus recommendations.** The finder now keeps
+  what the visitor asked for (`requested`) separate from what it suggests.
+  When answers are brought to the form, only the services the visitor chose
+  are ticked; choosing "I'm not sure" ticks only "Not sure yet / general
+  question". Suggestions stay in the written summary ("The support finder
+  suggested … as a possible starting point."), and only when they add to what
+  was asked. Removing the answers unticks only the boxes they ticked
+  (`finderServices`); anything the visitor ticked or changed themselves stays,
+  and the form says what was removed (visibly and to screen readers). Adding
+  answers to a form where the visitor has already ticked services leaves those
+  ticks alone. Question 3 now reads "How do you keep your records at the
+  moment?", and the reassurance notes match the answers given (the "however
+  far behind" note appears only for catch-up). Not bringing the answers now
+  links to a plain `/contact/#enquiry`.
+- **Accessibility:** the "Your answers" list on the finder results is now a
+  valid definition list (found by an axe check of the results state; it had
+  been invalid since Phase 2). No visual change.
+- **Structured data:** reviews, once published, are marked up only on the
+  pages that show them (the homepage and the matching service page).
+- **Client content:** `JACKIE_CONTENT_CHECKLIST.md` lists the 12 items to ask
+  Jackie for, in priority order, with where each appears. A temporary copy of
+  the site filled with test content (never committed) confirmed every slot
+  fits the existing design at 1440 and 390 px.
 
 ---
 
@@ -359,8 +392,8 @@ scripts/og/                sharing card template and generator
 
 ## QA results
 
-Measured after the Phase 3 changes on the built site served locally (with
-compression, as Vercel serves it). All form tests used an intercepted
+Measured during Phase 4 (24 December 2026) on the built site served
+locally (with compression, as Vercel serves it). All form tests used an intercepted
 FormSubmit endpoint: no real enquiries were sent. Results on the Vercel
 preview may differ slightly.
 
@@ -369,13 +402,17 @@ live; the preview itself is deliberately noindexed):
 
 | Page | Mobile (Perf / A11y / BP / SEO) | Desktop |
 | --- | --- | --- |
-| Home | 97 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| Home | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| Services | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| Everyday Bookkeeping | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 | CIS Support | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| About | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| Who I help | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 | Support Finder | 96 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
-| Contact | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| Contact | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 
-Mobile LCP 1.9–2.5 s (simulated slow 4G), desktop LCP 0.5–0.6 s,
-CLS ≤ 0.002, TBT ≤ 30 ms. Mobile performance varies by a few points between
+Mobile LCP 1.8–2.5 s (simulated slow 4G), desktop LCP 0.4–0.6 s,
+CLS ≤ 0.003, TBT ≤ 30 ms. Mobile performance varies by a few points between
 runs (simulated throttling).
 
 **Build and dependencies:** no build warnings, type errors or lint errors.
@@ -392,8 +429,14 @@ contractor + VAT), CIS and limited-company notes, Back / Change / Start
 again, refresh mid-finder, browser back and forward, transfer surviving a
 refresh, editing and clearing transferred answers, unrelated enquiries,
 mocked failures (500, network abort, FormSubmit error) with retry, payload
-contents and storage clearing. Plus **finder lifecycle (31)** and **user
-journeys (55)**.
+contents and storage clearing. Plus **finder lifecycle (31)**, **user
+journeys (55)**, **requests versus recommendations (46)**: explicit choices,
+"I'm not sure", suggestions kept out of the ticks, removing answers with
+manual ticks kept, changing and removing answers, coming back to the form
+separately, refresh and back/forward, and no request sent before submit; and
+**form validation (37)**: required fields, email format, error summary and
+focus, honeypot, minimum fill time, mocked FormSubmit success, failure,
+`success: false` (shown as an error, never a false success) and retry.
 
 **Mobile (35 checks):** no horizontal overflow or clipped text across 18
 pages at 320, 375, 390, 430, 768, 1024, 1363, 1440 and 1920 px (162
@@ -405,7 +448,9 @@ typing, absent on contact and finder); anchors clear the sticky header;
 form keyboards, autocomplete, 16 px inputs; safe-area padding; zoom allowed.
 
 **Accessibility:** axe-core (WCAG 2.0/2.1/2.2 A and AA plus best practice):
-0 violations on all 18 pages at 1280 and 375 px. 25 further checks: browser
+0 violations on all 18 pages at 1280 and 375 px, and in five interactive
+states (finder question, finder results, form with answers, answers removed,
+validation errors) at both widths. 25 further checks: browser
 text size 150% and 200% at 1280 and 768 px, and 150% on a 390 px phone,
 without overflow (1.4.4); reflow at 320 and 640 px (1.4.10); text spacing
 (1.4.12); reduced motion; skip link; visible and unobscured focus (2.4.11);
