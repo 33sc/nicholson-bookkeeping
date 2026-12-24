@@ -20,6 +20,7 @@ export default function Contact() {
           </>
         }
         className="border-t border-line"
+        showContact={false}
       />
     </>
   )

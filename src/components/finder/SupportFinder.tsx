@@ -263,14 +263,14 @@ export function SupportFinder() {
       <div className="js-only overflow-hidden rounded-md border border-line bg-white shadow-soft">
         {/* Status bar */}
         <div className="flex items-center justify-between gap-4 border-b border-line bg-ivory px-6 py-4 sm:px-10">
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
             <Progress step={done ? STEPS.length - 1 : step} />
-            <p className="text-[0.9375rem] font-medium text-navy" aria-live="polite">
+            <p className="whitespace-nowrap text-[0.9375rem] font-medium text-navy" aria-live="polite">
               {done ? 'Your summary' : `Question ${step + 1} of ${STEPS.length}`}
             </p>
           </div>
           {step > 0 ? (
-            <button type="button" onClick={restart} className="inline-flex items-center gap-2 rounded-sm px-2 py-1.5 text-[0.9375rem] text-slate hover:text-navy">
+            <button type="button" onClick={restart} className="-mr-2 inline-flex items-center gap-2 whitespace-nowrap rounded-sm px-2 py-1.5 text-[0.9375rem] text-slate hover:text-navy">
               <Icon name="restart" size={17} /> Start again
             </button>
           ) : null}
@@ -280,7 +280,7 @@ export function SupportFinder() {
           <form onSubmit={next} noValidate className="px-6 py-8 sm:px-10 sm:py-10">
             {STEPS.map((s, i) =>
               i !== step ? null : (
-                <fieldset key={s.key} aria-describedby={error ? 'finder-error' : undefined}>
+                <fieldset key={s.key} className="finder-step" aria-describedby={error ? 'finder-error' : undefined}>
                   <legend className="w-full">
                     <h2 ref={headingRef} tabIndex={-1} className="text-h3 focus:outline-none">
                       {s.title}
@@ -296,7 +296,7 @@ export function SupportFinder() {
                         <label
                           key={o.id}
                           className={cn(
-                            'group relative flex cursor-pointer items-start gap-4 rounded-sm border px-5 py-4 transition-colors duration-250',
+                            'group relative flex cursor-pointer items-start gap-4 rounded-sm border px-5 py-4 transition-colors duration-250 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teal-700/35 has-[:focus-visible]:ring-offset-2',
                             checked ? 'border-teal-700 bg-mint/60' : 'border-line hover:border-navy/30',
                           )}
                         >
@@ -338,7 +338,7 @@ export function SupportFinder() {
             </div>
           </form>
         ) : (
-          <div className="px-6 py-8 sm:px-10 sm:py-10">
+          <div className="finder-step px-6 py-8 sm:px-10 sm:py-10">
             <h2 ref={headingRef} tabIndex={-1} className="text-h3 focus:outline-none">
               {recs.length ? 'Here’s where I’d suggest starting.' : 'Let’s talk it through together.'}
             </h2>

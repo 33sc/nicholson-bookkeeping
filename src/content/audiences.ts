@@ -94,6 +94,8 @@ export interface AudiencePageContent {
   faqIds: string[]
   enquiryService: ServiceSlug
   illustration: IllustrationKey
+  /** Optional sub-audiences with their own anchor, e.g. #contractors */
+  segments?: { id: string; title: string; text: string; points: string[]; service: ServiceSlug; cta: string }[]
   seo: { title: string; description: string }
 }
 
@@ -204,6 +206,34 @@ export const audiencePages: AudiencePageContent[] = [
     faqIds: ['cis', 'behind', 'self-assessment', 'getting-started'],
     enquiryService: 'cis-support',
     illustration: 'construction',
+    segments: [
+      {
+        id: 'contractors',
+        title: 'If you’re a contractor',
+        text: 'When you pay subcontractors, CIS adds monthly returns and deduction records to your paperwork. I’ll help you keep on top of it alongside your everyday books.',
+        points: [
+          'Monthly CIS returns prepared and submitted',
+          'Deductions from subcontractors’ payments recorded properly',
+          'CIS kept alongside your everyday bookkeeping',
+          'Payroll too, if you employ staff',
+        ],
+        service: 'cis-support',
+        cta: 'Ask about CIS for contractors',
+      },
+      {
+        id: 'subcontractors',
+        title: 'If you’re a subcontractor',
+        text: 'If CIS is deducted from your payments, those deductions need keeping track of so they’re properly recorded in your tax return.',
+        points: [
+          'The deductions from your payments kept in order',
+          'Records ready for your Self Assessment tax return',
+          'Everyday bookkeeping for your income and expenses',
+          'Help getting up to date if things have slipped',
+        ],
+        service: 'cis-support',
+        cta: 'Ask about CIS for subcontractors',
+      },
+    ],
     seo: {
       title: 'Bookkeeping & CIS Support for Construction',
       description:

@@ -558,6 +558,21 @@ html:not(.js) .tabs-list {
   }
 }
 
+/* Support finder: each question and the summary ease in (instant with reduced motion, below). */
+.finder-step {
+  animation: finder-step 0.38s var(--ease-out) both;
+}
+@keyframes finder-step {
+  from {
+    opacity: 0.001;
+    transform: translate3d(12px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

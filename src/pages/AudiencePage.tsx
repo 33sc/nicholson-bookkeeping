@@ -69,6 +69,37 @@ export default function AudiencePage({ slug }: { slug: AudiencePageContent['slug
         </div>
       </section>
 
+      {a.segments?.length ? (
+        <section aria-label="Contractors and subcontractors" className="section bg-white !pt-0">
+          <div className="wrap grid gap-6 md:grid-cols-2 lg:gap-8">
+            {a.segments.map((g) => (
+              <article
+                key={g.id}
+                id={g.id}
+                aria-labelledby={`${g.id}-title`}
+                className="flex scroll-mt-[calc(var(--header-h)+1.5rem)] flex-col rounded-md border border-line bg-ivory p-7 target:border-teal-700 target:ring-2 target:ring-teal/20 sm:p-9"
+              >
+                <h2 id={`${g.id}-title`} className="text-h3">
+                  {g.title}
+                </h2>
+                <p className="mt-3 text-slate">{g.text}</p>
+                <ul className="mt-6 space-y-2.5">
+                  {g.points.map((pt) => (
+                    <li key={pt} className="flex items-start gap-3 text-navy">
+                      <Icon name="check" size={18} className="mt-[3px] flex-none text-teal-700" />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+                <EnquiryLink service={g.service} location={`segment-${g.id}`} className="arrow-link mt-auto pt-7">
+                  {g.cta} <Icon name="arrow" size={16} />
+                </EnquiryLink>
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       <section aria-labelledby="aud-services-title" className="section bg-ivory">
         <div className="wrap">
           <p className="eyebrow">Services</p>

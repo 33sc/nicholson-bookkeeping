@@ -86,7 +86,7 @@ export const services: Service[] = [
       {
         title: 'Contractors and subcontractors',
         text: 'Everyday bookkeeping alongside your CIS records, so everything lines up.',
-        href: '/who-i-help/construction/',
+        href: '/who-i-help/construction/#contractors',
       },
     ],
     included: [
@@ -160,7 +160,7 @@ export const services: Service[] = [
       {
         title: 'Subcontractors in construction',
         text: 'Your return prepared with your CIS deductions properly recorded.',
-        href: '/who-i-help/construction/',
+        href: '/who-i-help/construction/#subcontractors',
       },
     ],
     included: [
@@ -361,12 +361,12 @@ export const services: Service[] = [
       {
         title: 'Contractors',
         text: 'CIS returns prepared and submitted, with deductions recorded properly.',
-        href: '/who-i-help/construction/',
+        href: '/who-i-help/construction/#contractors',
       },
       {
         title: 'Subcontractors',
         text: 'Keep track of the deductions taken from your payments, ready for your tax return.',
-        href: '/who-i-help/construction/',
+        href: '/who-i-help/construction/#subcontractors',
       },
     ],
     included: [

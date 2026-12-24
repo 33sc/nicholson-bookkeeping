@@ -200,11 +200,13 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
               const rel = serviceBySlug[r]
               return (
                 <li key={r} className="border-b border-navy/15">
-                  <a href={`/services/${r}/`} className="group grid grid-cols-[2.5rem_1fr_auto] items-center gap-x-5 py-5 sm:grid-cols-[2.5rem_14rem_1fr_auto]">
+                  <a href={`/services/${r}/`} className="group grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-x-5 py-5">
                     <ServiceGlyph slug={r} className="h-8 w-8 text-navy" />
-                    <span className="font-serif text-[1.375rem] leading-tight text-navy group-hover:text-teal-700">{rel.name}</span>
-                    <span className="col-start-2 row-start-2 text-[0.96875rem] text-slate sm:col-start-3 sm:row-start-1">{rel.summary}</span>
-                    <span className="col-start-3 row-span-2 grid h-10 w-10 place-items-center rounded-full border border-navy/20 text-navy transition-colors group-hover:border-teal-700 group-hover:bg-teal-700 group-hover:text-white sm:col-start-4 sm:row-span-1">
+                    <span className="min-w-0 sm:flex sm:items-baseline sm:gap-6">
+                      <span className="block font-serif text-[1.375rem] leading-tight text-navy group-hover:text-teal-700 sm:w-[16rem] sm:flex-none">{rel.name}</span>
+                      <span className="mt-1 block text-[0.96875rem] text-slate sm:mt-0">{rel.summary}</span>
+                    </span>
+                    <span className="grid h-10 w-10 place-items-center rounded-full border border-navy/20 text-navy transition-colors group-hover:border-teal-700 group-hover:bg-teal-700 group-hover:text-white">
                       <Icon name="arrow" size={16} />
                     </span>
                   </a>
@@ -212,6 +214,12 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
               )
             })}
           </ul>
+          <p className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-slate">
+            Not sure which service you need?
+            <a href="/support-finder/" className="arrow-link" data-track="cta_click" data-track-label={`finder-${s.slug}`}>
+              Try the support finder <Icon name="arrow" size={16} />
+            </a>
+          </p>
         </div>
       </section>
 
