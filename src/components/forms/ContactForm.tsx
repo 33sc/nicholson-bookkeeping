@@ -90,16 +90,19 @@ export function ContactForm({ defaultService = null }: { defaultService?: Servic
     // Native validation stays on without JavaScript; with it, our messages take over.
     if (formRef.current) formRef.current.noValidate = true
     const finder = loadFinderAnswers()
-    const start = initialEnquiry({ search: window.location.search, draft: loadDraft(), finder, defaultService })
+    const draft = loadDraft()
+    const start = initialEnquiry({ search: window.location.search, draft, finder, defaultService })
     // sessionStorage and the URL only exist in the browser, so this has to run
     // after hydration; reading them during render would break the SSR markup.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setValues(start)
     setFinderSaved(finder?.summary ?? null)
-    saveDraft(start)
+    // Nothing is stored just for visiting a page: only once an enquiry has been started
+    // (a deliberate service or finder link, or a draft the visitor already began).
+    const url = new URL(window.location.href)
+    if (draft || url.searchParams.has(FROM_PARAM) || url.searchParams.has('service')) saveDraft(start)
     ready.current = true
     // The flags have done their job: drop them so Back or a reload can't re-apply them.
-    const url = new URL(window.location.href)
     if (url.searchParams.has(FROM_PARAM) || url.searchParams.has('service')) {
       url.searchParams.delete(FROM_PARAM)
       url.searchParams.delete('service')
